@@ -59,6 +59,8 @@ public class SceneManagerScript : MonoBehaviour
         if (exitDoor != null)
         {
             if (!exitDoor.canEnter) return;
+            if (SceneManager.GetActiveScene().name != "Office")
+                GameAudio.PlayEffect(SceneManager.GetActiveScene().name == "GuestHouse" && exitDoor.destinationSceneName == "GuestRoom" ? "Stairs" : "Door");
             SceneManager.LoadScene(exitDoor.destinationSceneName);
             return;
         }

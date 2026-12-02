@@ -27,6 +27,7 @@ public class PhotoFlash : MonoBehaviour
 
     public void TakePhoto()
     {
+        GameAudio.PlayEffect("Camera");
         if (flashRoutine != null)
         {
             StopCoroutine(flashRoutine);

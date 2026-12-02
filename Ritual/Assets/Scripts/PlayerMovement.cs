@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator animator;
+    [SerializeField] private AudioSource footsteps;
 
     private float horizontal;
 
@@ -21,6 +22,20 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 
+        if (footsteps == null)
+        {
+            AudioClip clip = Resources.Load<AudioClip>("Footstep");
+            if (clip != null)
+            {
+                footsteps = gameObject.AddComponent<AudioSource>();
+                footsteps.clip = clip;
+                footsteps.loop = true;
+                footsteps.playOnAwake = false;
+                footsteps.volume = 0.2f;
+                footsteps.pitch = 1.2f;
+            }
+        }
+
         animator.SetFloat("IdleDirection", idleDirection);
     }
 
@@ -28,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (Time.timeScale == 0f)
         {
+            if (footsteps != null && footsteps.isPlaying) footsteps.Stop();
             horizontal = 0f;
             animator.SetBool("IsWalking", false);
             return;
@@ -47,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
         //stop player movement when player presses W on triggerzone
         if (!canMove)
         {
+            if (footsteps != null && footsteps.isPlaying) footsteps.Stop();
             horizontal = 0f;
             animator.SetBool("IsWalking", false);
             rb.linearVelocity = Vector2.zero;
@@ -87,6 +104,12 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetBool("IsWalking", false);
             animator.SetFloat("IdleDirection", idleDirection);
+        }
+
+        if (footsteps != null)
+        {
+            if (horizontal != 0f && !footsteps.isPlaying) footsteps.Play();
+            else if (horizontal == 0f && footsteps.isPlaying) footsteps.Stop();
         }
     }
 

@@ -88,6 +88,7 @@ public sealed class OfficeFlow : MonoBehaviour
         {
             mailUnlocked = true;
             email.SetActive(true);
+            GameAudio.PlayEffect("Email");
         }
 
         if (!mailUnlocked || puzzleOpened || transitioning || !Input.GetMouseButtonDown(0))
@@ -99,7 +100,10 @@ public sealed class OfficeFlow : MonoBehaviour
 
         Vector2 mouseWorld = camera.ScreenToWorldPoint(Input.mousePosition);
         if (emailLinkCollider.OverlapPoint(mouseWorld))
+        {
+            GameAudio.PlayUI();
             OpenFixerPuzzle();
+        }
     }
 
     private void BuildCanvas()
@@ -265,6 +269,7 @@ public sealed class OfficeFlow : MonoBehaviour
     private IEnumerator PlayLightningFlash()
     {
         transitioning = true;
+        GameAudio.PlayGlitch();
         var flashRect = CreateFullScreenPanel("Lightning flash", new Color(.82f, .92f, 1f, .96f), true);
         var image = flashRect.GetComponent<Image>();
 

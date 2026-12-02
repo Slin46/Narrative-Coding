@@ -50,6 +50,7 @@ public class DialogueTrigger : MonoBehaviour
         Vector2 mouseWorld = camera.ScreenToWorldPoint(Input.mousePosition);
         if (targetCollider.OverlapPoint(mouseWorld))
         {
+            GameAudio.PlayUI();
             TriggerNextConversation();
         }
     }

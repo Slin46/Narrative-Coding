@@ -33,6 +33,11 @@ public class GuestHouseEnter : MonoBehaviour
         {
             isEntering = true;
 
+            if (gameObject.scene.name != "Office" || destinationSceneName != "Village")
+            {
+                GameAudio.PlayEffect(gameObject.scene.name == "GuestHouse" && destinationSceneName == "GuestRoom" ? "Stairs" : "Door");
+            }
+
             StartCoroutine(EnterGuestHouse());
 
             //disable player movement when entering the next scene
