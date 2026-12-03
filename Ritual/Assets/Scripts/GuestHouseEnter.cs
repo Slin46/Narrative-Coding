@@ -17,6 +17,7 @@ public class GuestHouseEnter : MonoBehaviour
     private bool isEntering = false;
     //set can enter to false to prevent player from advcancing to the next scene prior to finishing dialogue and puzzles
     public bool canEnter = true;
+    [SerializeField] private bool enterOnContact;
 
     //call this function when dialogue or puzzle is finished
     public void CanEnter()
@@ -27,7 +28,9 @@ public class GuestHouseEnter : MonoBehaviour
     void OnTriggerStay2D(Collider2D other)
     {
         if (other.CompareTag("Player") &&
-            Input.GetKey(KeyCode.W) &&
+            (enterOnContact
+                ? other.TryGetComponent(out PlayerMovement movement) && movement.canMove
+                : Input.GetKey(KeyCode.W)) &&
             canEnter &&
             !isEntering)
         {
@@ -53,6 +56,12 @@ public class GuestHouseEnter : MonoBehaviour
     IEnumerator EnterGuestHouse()
     {
         yield return new WaitForSeconds(waitDuration);
+
+        if (fadeImage == null)
+        {
+            SceneManager.LoadScene(destinationSceneName);
+            yield break;
+        }
 
         float timer = 0f;
         Color color = fadeImage.color;

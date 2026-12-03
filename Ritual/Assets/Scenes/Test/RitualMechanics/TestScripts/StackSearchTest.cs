@@ -7,6 +7,8 @@ namespace Ritual.Tests
         private RitualTestScene host;
         private RectTransform key;
         private UnityEngine.UI.Button keyButton;
+        private bool showTestInventory;
+        private System.Action onCollected;
         private readonly RectTransform[] objects = new RectTransform[5];
         public bool Collected { get; private set; }
         public int CoveringCount { get; private set; }
@@ -14,9 +16,11 @@ namespace Ritual.Tests
         public RectTransform KeyRect => key;
         public bool Blocked => host.Blocked;
 
-        public void Initialize(RitualTestScene owner)
+        public void Initialize(RitualTestScene owner, bool showReset = true, System.Action collected = null)
         {
             host = owner;
+            showTestInventory = showReset;
+            onCollected = collected;
             var ui = host.UI;
             ui.Label(ui.Root, "Drag the blocks aside with the LEFT mouse button. Uncover and click the KEY.", 32, 140, 1220, 40);
             var board = ui.Panel(ui.Root, "SearchTable", 40, 200, 1200, 420, new Color(.18f, .23f, .28f));
@@ -32,7 +36,8 @@ namespace Ritual.Tests
                 rect.gameObject.AddComponent<DraggableTestBlock>().Initialize(this);
             }
             
-            ui.Button(ui.Root, "Reset stack", 1030, 77, 205, 44, ResetPuzzle);
+            if (showReset)
+                ui.Button(ui.Root, "Reset stack", 1030, 77, 205, 44, ResetPuzzle);
             ResetPuzzle();
         }
 
@@ -63,7 +68,8 @@ namespace Ritual.Tests
         {
             if (host.Blocked || Collected || CoveringCount != 0) return;
             Collected = true; key.gameObject.SetActive(false);
-            host.Status.text = "SUCCESS / Key collected into your test inventory.";
+            host.Status.text = showTestInventory ? "SUCCESS / Key collected into your test inventory." : "Key found.";
+            onCollected?.Invoke();
         }
     }
 }

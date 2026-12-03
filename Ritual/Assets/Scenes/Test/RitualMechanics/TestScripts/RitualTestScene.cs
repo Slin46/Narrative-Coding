@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace Ritual.Tests
@@ -42,6 +43,20 @@ namespace Ritual.Tests
             UI.Panel(UI.Root, "Footer", 0, 650, 1280, 70, TestUI.Ink);
             Status = UI.Label(UI.Root, "", 32, 667, 1200, 42, 23);
             gameObject.AddComponent<MorsePuzzleTest>().Initialize(this);
+        }
+
+        public StackSearchTest InitializeSearchPanel(System.Action close, System.Action collected)
+        {
+            UI = gameObject.AddComponent<TestUI>();
+            UI.Initialize(FindFirstObjectByType<EventSystem>() == null);
+            var backdrop = UI.Root.gameObject.AddComponent<UnityEngine.UI.Image>();
+            backdrop.color = new Color(0f, 0f, 0f, .5f);
+            UI.Label(UI.Root, "SEARCH THE STACK", 32, 20, 950, 45, 30);
+            UI.Button(UI.Root, "Close", 1030, 20, 205, 44, close);
+            Status = UI.Label(UI.Root, "", 32, 667, 1200, 42, 23);
+            var puzzle = gameObject.AddComponent<StackSearchTest>();
+            puzzle.Initialize(this, showReset: false, collected: collected);
+            return puzzle;
         }
 
         public void BuildEnvironment()
@@ -88,6 +103,8 @@ namespace Ritual.Tests
 
         private void Start()
         {
+            if (UI != null) return;
+
             UI = gameObject.AddComponent<TestUI>();
             UI.Initialize();
             UI.Panel(UI.Root, "Header", 0, 0, 1280, 130, TestUI.Ink);
