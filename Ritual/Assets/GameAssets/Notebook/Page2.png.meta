@@ -1,0 +1,6788 @@
+fileFormatVersion: 2
+guid: fb6c6a776f410844d84b3b33ac4d8510
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -15056097725527025
+    second: Untitled_Artwork-5_0
+  - first:
+      213: 295027247320573565
+    second: Untitled_Artwork-5_1
+  - first:
+      213: -3549685520240317566
+    second: Untitled_Artwork-5_2
+  - first:
+      213: 5845376210677383961
+    second: Untitled_Artwork-5_3
+  - first:
+      213: -7945977994087605532
+    second: Untitled_Artwork-5_4
+  - first:
+      213: -6600132901040935097
+    second: Untitled_Artwork-5_5
+  - first:
+      213: 3345807666103735437
+    second: Untitled_Artwork-5_6
+  - first:
+      213: -3890002120997791962
+    second: Untitled_Artwork-5_7
+  - first:
+      213: -4287957494535691294
+    second: Untitled_Artwork-5_8
+  - first:
+      213: 8524200114928092797
+    second: Untitled_Artwork-5_9
+  - first:
+      213: 4845844549714493862
+    second: Untitled_Artwork-5_10
+  - first:
+      213: -5384122930970669876
+    second: Untitled_Artwork-5_11
+  - first:
+      213: -5828096485746740858
+    second: Untitled_Artwork-5_12
+  - first:
+      213: 6521373724920789933
+    second: Untitled_Artwork-5_13
+  - first:
+      213: 6220169640559406561
+    second: Untitled_Artwork-5_14
+  - first:
+      213: -1177707184438815741
+    second: Untitled_Artwork-5_15
+  - first:
+      213: -6418570965422108306
+    second: Untitled_Artwork-5_16
+  - first:
+      213: 800406862134077149
+    second: Untitled_Artwork-5_17
+  - first:
+      213: 5883671339986718950
+    second: Untitled_Artwork-5_18
+  - first:
+      213: 5586188331655290780
+    second: Untitled_Artwork-5_19
+  - first:
+      213: -9143102195432661078
+    second: Untitled_Artwork-5_20
+  - first:
+      213: 2129930994838179011
+    second: Untitled_Artwork-5_21
+  - first:
+      213: -3812429152924316506
+    second: Untitled_Artwork-5_22
+  - first:
+      213: -8452128372269479262
+    second: Untitled_Artwork-5_23
+  - first:
+      213: -4395803283900696690
+    second: Untitled_Artwork-5_24
+  - first:
+      213: 5070423740689560466
+    second: Untitled_Artwork-5_25
+  - first:
+      213: 1456904620448519326
+    second: Untitled_Artwork-5_26
+  - first:
+      213: 1757108728419844201
+    second: Untitled_Artwork-5_27
+  - first:
+      213: -5913415181057385617
+    second: Untitled_Artwork-5_28
+  - first:
+      213: -1518015032487144880
+    second: Untitled_Artwork-5_29
+  - first:
+      213: 3871518136770206472
+    second: Untitled_Artwork-5_30
+  - first:
+      213: 8695405655630497045
+    second: Untitled_Artwork-5_31
+  - first:
+      213: -2109986020603339273
+    second: Untitled_Artwork-5_32
+  - first:
+      213: -8728932848813244291
+    second: Untitled_Artwork-5_33
+  - first:
+      213: -4824737034632070448
+    second: Untitled_Artwork-5_34
+  - first:
+      213: 5153553121167660371
+    second: Untitled_Artwork-5_35
+  - first:
+      213: -4048640338513642610
+    second: Untitled_Artwork-5_36
+  - first:
+      213: -8941929693251788473
+    second: Untitled_Artwork-5_37
+  - first:
+      213: -5420559514726488611
+    second: Untitled_Artwork-5_38
+  - first:
+      213: -4981533405201866849
+    second: Untitled_Artwork-5_39
+  - first:
+      213: 4139786380822438369
+    second: Untitled_Artwork-5_40
+  - first:
+      213: -3515501102485309224
+    second: Untitled_Artwork-5_41
+  - first:
+      213: -6590911309965831451
+    second: Untitled_Artwork-5_42
+  - first:
+      213: 384277169788175047
+    second: Untitled_Artwork-5_43
+  - first:
+      213: -5791486781471641960
+    second: Untitled_Artwork-5_44
+  - first:
+      213: -2961710090960521219
+    second: Untitled_Artwork-5_45
+  - first:
+      213: 1867788082214837396
+    second: Untitled_Artwork-5_46
+  - first:
+      213: -3574411014100387335
+    second: Untitled_Artwork-5_47
+  - first:
+      213: 7127953821770490418
+    second: Untitled_Artwork-5_48
+  - first:
+      213: -7704749633668190369
+    second: Untitled_Artwork-5_49
+  - first:
+      213: 1318044923179439025
+    second: Untitled_Artwork-5_50
+  - first:
+      213: -930614902528896563
+    second: Untitled_Artwork-5_51
+  - first:
+      213: -4344785379023588543
+    second: Untitled_Artwork-5_52
+  - first:
+      213: 2664614221808675507
+    second: Untitled_Artwork-5_53
+  - first:
+      213: 5657603803024642546
+    second: Untitled_Artwork-5_54
+  - first:
+      213: 8316592257156902171
+    second: Untitled_Artwork-5_55
+  - first:
+      213: -8579529112870105693
+    second: Untitled_Artwork-5_56
+  - first:
+      213: 8820290257310503460
+    second: Untitled_Artwork-5_57
+  - first:
+      213: -3603615548788596884
+    second: Untitled_Artwork-5_58
+  - first:
+      213: -2306308779231857109
+    second: Untitled_Artwork-5_59
+  - first:
+      213: 8570484177329668983
+    second: Untitled_Artwork-5_60
+  - first:
+      213: -8697460945040306586
+    second: Untitled_Artwork-5_61
+  - first:
+      213: -4098235728618970330
+    second: Untitled_Artwork-5_62
+  - first:
+      213: 1444372814684877586
+    second: Untitled_Artwork-5_63
+  - first:
+      213: 142313540062762806
+    second: Untitled_Artwork-5_64
+  - first:
+      213: -2308887183231629483
+    second: Untitled_Artwork-5_65
+  - first:
+      213: -2978855056653845200
+    second: Untitled_Artwork-5_66
+  - first:
+      213: 1352773983121291369
+    second: Untitled_Artwork-5_67
+  - first:
+      213: -1895739471823592806
+    second: Untitled_Artwork-5_68
+  - first:
+      213: 3816271754168831915
+    second: Untitled_Artwork-5_69
+  - first:
+      213: 1505757854083969391
+    second: Untitled_Artwork-5_70
+  - first:
+      213: -8783453665092157553
+    second: Untitled_Artwork-5_71
+  - first:
+      213: -1630314288946024645
+    second: Untitled_Artwork-5_72
+  - first:
+      213: -6085843237219424110
+    second: Untitled_Artwork-5_73
+  - first:
+      213: -8879255193726756698
+    second: Untitled_Artwork-5_74
+  - first:
+      213: -2179082258531421392
+    second: Untitled_Artwork-5_75
+  - first:
+      213: 1898420575586569096
+    second: Untitled_Artwork-5_76
+  - first:
+      213: 4740135703878970767
+    second: Untitled_Artwork-5_77
+  - first:
+      213: -8245296180094646296
+    second: Untitled_Artwork-5_78
+  - first:
+      213: 1519325739766921548
+    second: Untitled_Artwork-5_79
+  - first:
+      213: -3196560572448155069
+    second: Untitled_Artwork-5_80
+  - first:
+      213: -3593023524672291343
+    second: Untitled_Artwork-5_81
+  - first:
+      213: -4798670908585779854
+    second: Untitled_Artwork-5_82
+  - first:
+      213: 8033823705834726663
+    second: Untitled_Artwork-5_83
+  - first:
+      213: -7903464299867978309
+    second: Untitled_Artwork-5_84
+  - first:
+      213: 7698563002859977751
+    second: Untitled_Artwork-5_85
+  - first:
+      213: -6861318093637592868
+    second: Untitled_Artwork-5_86
+  - first:
+      213: 4857101095062622412
+    second: Untitled_Artwork-5_87
+  - first:
+      213: 8369779623382322815
+    second: Untitled_Artwork-5_88
+  - first:
+      213: 187804850988029029
+    second: Untitled_Artwork-5_89
+  - first:
+      213: 4067992494025918847
+    second: Untitled_Artwork-5_90
+  - first:
+      213: -7000995087580408995
+    second: Untitled_Artwork-5_91
+  - first:
+      213: -8829544603478070912
+    second: Untitled_Artwork-5_92
+  - first:
+      213: 2514153972751126700
+    second: Untitled_Artwork-5_93
+  - first:
+      213: -4555252253973303339
+    second: Untitled_Artwork-5_94
+  - first:
+      213: -1251917780149990210
+    second: Untitled_Artwork-5_95
+  - first:
+      213: 3109158751427526725
+    second: Untitled_Artwork-5_96
+  - first:
+      213: -3665913942853557450
+    second: Untitled_Artwork-5_97
+  - first:
+      213: 8917068757511454458
+    second: Untitled_Artwork-5_98
+  - first:
+      213: 379872305576123883
+    second: Untitled_Artwork-5_99
+  - first:
+      213: -1309438196844359159
+    second: Untitled_Artwork-5_100
+  - first:
+      213: -3596459197120460357
+    second: Untitled_Artwork-5_101
+  - first:
+      213: 144718860597326389
+    second: Untitled_Artwork-5_102
+  - first:
+      213: -2204755702545397193
+    second: Untitled_Artwork-5_103
+  - first:
+      213: 4351849564278140763
+    second: Untitled_Artwork-5_104
+  - first:
+      213: 2656815142018589590
+    second: Untitled_Artwork-5_105
+  - first:
+      213: 7250046398678581149
+    second: Untitled_Artwork-5_106
+  - first:
+      213: 4274007558933335444
+    second: Untitled_Artwork-5_107
+  - first:
+      213: -6679829316474385369
+    second: Untitled_Artwork-5_108
+  - first:
+      213: 912224293319878787
+    second: Untitled_Artwork-5_109
+  - first:
+      213: 4222253853906827500
+    second: Untitled_Artwork-5_110
+  - first:
+      213: -4727423270552428143
+    second: Untitled_Artwork-5_111
+  - first:
+      213: -5252077150593292361
+    second: Untitled_Artwork-5_112
+  - first:
+      213: 539477091482049475
+    second: Untitled_Artwork-5_113
+  - first:
+      213: 7504198894176167412
+    second: Untitled_Artwork-5_114
+  - first:
+      213: 1801118091400005086
+    second: Untitled_Artwork-5_115
+  - first:
+      213: -1244799540228234825
+    second: Untitled_Artwork-5_116
+  - first:
+      213: 2014955467579771993
+    second: Untitled_Artwork-5_117
+  - first:
+      213: 5590839515275001318
+    second: Untitled_Artwork-5_118
+  - first:
+      213: 3754864568101776891
+    second: Untitled_Artwork-5_119
+  - first:
+      213: 6148283667999981530
+    second: Untitled_Artwork-5_120
+  - first:
+      213: 6550773254937005908
+    second: Untitled_Artwork-5_121
+  - first:
+      213: 5747072609565267857
+    second: Untitled_Artwork-5_122
+  - first:
+      213: -7086409740428655519
+    second: Untitled_Artwork-5_123
+  - first:
+      213: -6798629039190750181
+    second: Untitled_Artwork-5_124
+  - first:
+      213: -7502415828970952519
+    second: Untitled_Artwork-5_125
+  - first:
+      213: -6304900931322690924
+    second: Untitled_Artwork-5_126
+  - first:
+      213: -1297164421782277335
+    second: Untitled_Artwork-5_127
+  - first:
+      213: 6447954400059481846
+    second: Untitled_Artwork-5_128
+  - first:
+      213: 4599649554020994982
+    second: Untitled_Artwork-5_129
+  - first:
+      213: 8586962676875155905
+    second: Untitled_Artwork-5_130
+  - first:
+      213: 5217311993569870378
+    second: Untitled_Artwork-5_131
+  - first:
+      213: -882193119205405610
+    second: Untitled_Artwork-5_132
+  - first:
+      213: 7044014255182266553
+    second: Untitled_Artwork-5_133
+  - first:
+      213: -3697031509912650515
+    second: Untitled_Artwork-5_134
+  - first:
+      213: 7656615044432800311
+    second: Untitled_Artwork-5_135
+  - first:
+      213: 8255433424623399465
+    second: Untitled_Artwork-5_136
+  - first:
+      213: -8970143425741768646
+    second: Untitled_Artwork-5_137
+  - first:
+      213: 4451604401604315412
+    second: Untitled_Artwork-5_138
+  - first:
+      213: -9146127406069965187
+    second: Untitled_Artwork-5_139
+  - first:
+      213: -5010476298886805031
+    second: Untitled_Artwork-5_140
+  - first:
+      213: 6946501889846047002
+    second: Untitled_Artwork-5_141
+  - first:
+      213: 8673726727919750727
+    second: Untitled_Artwork-5_142
+  - first:
+      213: -8204947867378819221
+    second: Untitled_Artwork-5_143
+  - first:
+      213: -8964387847590997138
+    second: Untitled_Artwork-5_144
+  - first:
+      213: -1595498044404553447
+    second: Untitled_Artwork-5_145
+  - first:
+      213: -7776989881421837098
+    second: Untitled_Artwork-5_146
+  - first:
+      213: 2699206597745184749
+    second: Untitled_Artwork-5_147
+  - first:
+      213: 1625947967915407248
+    second: Untitled_Artwork-5_148
+  - first:
+      213: 9166982086201754048
+    second: Untitled_Artwork-5_149
+  - first:
+      213: -8972644420441879536
+    second: Untitled_Artwork-5_150
+  - first:
+      213: -857796693869513163
+    second: Untitled_Artwork-5_151
+  - first:
+      213: -2320813828169820901
+    second: Untitled_Artwork-5_152
+  - first:
+      213: -4384204399358460686
+    second: Untitled_Artwork-5_153
+  - first:
+      213: -2551622303478633562
+    second: Untitled_Artwork-5_154
+  - first:
+      213: -7920069774667986014
+    second: Untitled_Artwork-5_155
+  - first:
+      213: -3450090760546416585
+    second: Untitled_Artwork-5_156
+  - first:
+      213: -6408003297820126925
+    second: Untitled_Artwork-5_157
+  - first:
+      213: 390812757827803655
+    second: Untitled_Artwork-5_158
+  - first:
+      213: -6831700462444276493
+    second: Untitled_Artwork-5_159
+  - first:
+      213: 4583471891556041340
+    second: Untitled_Artwork-5_160
+  - first:
+      213: 2393712030575360665
+    second: Untitled_Artwork-5_161
+  - first:
+      213: 5353374652617323529
+    second: Untitled_Artwork-5_162
+  - first:
+      213: -7210971602838072040
+    second: Untitled_Artwork-5_163
+  - first:
+      213: 2013738808851766109
+    second: Untitled_Artwork-5_164
+  - first:
+      213: 1174301343394713314
+    second: Untitled_Artwork-5_165
+  - first:
+      213: -2711982125627798786
+    second: Untitled_Artwork-5_166
+  - first:
+      213: -7788300765431807129
+    second: Untitled_Artwork-5_167
+  - first:
+      213: -4545065588773456367
+    second: Untitled_Artwork-5_168
+  - first:
+      213: 2644447698856845428
+    second: Untitled_Artwork-5_169
+  - first:
+      213: -344417338056813573
+    second: Untitled_Artwork-5_170
+  - first:
+      213: -8906996099513766801
+    second: Untitled_Artwork-5_171
+  - first:
+      213: 1675342931095331505
+    second: Untitled_Artwork-5_172
+  - first:
+      213: 6504728249468996555
+    second: Untitled_Artwork-5_173
+  - first:
+      213: 461750559363909570
+    second: Untitled_Artwork-5_174
+  - first:
+      213: -5617002313607166796
+    second: Untitled_Artwork-5_175
+  - first:
+      213: -3540402844116489931
+    second: Untitled_Artwork-5_176
+  - first:
+      213: 3271932517263688089
+    second: Untitled_Artwork-5_177
+  - first:
+      213: 4922957684323443407
+    second: Untitled_Artwork-5_178
+  - first:
+      213: -465576904874128776
+    second: Untitled_Artwork-5_179
+  - first:
+      213: -1226878956924285563
+    second: Untitled_Artwork-5_180
+  - first:
+      213: 4771136869192321199
+    second: Untitled_Artwork-5_181
+  - first:
+      213: 4084846727494639606
+    second: Untitled_Artwork-5_182
+  - first:
+      213: -4543572052203503722
+    second: Untitled_Artwork-5_183
+  - first:
+      213: 6144253579605043790
+    second: Untitled_Artwork-5_184
+  - first:
+      213: 311489468001870463
+    second: Untitled_Artwork-5_185
+  - first:
+      213: -8080464936613372835
+    second: Untitled_Artwork-5_186
+  - first:
+      213: 3456448233844261453
+    second: Untitled_Artwork-5_187
+  - first:
+      213: 3163027422829026162
+    second: Untitled_Artwork-5_188
+  - first:
+      213: -8482774901872596646
+    second: Untitled_Artwork-5_189
+  - first:
+      213: -8520388835542834964
+    second: Untitled_Artwork-5_190
+  - first:
+      213: 563468251558735784
+    second: Untitled_Artwork-5_191
+  - first:
+      213: 5107463859307781466
+    second: Untitled_Artwork-5_192
+  - first:
+      213: 11504066650248258
+    second: Untitled_Artwork-5_193
+  - first:
+      213: 3678516962855219893
+    second: Untitled_Artwork-5_194
+  - first:
+      213: 6904741561090459535
+    second: Untitled_Artwork-5_195
+  - first:
+      213: -2109706745714231078
+    second: Untitled_Artwork-5_196
+  - first:
+      213: 2621731870203811623
+    second: Untitled_Artwork-5_197
+  - first:
+      213: 3818803601672964053
+    second: Untitled_Artwork-5_198
+  - first:
+      213: -6351875660298444952
+    second: Untitled_Artwork-5_199
+  - first:
+      213: -6778194744595020365
+    second: Untitled_Artwork-5_200
+  - first:
+      213: 4475743520800097357
+    second: Untitled_Artwork-5_201
+  - first:
+      213: -6205320536055027044
+    second: Untitled_Artwork-5_202
+  - first:
+      213: -2140887444569655526
+    second: Untitled_Artwork-5_203
+  - first:
+      213: 8992704763047081069
+    second: Untitled_Artwork-5_204
+  - first:
+      213: 4358451207501577817
+    second: Untitled_Artwork-5_205
+  - first:
+      213: -5396405348928614766
+    second: Untitled_Artwork-5_206
+  - first:
+      213: 1136432361329093426
+    second: Untitled_Artwork-5_207
+  - first:
+      213: 8197047821183164391
+    second: Untitled_Artwork-5_208
+  - first:
+      213: -9059435890366577581
+    second: Untitled_Artwork-5_209
+  - first:
+      213: 7637598716387759328
+    second: Untitled_Artwork-5_210
+  - first:
+      213: -2024591676151280893
+    second: Untitled_Artwork-5_211
+  - first:
+      213: -3781291460819981576
+    second: Untitled_Artwork-5_212
+  - first:
+      213: -5443870157159331816
+    second: Untitled_Artwork-5_213
+  - first:
+      213: 5593829675914946100
+    second: Untitled_Artwork-5_214
+  - first:
+      213: 7285896637431637521
+    second: Untitled_Artwork-5_215
+  - first:
+      213: -6384014258398103851
+    second: Untitled_Artwork-5_216
+  - first:
+      213: 7123951151631290586
+    second: Untitled_Artwork-5_217
+  - first:
+      213: 2167150774470727407
+    second: Untitled_Artwork-5_218
+  - first:
+      213: 1115115485206580299
+    second: Untitled_Artwork-5_219
+  - first:
+      213: -980432663278344085
+    second: Untitled_Artwork-5_220
+  - first:
+      213: 5689548124567495595
+    second: Untitled_Artwork-5_221
+  - first:
+      213: 6782768950984059947
+    second: Untitled_Artwork-5_222
+  - first:
+      213: -9168515787674357173
+    second: Untitled_Artwork-5_223
+  - first:
+      213: 6852147063556169507
+    second: Untitled_Artwork-5_224
+  - first:
+      213: -7330241520773258897
+    second: Untitled_Artwork-5_225
+  - first:
+      213: 8395869758522033142
+    second: Untitled_Artwork-5_226
+  - first:
+      213: 380787039741199650
+    second: Untitled_Artwork-5_227
+  - first:
+      213: 2119513661704457741
+    second: Untitled_Artwork-5_228
+  - first:
+      213: 4580555836123304189
+    second: Untitled_Artwork-5_229
+  - first:
+      213: -2021674091502283871
+    second: Untitled_Artwork-5_230
+  - first:
+      213: 7770576329435619528
+    second: Untitled_Artwork-5_231
+  - first:
+      213: 1103550427195330447
+    second: Untitled_Artwork-5_232
+  - first:
+      213: 8531520855120670696
+    second: Untitled_Artwork-5_233
+  - first:
+      213: 270867626230558606
+    second: Untitled_Artwork-5_234
+  - first:
+      213: 1548723109724713638
+    second: Untitled_Artwork-5_235
+  - first:
+      213: 6225854751215245454
+    second: Untitled_Artwork-5_236
+  - first:
+      213: 3037573943111841976
+    second: Untitled_Artwork-5_237
+  - first:
+      213: -5439721373556599979
+    second: Untitled_Artwork-5_238
+  - first:
+      213: 5763021072879216936
+    second: Untitled_Artwork-5_239
+  - first:
+      213: 4118354294112683891
+    second: Untitled_Artwork-5_240
+  - first:
+      213: -556729427069994665
+    second: Untitled_Artwork-5_241
+  - first:
+      213: 9182117328073450925
+    second: Untitled_Artwork-5_242
+  - first:
+      213: -3137935184234235338
+    second: Untitled_Artwork-5_243
+  - first:
+      213: -991177299871748033
+    second: Untitled_Artwork-5_244
+  - first:
+      213: 1582764754005133335
+    second: Untitled_Artwork-5_245
+  - first:
+      213: -5588170195611194698
+    second: Untitled_Artwork-5_246
+  - first:
+      213: 464167213449153568
+    second: Untitled_Artwork-5_247
+  - first:
+      213: -7869771580443383801
+    second: Untitled_Artwork-5_248
+  - first:
+      213: -2262473749410121045
+    second: Untitled_Artwork-5_249
+  - first:
+      213: 2702375489264773600
+    second: Untitled_Artwork-5_250
+  - first:
+      213: 7618187034007800434
+    second: Untitled_Artwork-5_251
+  - first:
+      213: 239947715108862962
+    second: Untitled_Artwork-5_252
+  - first:
+      213: 6033992720680225439
+    second: Untitled_Artwork-5_253
+  - first:
+      213: 9205017744030181497
+    second: Untitled_Artwork-5_254
+  - first:
+      213: 8662327069760396496
+    second: Untitled_Artwork-5_255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_0
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 854
+        width: 6
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ccd531f828acff0800000000000000
+      internalID: -15056097725527025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_1
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 873
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76aa93e7b5281400800000000000000
+      internalID: 295027247320573565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_2
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 879
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b6abd83dbfcbec0800000000000000
+      internalID: -3549685520240317566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_3
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 876
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913c1f781b2fe1150800000000000000
+      internalID: 5845376210677383961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_4
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 893
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea565d2d173ab190800000000000000
+      internalID: -7945977994087605532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_5
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 853
+        width: 9
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f2613781e9764a0800000000000000
+      internalID: -6600132901040935097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_6
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 861
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8454e07852be6e20800000000000000
+      internalID: 3345807666103735437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_7
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 841
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627196a5eafe30ac0800000000000000
+      internalID: -3890002120997791962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_8
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 844
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3e936906d1e74c0800000000000000
+      internalID: -4287957494535691294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_9
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 843
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7602a467da0c4670800000000000000
+      internalID: 8524200114928092797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_10
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 840
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1ce7e81f5ef3340800000000000000
+      internalID: 4845844549714493862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_11
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 840
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc457878b0c745b0800000000000000
+      internalID: -5384122930970669876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_12
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 839
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681fc52ff117e1fa0800000000000000
+      internalID: -5828096485746740858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_13
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 821
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab3871e9d2908a50800000000000000
+      internalID: 6521373724920789933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_14
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 827
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed663c055b725650800000000000000
+      internalID: 6220169640559406561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_15
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 829
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30459163e81f7afe0800000000000000
+      internalID: -1177707184438815741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_16
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 824
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e611168c6b7ace6a0800000000000000
+      internalID: -6418570965422108306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_17
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 827
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd66945eccd9b1b00800000000000000
+      internalID: 800406862134077149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_18
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 836
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e01e0329eff6a150800000000000000
+      internalID: 5883671339986718950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_19
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 840
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fdeb4d0b0268d40800000000000000
+      internalID: 5586188331655290780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_20
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 845
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf5428defc2d1180800000000000000
+      internalID: -9143102195432661078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_21
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 837
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cc8c6774f80f8d10800000000000000
+      internalID: 2129930994838179011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_22
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 822
+        width: 14
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac4a9072e7871bc0800000000000000
+      internalID: -3812429152924316506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_23
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 832
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa80e6d60204ba80800000000000000
+      internalID: -8452128372269479262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_24
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 837
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e877a980438fef2c0800000000000000
+      internalID: -4395803283900696690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_25
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 811
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29332842783cd5640800000000000000
+      internalID: 5070423740689560466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_26
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 815
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9495758807f73410800000000000000
+      internalID: 1456904620448519326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_27
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 831
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96004353411826810800000000000000
+      internalID: 1757108728419844201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_28
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 790
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b1ca339345feda0800000000000000
+      internalID: -5913415181057385617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_29
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 811
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05296e8ee5deeeae0800000000000000
+      internalID: -1518015032487144880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_30
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 805
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b9ba3bb356ab530800000000000000
+      internalID: 3871518136770206472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_31
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 802
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51547c1af594ca870800000000000000
+      internalID: 8695405655630497045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_32
+      rect:
+        serializedVersion: 2
+        x: 1243
+        y: 784
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fdd5e8b4e2d7b2e0800000000000000
+      internalID: -2109986020603339273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_33
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 785
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d708f3662d99cd680800000000000000
+      internalID: -8728932848813244291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_34
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 785
+        width: 6
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da7514ca371b0db0800000000000000
+      internalID: -4824737034632070448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_35
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 785
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355dd4e4249158740800000000000000
+      internalID: 5153553121167660371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_36
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 784
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8bb39f001750d7c0800000000000000
+      internalID: -4048640338513642610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_37
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 779
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741a5330252e7e380800000000000000
+      internalID: -8941929693251788473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_38
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 767
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd52dd837dd46c4b0800000000000000
+      internalID: -5420559514726488611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_39
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 757
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f5332e2c90edab0800000000000000
+      internalID: -4981533405201866849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_40
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 773
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1ebe2a7c9737930800000000000000
+      internalID: 4139786380822438369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_41
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 767
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d87eda8f5e663fc0800000000000000
+      internalID: -3515501102485309224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_42
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 775
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e2d16f65116884a0800000000000000
+      internalID: -6590911309965831451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_43
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 781
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c24488cc0a355500800000000000000
+      internalID: 384277169788175047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_44
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 783
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89e2305f47180afa0800000000000000
+      internalID: -5791486781471641960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_45
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 768
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7bb943d54e5e6d0800000000000000
+      internalID: -2961710090960521219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_46
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 775
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c9f146d57bbe910800000000000000
+      internalID: 1867788082214837396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_47
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 772
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f97d47ee14256ec0800000000000000
+      internalID: -3574411014100387335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_48
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 770
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232a4024c349be260800000000000000
+      internalID: 7127953821770490418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_49
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 761
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5fe2e9970b331590800000000000000
+      internalID: -7704749633668190369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_50
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 751
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b31e14dfd2aa4210800000000000000
+      internalID: 1318044923179439025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_51
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 751
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc194104daac513f0800000000000000
+      internalID: -930614902528896563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_52
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 737
+        width: 13
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143fcf9a7b834b3c0800000000000000
+      internalID: -4344785379023588543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_53
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 750
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba2c5a548c9af420800000000000000
+      internalID: 2664614221808675507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_54
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 757
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f1de2ffea8d38e40800000000000000
+      internalID: 5657603803024642546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_55
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 760
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1de99d38987a6370800000000000000
+      internalID: 8316592257156902171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_56
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 757
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad41476ab36fe880800000000000000
+      internalID: -8579529112870105693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_57
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 755
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 422d4d2d147f76a70800000000000000
+      internalID: 8820290257310503460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_58
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 725
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f916b40c26dfdc0800000000000000
+      internalID: -3603615548788596884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_59
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 742
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b26358772685effd0800000000000000
+      internalID: -2306308779231857109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_60
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 736
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77347de63f970f670800000000000000
+      internalID: 8570484177329668983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_61
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 716
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e0a030a596c4780800000000000000
+      internalID: -8697460945040306586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_62
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 698
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6232ad571542027c0800000000000000
+      internalID: -4098235728618970330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_63
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 703
+        width: 6
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213f58e1c617b0410800000000000000
+      internalID: 1444372814684877586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_64
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 693
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6375b22296999f100800000000000000
+      internalID: 142313540062762806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_65
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 710
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 557c601075f25ffd0800000000000000
+      internalID: -2308887183231629483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_66
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 711
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d75cecb1bf8a6d0800000000000000
+      internalID: -2978855056653845200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_67
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 714
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968b55535c406c210800000000000000
+      internalID: 1352773983121291369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_68
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 715
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92a4439efaf0b5e0800000000000000
+      internalID: -1895739471823592806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_69
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 715
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf0791e0fe16f430800000000000000
+      internalID: 3816271754168831915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_70
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 715
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61fd6a5ac685e410800000000000000
+      internalID: 1505757854083969391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_71
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 717
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f3417ad67ea1680800000000000000
+      internalID: -8783453665092157553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_72
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 716
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3fe02fbac5ff59e0800000000000000
+      internalID: -1630314288946024645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_73
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 717
+        width: 8
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298a2d6e1ddba8ba0800000000000000
+      internalID: -6085843237219424110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_74
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 718
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8dfd3127c86c480800000000000000
+      internalID: -8879255193726756698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_75
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 715
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033f0eb2b3852c1e0800000000000000
+      internalID: -2179082258531421392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_76
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 713
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b412a847b885a10800000000000000
+      internalID: 1898420575586569096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_77
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 711
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d2ad0fe4858c140800000000000000
+      internalID: 4740135703878970767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_78
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 707
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7c2954fc2d29d80800000000000000
+      internalID: -8245296180094646296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_79
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 704
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c493ae8e5bab51510800000000000000
+      internalID: 1519325739766921548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_80
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 693
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a5530781983a3d0800000000000000
+      internalID: -3196560572448155069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_81
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 679
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd39461424032ec0800000000000000
+      internalID: -3593023524672291343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_82
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 690
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27d5ebbab32b76db0800000000000000
+      internalID: -4798670908585779854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_83
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 691
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705246e6810ed7f60800000000000000
+      internalID: 8033823705834726663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_84
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 695
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb54367f711415290800000000000000
+      internalID: -7903464299867978309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_85
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 695
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71cfe6a234ac6da60800000000000000
+      internalID: 7698563002859977751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_86
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 691
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd855c1fb83b7c0a0800000000000000
+      internalID: -6861318093637592868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_87
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 652
+        width: 68
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc05e5146b3e76340800000000000000
+      internalID: 4857101095062622412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_88
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 636
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e8104f83e672470800000000000000
+      internalID: 8369779623382322815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_89
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 637
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5649c3654873b9200800000000000000
+      internalID: 187804850988029029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_90
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 640
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f79ce53ce99647830800000000000000
+      internalID: 4067992494025918847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_91
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 635
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53d38a8f0877de90800000000000000
+      internalID: -7000995087580408995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_92
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 644
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089e83dc6f7277580800000000000000
+      internalID: -8829544603478070912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_93
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 647
+        width: 39
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0d778b7b114e220800000000000000
+      internalID: 2514153972751126700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_94
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 647
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dfaf93b53e78c0c0800000000000000
+      internalID: -4555252253973303339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_95
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 648
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc0a22796b40aee0800000000000000
+      internalID: -1251917780149990210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_96
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 648
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54082215963f52b20800000000000000
+      internalID: 3109158751427526725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_97
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 649
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633ef0b11be002dc0800000000000000
+      internalID: -3665913942853557450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_98
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 649
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe34315acacfbb70800000000000000
+      internalID: 8917068757511454458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_99
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 647
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bed9fd969d3954500800000000000000
+      internalID: 379872305576123883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_100
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 648
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90293cdc5e0f3dde0800000000000000
+      internalID: -1309438196844359159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_101
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 636
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9c2724a6fc61ec0800000000000000
+      internalID: -3596459197120460357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_102
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 640
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532f3367905220200800000000000000
+      internalID: 144718860597326389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_103
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 637
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ac34dae522761e0800000000000000
+      internalID: -2204755702545397193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_104
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 633
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5facb22f10e46c30800000000000000
+      internalID: 4351849564278140763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_105
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 612
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693a5e59b47eed420800000000000000
+      internalID: 2656815142018589590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_106
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 620
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f365689c65d9460800000000000000
+      internalID: 7250046398678581149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_107
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 624
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d4e8dea33505b30800000000000000
+      internalID: 4274007558933335444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_108
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 629
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ccd4fb0aa7c43a0800000000000000
+      internalID: -6679829316474385369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_109
+      rect:
+        serializedVersion: 2
+        x: 1495
+        y: 630
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38820de592fd8ac00800000000000000
+      internalID: 912224293319878787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_110
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 592
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8f3a97285789a30800000000000000
+      internalID: 4222253853906827500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_111
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 606
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191aec71591d46eb0800000000000000
+      internalID: -4727423270552428143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_112
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 584
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7e0f188afdc17b0800000000000000
+      internalID: -5252077150593292361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_113
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 570
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb9f327e8b9c7700800000000000000
+      internalID: 539477091482049475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_114
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 572
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5ef33a225442860800000000000000
+      internalID: 7504198894176167412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_115
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 574
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed54d648c5bdef810800000000000000
+      internalID: 1801118091400005086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_116
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 565
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b16024d96599bee0800000000000000
+      internalID: -1244799540228234825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_117
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 571
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95cc253725f86fb10800000000000000
+      internalID: 2014955467579771993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_118
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 584
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edfe28eae6a69d40800000000000000
+      internalID: 5590839515275001318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_119
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 585
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd28693e65fb1430800000000000000
+      internalID: 3754864568101776891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_120
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 585
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf7979cb67135550800000000000000
+      internalID: 6148283667999981530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_121
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 586
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f46a0619509ea50800000000000000
+      internalID: 6550773254937005908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_122
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 587
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197d38fc614b1cf40800000000000000
+      internalID: 5747072609565267857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_123
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 587
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 164c1e0f2e308ad90800000000000000
+      internalID: -7086409740428655519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_124
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 586
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c4167d8ea66a1a0800000000000000
+      internalID: -6798629039190750181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_125
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 583
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b82be49d8012e790800000000000000
+      internalID: -7502415828970952519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_126
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 582
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4924b7cf10e7088a0800000000000000
+      internalID: -6304900931322690924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_127
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 579
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9237460c4db8ffde0800000000000000
+      internalID: -1297164421782277335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_128
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 570
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe56773d5cbb7950800000000000000
+      internalID: 6447954400059481846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_129
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 558
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af84be36ec35df30800000000000000
+      internalID: 4599649554020994982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_130
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 567
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c95ea61f050b2770800000000000000
+      internalID: 8586962676875155905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_131
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 563
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a220e1b9d9d976840800000000000000
+      internalID: 5217311993569870378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_132
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 578
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65cc77a3802d1c3f0800000000000000
+      internalID: -882193119205405610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_133
+      rect:
+        serializedVersion: 2
+        x: 1435
+        y: 577
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b04de0f4ad51c160800000000000000
+      internalID: 7044014255182266553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_134
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 573
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: decfa30fd6181bcc0800000000000000
+      internalID: -3697031509912650515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_135
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 567
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a245101d2c14a60800000000000000
+      internalID: 7656615044432800311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_136
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 566
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9227095e5f0319270800000000000000
+      internalID: 8255433424623399465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_137
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 530
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a383b548416a38380800000000000000
+      internalID: -8970143425741768646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_138
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 531
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419c03e1e9647cd30800000000000000
+      internalID: 4451604401604315412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_139
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 537
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e1cba159d621180800000000000000
+      internalID: -9146127406069965187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_140
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 542
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d986515a56377ab0800000000000000
+      internalID: -5010476298886805031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_141
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 538
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a117ad72aaee66060800000000000000
+      internalID: 6946501889846047002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_142
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 516
+        width: 38
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ec770f0844f5870800000000000000
+      internalID: 8673726727919750727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_143
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 496
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f5944e26b222e80800000000000000
+      internalID: -8204947867378819221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_144
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 503
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e63928b7fb8189380800000000000000
+      internalID: -8964387847590997138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_145
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 504
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 919af6f5bf6abd9e0800000000000000
+      internalID: -1595498044404553447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_146
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 506
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dc4b0838e4921490800000000000000
+      internalID: -7776989881421837098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_147
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 500
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def0ef18912857520800000000000000
+      internalID: 2699206597745184749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_148
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 510
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097bddaef07809610800000000000000
+      internalID: 1625947967915407248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_149
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 510
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1cc6e73a9a73f70800000000000000
+      internalID: 9166982086201754048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_150
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 510
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ccbaf4073ca7380800000000000000
+      internalID: -8972644420441879536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_151
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 510
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5363764a37e7814f0800000000000000
+      internalID: -857796693869513163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_152
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 511
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b159f169e10dacfd0800000000000000
+      internalID: -2320813828169820901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_153
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 499
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcb889c35d2823c0800000000000000
+      internalID: -4384204399358460686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_154
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 504
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab2138b801d69cd0800000000000000
+      internalID: -2551622303478633562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_155
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 507
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab4b949082461290800000000000000
+      internalID: -7920069774667986014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_156
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 503
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73806ce8bb0de10d0800000000000000
+      internalID: -3450090760546416585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_157
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 501
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33156e1a3f23217a0800000000000000
+      internalID: -6408003297820126925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_158
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 500
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a5404f1227c6500800000000000000
+      internalID: 390812757827803655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_159
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 499
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4132410ace031a0800000000000000
+      internalID: -6831700462444276493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_160
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 483
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c728f2ea663cb9f30800000000000000
+      internalID: 4583471891556041340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_161
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 489
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99af50dc86c283120800000000000000
+      internalID: 2393712030575360665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_162
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 492
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904f5d612e10b4a40800000000000000
+      internalID: 5353374652617323529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_163
+      rect:
+        serializedVersion: 2
+        x: 1509
+        y: 499
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8155867588b7deb90800000000000000
+      internalID: -7210971602838072040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_164
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 457
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b170407cc32fb10800000000000000
+      internalID: 2013738808851766109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_165
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 460
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee4e40a9d4fb4010800000000000000
+      internalID: 1174301343394713314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_166
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 472
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa0fbc10aa1d5ad0800000000000000
+      internalID: -2711982125627798786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_167
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 472
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763c880d7b56ae390800000000000000
+      internalID: -7788300765431807129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_168
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 446
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1167e448deeace0c0800000000000000
+      internalID: -4545065588773456367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_169
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 451
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4702675db27f2b420800000000000000
+      internalID: 2644447698856845428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_170
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 446
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf353ae7142683bf0800000000000000
+      internalID: -344417338056813573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_171
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 428
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c21b02d3ef36480800000000000000
+      internalID: -8906996099513766801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_172
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 439
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b226ecf483004710800000000000000
+      internalID: 1675342931095331505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_173
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 443
+        width: 39
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb4c0e11ef654a50800000000000000
+      internalID: 6504728249468996555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_174
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 445
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c749b1ffa7786600800000000000000
+      internalID: 461750559363909570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_175
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 439
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4c5eae7266c02b0800000000000000
+      internalID: -5617002313607166796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_176
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 443
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53967a20f56fddec0800000000000000
+      internalID: -3540402844116489931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_177
+      rect:
+        serializedVersion: 2
+        x: 1354
+        y: 444
+        width: 31
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9914d8cf94d386d20800000000000000
+      internalID: 3271932517263688089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_178
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 444
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc2e0625eebd15440800000000000000
+      internalID: 4922957684323443407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_179
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 445
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a0a519540f989f0800000000000000
+      internalID: -465576904874128776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_180
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 444
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58d4026c61049fee0800000000000000
+      internalID: -1226878956924285563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_181
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 438
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa84af634bb763240800000000000000
+      internalID: 4771136869192321199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_182
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 423
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff1c3ac47a40b830800000000000000
+      internalID: 4084846727494639606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_183
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 412
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f74099a4df1f0c0800000000000000
+      internalID: -4543572052203503722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_184
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 415
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ae746b316c44550800000000000000
+      internalID: 6144253579605043790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_185
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 418
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72e6835502a25400800000000000000
+      internalID: 311489468001870463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_186
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 410
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c1929c3fb6cdf80800000000000000
+      internalID: -8080464936613372835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_187
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 427
+        width: 41
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4240da0b55c7ff20800000000000000
+      internalID: 3456448233844261453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_188
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 428
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b1b80cea455eb20800000000000000
+      internalID: 3163027422829026162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_189
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 426
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59e840ab21274a80800000000000000
+      internalID: -8482774901872596646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_190
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 422
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0e34d3f7f71c980800000000000000
+      internalID: -8520388835542834964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_191
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 386
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af6e50b367d1d700800000000000000
+      internalID: 563468251558735784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_192
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 401
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d9f2dc15b51e640800000000000000
+      internalID: 5107463859307781466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_193
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 408
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 244192e33eed82000800000000000000
+      internalID: 11504066650248258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_194
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 379
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2fb3720b7bc0330800000000000000
+      internalID: 3678516962855219893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_195
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 378
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f874caeedd192df50800000000000000
+      internalID: 6904741561090459535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_196
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 380
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad8357974e0d8b2e0800000000000000
+      internalID: -2109706745714231078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_197
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 382
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72791d3de33426420800000000000000
+      internalID: 2621731870203811623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_198
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 395
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d703b094ad1ff430800000000000000
+      internalID: 3818803601672964053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_199
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 396
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f167a9dba99d7a0800000000000000
+      internalID: -6351875660298444952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_200
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 369
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b58efdcac30fe1a0800000000000000
+      internalID: -6778194744595020365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_201
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 372
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44cb07c4090d1e30800000000000000
+      internalID: 4475743520800097357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_202
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 373
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ae00389d542e9a0800000000000000
+      internalID: -6205320536055027044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_203
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 382
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17f45a463a0a42e0800000000000000
+      internalID: -2140887444569655526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_204
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 350
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64726b26518ccc70800000000000000
+      internalID: 8992704763047081069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_205
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 363
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ef00af7445c7c30800000000000000
+      internalID: 4358451207501577817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_206
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 365
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e87113ded1c15b0800000000000000
+      internalID: -5396405348928614766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_207
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 326
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b6748263b65cf00800000000000000
+      internalID: 1136432361329093426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_208
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 335
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef13844093c1c170800000000000000
+      internalID: 8197047821183164391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_209
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 344
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35486418e0b664280800000000000000
+      internalID: -9059435890366577581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_210
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 326
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4954b11933ef960800000000000000
+      internalID: 7637598716387759328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_211
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 327
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b4ac7e89437e3e0800000000000000
+      internalID: -2024591676151280893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_212
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 326
+        width: 40
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fa6b955377268bc0800000000000000
+      internalID: -3781291460819981576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_213
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 327
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8180b275fec7374b0800000000000000
+      internalID: -5443870157159331816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_214
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 306
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436e2fee37641ad40800000000000000
+      internalID: 5593829675914946100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_215
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 317
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1166350b364bc1560800000000000000
+      internalID: 7285896637431637521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_216
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 319
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6f62f1bdc6767a0800000000000000
+      internalID: -6384014258398103851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_217
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 323
+        width: 30
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0d73ef3db5dd260800000000000000
+      internalID: 7123951151631290586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_218
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 325
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe65a07b524431e10800000000000000
+      internalID: 2167150774470727407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_219
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 322
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c864b20afa97f00800000000000000
+      internalID: 1115115485206580299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_220
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 307
+        width: 42
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68aa13ffadc462f0800000000000000
+      internalID: -980432663278344085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_221
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 305
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3e551ffd555fe40800000000000000
+      internalID: 5689548124567495595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_222
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 301
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c24fc9c6c312e50800000000000000
+      internalID: 6782768950984059947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_223
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 304
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42fb1ec773e2c080800000000000000
+      internalID: -9168515787674357173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_224
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 312
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f50083377b71f50800000000000000
+      internalID: 6852147063556169507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_225
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 302
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61ad749c20c54a90800000000000000
+      internalID: -7330241520773258897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_226
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 274
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f38629ef0f148470800000000000000
+      internalID: 8395869758522033142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_227
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 281
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225c8de8bc3d84500800000000000000
+      internalID: 380787039741199650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_228
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 262
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e4b7612760a6d10800000000000000
+      internalID: 2119513661704457741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_229
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 266
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0d8fd9347619f30800000000000000
+      internalID: 4580555836123304189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_230
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 268
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a35564002291f3e0800000000000000
+      internalID: -2021674091502283871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_231
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 269
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0a1185002a6db60800000000000000
+      internalID: 7770576329435619528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_232
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 268
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f45b44449905f00800000000000000
+      internalID: 1103550427195330447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_233
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 271
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efed4b040d066670800000000000000
+      internalID: 8531520855120670696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_234
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 270
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f20a2cba052c300800000000000000
+      internalID: 270867626230558606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_235
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 270
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a2749a767b2e7510800000000000000
+      internalID: 1548723109724713638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_236
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 274
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e88dc5509eda66650800000000000000
+      internalID: 6225854751215245454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_237
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 275
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8f9225861a72a20800000000000000
+      internalID: 3037573943111841976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_238
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 275
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5531f0c4b3a3284b0800000000000000
+      internalID: -5439721373556599979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_239
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 271
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8296e0ac12d5aff40800000000000000
+      internalID: 5763021072879216936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_240
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 266
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3778ac71965572930800000000000000
+      internalID: 4118354294112683891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_241
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 263
+        width: 48
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7597c7729891648f0800000000000000
+      internalID: -556729427069994665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_242
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 258
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5e6c99f0f6d6f70800000000000000
+      internalID: 9182117328073450925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_243
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 235
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ab48f4390d374d0800000000000000
+      internalID: -3137935184234235338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_244
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 240
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30b6bb4f71ae32f0800000000000000
+      internalID: -991177299871748033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_245
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 240
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7180c7d682c17f510800000000000000
+      internalID: 1582764754005133335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_246
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 246
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba6b2280d4d272b0800000000000000
+      internalID: -5588170195611194698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_247
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 246
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c05021f9d017600800000000000000
+      internalID: 464167213449153568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_248
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 254
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70825348174f8c290800000000000000
+      internalID: -7869771580443383801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_249
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 256
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa73ccac141a90e0800000000000000
+      internalID: -2262473749410121045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_250
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 253
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9695f8034c08520800000000000000
+      internalID: 2702375489264773600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_251
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 251
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a858a9ebc39b960800000000000000
+      internalID: 7618187034007800434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_252
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 244
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbfab3fc27745300800000000000000
+      internalID: 239947715108862962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_253
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 241
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a0075f86c0db350800000000000000
+      internalID: 6033992720680225439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_254
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 229
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97826103edacebf70800000000000000
+      internalID: 9205017744030181497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Untitled_Artwork-5_255
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 240
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc91513394c63870800000000000000
+      internalID: 8662327069760396496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Untitled_Artwork-5_0: -15056097725527025
+      Untitled_Artwork-5_1: 295027247320573565
+      Untitled_Artwork-5_10: 4845844549714493862
+      Untitled_Artwork-5_100: -1309438196844359159
+      Untitled_Artwork-5_101: -3596459197120460357
+      Untitled_Artwork-5_102: 144718860597326389
+      Untitled_Artwork-5_103: -2204755702545397193
+      Untitled_Artwork-5_104: 4351849564278140763
+      Untitled_Artwork-5_105: 2656815142018589590
+      Untitled_Artwork-5_106: 7250046398678581149
+      Untitled_Artwork-5_107: 4274007558933335444
+      Untitled_Artwork-5_108: -6679829316474385369
+      Untitled_Artwork-5_109: 912224293319878787
+      Untitled_Artwork-5_11: -5384122930970669876
+      Untitled_Artwork-5_110: 4222253853906827500
+      Untitled_Artwork-5_111: -4727423270552428143
+      Untitled_Artwork-5_112: -5252077150593292361
+      Untitled_Artwork-5_113: 539477091482049475
+      Untitled_Artwork-5_114: 7504198894176167412
+      Untitled_Artwork-5_115: 1801118091400005086
+      Untitled_Artwork-5_116: -1244799540228234825
+      Untitled_Artwork-5_117: 2014955467579771993
+      Untitled_Artwork-5_118: 5590839515275001318
+      Untitled_Artwork-5_119: 3754864568101776891
+      Untitled_Artwork-5_12: -5828096485746740858
+      Untitled_Artwork-5_120: 6148283667999981530
+      Untitled_Artwork-5_121: 6550773254937005908
+      Untitled_Artwork-5_122: 5747072609565267857
+      Untitled_Artwork-5_123: -7086409740428655519
+      Untitled_Artwork-5_124: -6798629039190750181
+      Untitled_Artwork-5_125: -7502415828970952519
+      Untitled_Artwork-5_126: -6304900931322690924
+      Untitled_Artwork-5_127: -1297164421782277335
+      Untitled_Artwork-5_128: 6447954400059481846
+      Untitled_Artwork-5_129: 4599649554020994982
+      Untitled_Artwork-5_13: 6521373724920789933
+      Untitled_Artwork-5_130: 8586962676875155905
+      Untitled_Artwork-5_131: 5217311993569870378
+      Untitled_Artwork-5_132: -882193119205405610
+      Untitled_Artwork-5_133: 7044014255182266553
+      Untitled_Artwork-5_134: -3697031509912650515
+      Untitled_Artwork-5_135: 7656615044432800311
+      Untitled_Artwork-5_136: 8255433424623399465
+      Untitled_Artwork-5_137: -8970143425741768646
+      Untitled_Artwork-5_138: 4451604401604315412
+      Untitled_Artwork-5_139: -9146127406069965187
+      Untitled_Artwork-5_14: 6220169640559406561
+      Untitled_Artwork-5_140: -5010476298886805031
+      Untitled_Artwork-5_141: 6946501889846047002
+      Untitled_Artwork-5_142: 8673726727919750727
+      Untitled_Artwork-5_143: -8204947867378819221
+      Untitled_Artwork-5_144: -8964387847590997138
+      Untitled_Artwork-5_145: -1595498044404553447
+      Untitled_Artwork-5_146: -7776989881421837098
+      Untitled_Artwork-5_147: 2699206597745184749
+      Untitled_Artwork-5_148: 1625947967915407248
+      Untitled_Artwork-5_149: 9166982086201754048
+      Untitled_Artwork-5_15: -1177707184438815741
+      Untitled_Artwork-5_150: -8972644420441879536
+      Untitled_Artwork-5_151: -857796693869513163
+      Untitled_Artwork-5_152: -2320813828169820901
+      Untitled_Artwork-5_153: -4384204399358460686
+      Untitled_Artwork-5_154: -2551622303478633562
+      Untitled_Artwork-5_155: -7920069774667986014
+      Untitled_Artwork-5_156: -3450090760546416585
+      Untitled_Artwork-5_157: -6408003297820126925
+      Untitled_Artwork-5_158: 390812757827803655
+      Untitled_Artwork-5_159: -6831700462444276493
+      Untitled_Artwork-5_16: -6418570965422108306
+      Untitled_Artwork-5_160: 4583471891556041340
+      Untitled_Artwork-5_161: 2393712030575360665
+      Untitled_Artwork-5_162: 5353374652617323529
+      Untitled_Artwork-5_163: -7210971602838072040
+      Untitled_Artwork-5_164: 2013738808851766109
+      Untitled_Artwork-5_165: 1174301343394713314
+      Untitled_Artwork-5_166: -2711982125627798786
+      Untitled_Artwork-5_167: -7788300765431807129
+      Untitled_Artwork-5_168: -4545065588773456367
+      Untitled_Artwork-5_169: 2644447698856845428
+      Untitled_Artwork-5_17: 800406862134077149
+      Untitled_Artwork-5_170: -344417338056813573
+      Untitled_Artwork-5_171: -8906996099513766801
+      Untitled_Artwork-5_172: 1675342931095331505
+      Untitled_Artwork-5_173: 6504728249468996555
+      Untitled_Artwork-5_174: 461750559363909570
+      Untitled_Artwork-5_175: -5617002313607166796
+      Untitled_Artwork-5_176: -3540402844116489931
+      Untitled_Artwork-5_177: 3271932517263688089
+      Untitled_Artwork-5_178: 4922957684323443407
+      Untitled_Artwork-5_179: -465576904874128776
+      Untitled_Artwork-5_18: 5883671339986718950
+      Untitled_Artwork-5_180: -1226878956924285563
+      Untitled_Artwork-5_181: 4771136869192321199
+      Untitled_Artwork-5_182: 4084846727494639606
+      Untitled_Artwork-5_183: -4543572052203503722
+      Untitled_Artwork-5_184: 6144253579605043790
+      Untitled_Artwork-5_185: 311489468001870463
+      Untitled_Artwork-5_186: -8080464936613372835
+      Untitled_Artwork-5_187: 3456448233844261453
+      Untitled_Artwork-5_188: 3163027422829026162
+      Untitled_Artwork-5_189: -8482774901872596646
+      Untitled_Artwork-5_19: 5586188331655290780
+      Untitled_Artwork-5_190: -8520388835542834964
+      Untitled_Artwork-5_191: 563468251558735784
+      Untitled_Artwork-5_192: 5107463859307781466
+      Untitled_Artwork-5_193: 11504066650248258
+      Untitled_Artwork-5_194: 3678516962855219893
+      Untitled_Artwork-5_195: 6904741561090459535
+      Untitled_Artwork-5_196: -2109706745714231078
+      Untitled_Artwork-5_197: 2621731870203811623
+      Untitled_Artwork-5_198: 3818803601672964053
+      Untitled_Artwork-5_199: -6351875660298444952
+      Untitled_Artwork-5_2: -3549685520240317566
+      Untitled_Artwork-5_20: -9143102195432661078
+      Untitled_Artwork-5_200: -6778194744595020365
+      Untitled_Artwork-5_201: 4475743520800097357
+      Untitled_Artwork-5_202: -6205320536055027044
+      Untitled_Artwork-5_203: -2140887444569655526
+      Untitled_Artwork-5_204: 8992704763047081069
+      Untitled_Artwork-5_205: 4358451207501577817
+      Untitled_Artwork-5_206: -5396405348928614766
+      Untitled_Artwork-5_207: 1136432361329093426
+      Untitled_Artwork-5_208: 8197047821183164391
+      Untitled_Artwork-5_209: -9059435890366577581
+      Untitled_Artwork-5_21: 2129930994838179011
+      Untitled_Artwork-5_210: 7637598716387759328
+      Untitled_Artwork-5_211: -2024591676151280893
+      Untitled_Artwork-5_212: -3781291460819981576
+      Untitled_Artwork-5_213: -5443870157159331816
+      Untitled_Artwork-5_214: 5593829675914946100
+      Untitled_Artwork-5_215: 7285896637431637521
+      Untitled_Artwork-5_216: -6384014258398103851
+      Untitled_Artwork-5_217: 7123951151631290586
+      Untitled_Artwork-5_218: 2167150774470727407
+      Untitled_Artwork-5_219: 1115115485206580299
+      Untitled_Artwork-5_22: -3812429152924316506
+      Untitled_Artwork-5_220: -980432663278344085
+      Untitled_Artwork-5_221: 5689548124567495595
+      Untitled_Artwork-5_222: 6782768950984059947
+      Untitled_Artwork-5_223: -9168515787674357173
+      Untitled_Artwork-5_224: 6852147063556169507
+      Untitled_Artwork-5_225: -7330241520773258897
+      Untitled_Artwork-5_226: 8395869758522033142
+      Untitled_Artwork-5_227: 380787039741199650
+      Untitled_Artwork-5_228: 2119513661704457741
+      Untitled_Artwork-5_229: 4580555836123304189
+      Untitled_Artwork-5_23: -8452128372269479262
+      Untitled_Artwork-5_230: -2021674091502283871
+      Untitled_Artwork-5_231: 7770576329435619528
+      Untitled_Artwork-5_232: 1103550427195330447
+      Untitled_Artwork-5_233: 8531520855120670696
+      Untitled_Artwork-5_234: 270867626230558606
+      Untitled_Artwork-5_235: 1548723109724713638
+      Untitled_Artwork-5_236: 6225854751215245454
+      Untitled_Artwork-5_237: 3037573943111841976
+      Untitled_Artwork-5_238: -5439721373556599979
+      Untitled_Artwork-5_239: 5763021072879216936
+      Untitled_Artwork-5_24: -4395803283900696690
+      Untitled_Artwork-5_240: 4118354294112683891
+      Untitled_Artwork-5_241: -556729427069994665
+      Untitled_Artwork-5_242: 9182117328073450925
+      Untitled_Artwork-5_243: -3137935184234235338
+      Untitled_Artwork-5_244: -991177299871748033
+      Untitled_Artwork-5_245: 1582764754005133335
+      Untitled_Artwork-5_246: -5588170195611194698
+      Untitled_Artwork-5_247: 464167213449153568
+      Untitled_Artwork-5_248: -7869771580443383801
+      Untitled_Artwork-5_249: -2262473749410121045
+      Untitled_Artwork-5_25: 5070423740689560466
+      Untitled_Artwork-5_250: 2702375489264773600
+      Untitled_Artwork-5_251: 7618187034007800434
+      Untitled_Artwork-5_252: 239947715108862962
+      Untitled_Artwork-5_253: 6033992720680225439
+      Untitled_Artwork-5_254: 9205017744030181497
+      Untitled_Artwork-5_255: 8662327069760396496
+      Untitled_Artwork-5_26: 1456904620448519326
+      Untitled_Artwork-5_27: 1757108728419844201
+      Untitled_Artwork-5_28: -5913415181057385617
+      Untitled_Artwork-5_29: -1518015032487144880
+      Untitled_Artwork-5_3: 5845376210677383961
+      Untitled_Artwork-5_30: 3871518136770206472
+      Untitled_Artwork-5_31: 8695405655630497045
+      Untitled_Artwork-5_32: -2109986020603339273
+      Untitled_Artwork-5_33: -8728932848813244291
+      Untitled_Artwork-5_34: -4824737034632070448
+      Untitled_Artwork-5_35: 5153553121167660371
+      Untitled_Artwork-5_36: -4048640338513642610
+      Untitled_Artwork-5_37: -8941929693251788473
+      Untitled_Artwork-5_38: -5420559514726488611
+      Untitled_Artwork-5_39: -4981533405201866849
+      Untitled_Artwork-5_4: -7945977994087605532
+      Untitled_Artwork-5_40: 4139786380822438369
+      Untitled_Artwork-5_41: -3515501102485309224
+      Untitled_Artwork-5_42: -6590911309965831451
+      Untitled_Artwork-5_43: 384277169788175047
+      Untitled_Artwork-5_44: -5791486781471641960
+      Untitled_Artwork-5_45: -2961710090960521219
+      Untitled_Artwork-5_46: 1867788082214837396
+      Untitled_Artwork-5_47: -3574411014100387335
+      Untitled_Artwork-5_48: 7127953821770490418
+      Untitled_Artwork-5_49: -7704749633668190369
+      Untitled_Artwork-5_5: -6600132901040935097
+      Untitled_Artwork-5_50: 1318044923179439025
+      Untitled_Artwork-5_51: -930614902528896563
+      Untitled_Artwork-5_52: -4344785379023588543
+      Untitled_Artwork-5_53: 2664614221808675507
+      Untitled_Artwork-5_54: 5657603803024642546
+      Untitled_Artwork-5_55: 8316592257156902171
+      Untitled_Artwork-5_56: -8579529112870105693
+      Untitled_Artwork-5_57: 8820290257310503460
+      Untitled_Artwork-5_58: -3603615548788596884
+      Untitled_Artwork-5_59: -2306308779231857109
+      Untitled_Artwork-5_6: 3345807666103735437
+      Untitled_Artwork-5_60: 8570484177329668983
+      Untitled_Artwork-5_61: -8697460945040306586
+      Untitled_Artwork-5_62: -4098235728618970330
+      Untitled_Artwork-5_63: 1444372814684877586
+      Untitled_Artwork-5_64: 142313540062762806
+      Untitled_Artwork-5_65: -2308887183231629483
+      Untitled_Artwork-5_66: -2978855056653845200
+      Untitled_Artwork-5_67: 1352773983121291369
+      Untitled_Artwork-5_68: -1895739471823592806
+      Untitled_Artwork-5_69: 3816271754168831915
+      Untitled_Artwork-5_7: -3890002120997791962
+      Untitled_Artwork-5_70: 1505757854083969391
+      Untitled_Artwork-5_71: -8783453665092157553
+      Untitled_Artwork-5_72: -1630314288946024645
+      Untitled_Artwork-5_73: -6085843237219424110
+      Untitled_Artwork-5_74: -8879255193726756698
+      Untitled_Artwork-5_75: -2179082258531421392
+      Untitled_Artwork-5_76: 1898420575586569096
+      Untitled_Artwork-5_77: 4740135703878970767
+      Untitled_Artwork-5_78: -8245296180094646296
+      Untitled_Artwork-5_79: 1519325739766921548
+      Untitled_Artwork-5_8: -4287957494535691294
+      Untitled_Artwork-5_80: -3196560572448155069
+      Untitled_Artwork-5_81: -3593023524672291343
+      Untitled_Artwork-5_82: -4798670908585779854
+      Untitled_Artwork-5_83: 8033823705834726663
+      Untitled_Artwork-5_84: -7903464299867978309
+      Untitled_Artwork-5_85: 7698563002859977751
+      Untitled_Artwork-5_86: -6861318093637592868
+      Untitled_Artwork-5_87: 4857101095062622412
+      Untitled_Artwork-5_88: 8369779623382322815
+      Untitled_Artwork-5_89: 187804850988029029
+      Untitled_Artwork-5_9: 8524200114928092797
+      Untitled_Artwork-5_90: 4067992494025918847
+      Untitled_Artwork-5_91: -7000995087580408995
+      Untitled_Artwork-5_92: -8829544603478070912
+      Untitled_Artwork-5_93: 2514153972751126700
+      Untitled_Artwork-5_94: -4555252253973303339
+      Untitled_Artwork-5_95: -1251917780149990210
+      Untitled_Artwork-5_96: 3109158751427526725
+      Untitled_Artwork-5_97: -3665913942853557450
+      Untitled_Artwork-5_98: 8917068757511454458
+      Untitled_Artwork-5_99: 379872305576123883
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
