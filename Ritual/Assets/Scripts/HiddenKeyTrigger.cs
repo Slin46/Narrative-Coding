@@ -1,3 +1,4 @@
+using System.Collections;
 using Ritual.Tests;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,6 +13,15 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
     [SerializeField] private GameObject notebookPanel;
     [SerializeField] private Button finishReadingButton;
     [SerializeField] private Button[] hudButtons;
+    [SerializeField] private PhotoFlash photoFlash;
+    [SerializeField] private Button cameraButton;
+    [SerializeField] private Button clueButton;
+    [SerializeField] private ButtonGlow cameraGlow;
+    [SerializeField] private Canvas photoCanvas;
+    [SerializeField] private RectTransform photoImage;
+    [SerializeField] private CanvasGroup photoGroup;
+    [SerializeField] private GameObject photoPrompt;
+    [SerializeField] private float photoDisplayTime = 1.2f;
 
     private PlayerMovement player;
     private RitualTestScene panel;
@@ -22,11 +32,17 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
     private bool readingNotebook;
     private bool controlsLocked;
     private bool[] buttonStates;
+    private bool waitingForPhoto;
+    private bool storingPhoto;
 
     private void Awake()
     {
         notebookPanel.SetActive(false);
         finishReadingButton.onClick.AddListener(FinishReading);
+        photoFlash.onPhotoTaken.AddListener(TakePuzzlePhoto);
+        photoImage.gameObject.SetActive(false);
+        photoPrompt.SetActive(false);
+        cameraGlow.glowEnabled = false;
     }
 
     private void Update()
@@ -55,6 +71,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
             panelObject.transform.SetParent(transform, false);
             panel = panelObject.AddComponent<RitualTestScene>();
             puzzle = panel.InitializeSearchPanel(ClosePanel, OpenNotebook, notebookPages: true);
+            panel.UI.Root.GetComponent<Canvas>().sortingOrder = 5;
         }
 
         openedFor = other;
@@ -76,6 +93,16 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         }
         controlsLocked = true;
         panel.gameObject.SetActive(true);
+        puzzle.inputLocked = !ClueBoardUI.fourteenthClueUnlocked;
+        puzzle.Refresh();
+        if (puzzle.inputLocked)
+        {
+            waitingForPhoto = true;
+            photoCanvas.overrideSorting = true;
+            cameraButton.interactable = true;
+            cameraGlow.glowEnabled = true;
+            photoPrompt.SetActive(true);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -86,8 +113,38 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
 
     private void ClosePanel()
     {
+        if (waitingForPhoto || storingPhoto)
+        {
+            return;
+        }
+
         panel.gameObject.SetActive(false);
         RestoreControls();
+    }
+
+    private void TakePuzzlePhoto()
+    {
+        if (!waitingForPhoto || storingPhoto || Time.timeScale == 0f)
+        {
+            return;
+        }
+
+        waitingForPhoto = false;
+        storingPhoto = true;
+        cameraGlow.glowEnabled = false;
+        cameraButton.interactable = false;
+        photoPrompt.SetActive(false);
+        StartCoroutine(StorePuzzlePhoto());
+    }
+
+    private IEnumerator StorePuzzlePhoto()
+    {
+        yield return PhotoClueAnimation.Show(photoImage, photoGroup, clueButton,
+            photoCanvas, photoDisplayTime, clueBoard.UnlockFourteenthClue);
+        storingPhoto = false;
+        photoCanvas.overrideSorting = false;
+        puzzle.inputLocked = false;
+        puzzle.Refresh();
     }
 
     private void OpenNotebook()
@@ -109,7 +166,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         notebookPanel.SetActive(false);
         if (clueBoard != null)
         {
-            clueBoard.UnlockFourteenthClue();
+            clueBoard.UnlockFifteenthClue();
         }
         ContinueToTemple().Forget();
     }
@@ -149,6 +206,17 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
 
     private void OnDisable()
     {
+        if (waitingForPhoto || storingPhoto)
+        {
+            StopAllCoroutines();
+            waitingForPhoto = false;
+            storingPhoto = false;
+            cameraGlow.glowEnabled = false;
+            photoPrompt.SetActive(false);
+            photoImage.gameObject.SetActive(false);
+            photoCanvas.overrideSorting = false;
+        }
+
         if (readingNotebook)
         {
             readingNotebook = false;
@@ -158,5 +226,13 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
             ClosePanel();
         RestoreControls();
         openedFor = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (photoFlash != null)
+        {
+            photoFlash.onPhotoTaken.RemoveListener(TakePuzzlePhoto);
+        }
     }
 }

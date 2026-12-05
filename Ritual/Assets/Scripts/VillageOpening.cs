@@ -16,6 +16,8 @@ public class VillageOpening : MonoBehaviour
 
     void Awake()
     {
+        hasVisited = hasVisited || ClueBoardUI.fifthClueUnlocked;
+
         if (controlsPrompt != null)
         {
             controlsPrompt.SetActive(false);

@@ -419,6 +419,11 @@ MonoBehaviour:
     y: 0.011961723
     width: 0.9673046
     height: 0.9401914
+--- !u!1 &189420474 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 201400, guid: fc3a39e300cb028b01679605ebe85a9b, type: 3}
+  m_PrefabInstance: {fileID: 6001000000000000400}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &245801100
 GameObject:
   m_ObjectHideFlags: 0
@@ -1415,6 +1420,8 @@ MonoBehaviour:
   twelfthClue: {fileID: 300196187}
   thirteenthClue: {fileID: 1266514454}
   fourteenthClue: {fileID: 1088207068}
+  fifteenthClue: {fileID: 189420474}
+  sixteenthClue: {fileID: 1400471638}
 --- !u!1 &720964224
 GameObject:
   m_ObjectHideFlags: 0
@@ -1628,7 +1635,7 @@ MonoBehaviour:
   sourceButton: {fileID: 724171377}
   glowImage: {fileID: 961318725}
   glowOpacity: 0.5
-  glowEnabled: 1
+  glowEnabled: 0
 --- !u!1 &750621983
 GameObject:
   m_ObjectHideFlags: 0
@@ -3074,6 +3081,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 80}
   m_SizeDelta: {x: 640, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1400471638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 201500, guid: fc3a39e300cb028b01679605ebe85a9b, type: 3}
+  m_PrefabInstance: {fileID: 6001000000000000400}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1428237869
 GameObject:
   m_ObjectHideFlags: 0

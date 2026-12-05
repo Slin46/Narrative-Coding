@@ -15,7 +15,8 @@ namespace Ritual.Tests
         public int CoveringCount { get; private set; }
         public RectTransform ItemAt(int index) => objects[index];
         public RectTransform KeyRect => key;
-        public bool Blocked => host.Blocked;
+        public bool inputLocked;
+        public bool Blocked => host.Blocked || inputLocked;
 
         public void Initialize(RitualTestScene owner, bool showReset = true, System.Action collected = null, bool notebookPages = false)
         {
@@ -63,8 +64,12 @@ namespace Ritual.Tests
                 var bounds = new Rect(item.anchoredPosition.x, item.anchoredPosition.y - item.sizeDelta.y, item.sizeDelta.x, item.sizeDelta.y);
                 if (bounds.Overlaps(keyBounds)) CoveringCount++;
             }
-            keyButton.interactable = CoveringCount == 0;
-            if (notebookPages)
+            keyButton.interactable = CoveringCount == 0 && !Blocked;
+            if (notebookPages && inputLocked)
+            {
+                host.Status.text = "Take a photo before searching for the notebook pages.";
+            }
+            else if (notebookPages)
             {
                 host.Status.text = CoveringCount == 0 ? "Notebook pages uncovered. Click PAGES to read them." : $"Objects covering the notebook pages: {CoveringCount}. Drag each one away.";
             }
@@ -75,7 +80,7 @@ namespace Ritual.Tests
         }
         public void Collect()
         {
-            if (host.Blocked || Collected || CoveringCount != 0) return;
+            if (Blocked || Collected || CoveringCount != 0) return;
             Collected = true; key.gameObject.SetActive(false);
             host.Status.text = notebookPages ? "Notebook pages found." : showTestInventory ? "SUCCESS / Key collected into your test inventory." : "Key found.";
             onCollected?.Invoke();

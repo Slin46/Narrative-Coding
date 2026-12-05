@@ -13,6 +13,7 @@ public class GuestHouseEnter : MonoBehaviour
     public Transform spawnPoint;
 
     private PlayerMovement playerMovement;
+    private PlayerMovement nearbyPlayer;
 
     private bool isEntering = false;
     //set can enter to false to prevent player from advcancing to the next scene prior to finishing dialogue and puzzles
@@ -25,12 +26,31 @@ public class GuestHouseEnter : MonoBehaviour
         canEnter = true;
     }
 
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            nearbyPlayer = other.GetComponent<PlayerMovement>();
+        }
+    }
+
     void OnTriggerStay2D(Collider2D other)
     {
-        if (other.CompareTag("Player") &&
-            (enterOnContact
-                ? other.TryGetComponent(out PlayerMovement movement) && movement.canMove
-                : Input.GetKey(KeyCode.W)) &&
+        OnTriggerEnter2D(other);
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.GetComponent<PlayerMovement>() == nearbyPlayer)
+        {
+            nearbyPlayer = null;
+        }
+    }
+
+    void Update()
+    {
+        if (nearbyPlayer != null && nearbyPlayer.canMove &&
+            Time.timeScale > 0f && (enterOnContact || Input.GetKey(KeyCode.W)) &&
             canEnter &&
             !isEntering)
         {
@@ -44,7 +64,7 @@ public class GuestHouseEnter : MonoBehaviour
             StartCoroutine(EnterGuestHouse());
 
             //disable player movement when entering the next scene
-            playerMovement = other.GetComponent<PlayerMovement>();
+            playerMovement = nearbyPlayer;
 
             if (playerMovement != null)
             {

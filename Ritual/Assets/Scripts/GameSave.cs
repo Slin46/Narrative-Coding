@@ -21,6 +21,9 @@ public static class GameSave
     private const string TwelfthClueKey = "Save.TwelfthClue";
     private const string ThirteenthClueKey = "Save.ThirteenthClue";
     private const string FourteenthClueKey = "Save.FourteenthClue";
+    private const string FifteenthClueKey = "Save.FifteenthClue";
+    private const string SixteenthClueKey = "Save.SixteenthClue";
+    private const string UnreadClueKey = "Save.UnreadClue";
 
     private static Vector3 savedPosition;
     private static bool shouldRestorePosition;
@@ -50,6 +53,9 @@ public static class GameSave
         PlayerPrefs.SetInt(TwelfthClueKey, ClueBoardUI.twelfthClueUnlocked ? 1 : 0);
         PlayerPrefs.SetInt(ThirteenthClueKey, ClueBoardUI.thirteenthClueUnlocked ? 1 : 0);
         PlayerPrefs.SetInt(FourteenthClueKey, ClueBoardUI.fourteenthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(FifteenthClueKey, ClueBoardUI.fifteenthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(SixteenthClueKey, ClueBoardUI.sixteenthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(UnreadClueKey, ClueBoardUI.hasUnreadClue ? 1 : 0);
         PlayerPrefs.Save();
     }
 
@@ -79,6 +85,9 @@ public static class GameSave
         ClueBoardUI.twelfthClueUnlocked = PlayerPrefs.GetInt(TwelfthClueKey, 0) == 1;
         ClueBoardUI.thirteenthClueUnlocked = PlayerPrefs.GetInt(ThirteenthClueKey, 0) == 1;
         ClueBoardUI.fourteenthClueUnlocked = PlayerPrefs.GetInt(FourteenthClueKey, 0) == 1;
+        ClueBoardUI.fifteenthClueUnlocked = PlayerPrefs.GetInt(FifteenthClueKey, 0) == 1;
+        ClueBoardUI.sixteenthClueUnlocked = PlayerPrefs.GetInt(SixteenthClueKey, 0) == 1;
+        ClueBoardUI.hasUnreadClue = PlayerPrefs.GetInt(UnreadClueKey, 0) == 1;
         shouldRestorePosition = true;
         SceneManager.sceneLoaded += RestorePlayerPosition;
         SceneManager.LoadScene(PlayerPrefs.GetString(SceneKey));

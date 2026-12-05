@@ -2062,7 +2062,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &588491587
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4239,7 +4239,7 @@ MonoBehaviour:
   sourceButton: {fileID: 1017890614}
   glowImage: {fileID: 1197976959}
   glowOpacity: 0.5
-  glowEnabled: 1
+  glowEnabled: 0
 --- !u!114 &1017890612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4638,6 +4638,8 @@ MonoBehaviour:
   twelfthClue: {fileID: 1006110326}
   thirteenthClue: {fileID: 93320254}
   fourteenthClue: {fileID: 1052228728}
+  fifteenthClue: {fileID: 1125820565}
+  sixteenthClue: {fileID: 588491586}
 --- !u!1 &1125820565
 GameObject:
   m_ObjectHideFlags: 0
@@ -4656,7 +4658,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1125820566
 RectTransform:
   m_ObjectHideFlags: 0

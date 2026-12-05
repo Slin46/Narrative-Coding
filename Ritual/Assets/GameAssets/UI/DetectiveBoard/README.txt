@@ -1,7 +1,8 @@
 DETECTIVE BOARD
 
 DetectiveBoard.prefab is the shared board used by Village, Act2Village,
-GuestHouse, GuestRoom, ManagerRoom, RadioRoom, Farm, Basement, ButcherRoom, and Temple.
+GuestHouse, GuestRoom, ManagerRoom, RadioRoom, Farm, Basement, ButcherRoom,
+Temple, and TempleHallway.
 
 Hierarchy:
   DetectiveBoard        Board background, original 1681 x 950 canvas
@@ -59,23 +60,46 @@ open an empty panel and play FridgeOpening.yarn. The camera stays disabled
 until the placeholder dialogue finishes. The panel then waits for a photo,
 which uses the shared flash, popup and board animation before closing.
 The notebook-page search waits for this photo, so it cannot skip the fridge.
-Clue14 - Meat Bucket Puzzle is hidden until the player uncovers and collects
-the notebook pages in ButcherRoom, then finishes reading the placeholder
-notebook. Collecting PAGES opens the reader; Finish reading or Escape closes
-it and unlocks the clue. ButcherNotebookFound then leads into Temple, where
-the board remains available. The camera stays off throughout this sequence.
+Clue14 - Meat Bucket Puzzle is hidden until the player photographs the
+newly opened search puzzle in ButcherRoom. The camera glows and the blocks
+stay locked until the photo popup flies into the Clues button. The glow
+then switches off and the player can solve the puzzle. Closing and reopening
+a photographed puzzle does not require another photo.
+Clue15 - Kai Notes is the rest of Kai's notebook. It stays hidden while the
+player photographs and solves the puzzle. Collecting PAGES opens the
+placeholder notebook; Finish reading or Escape closes it and unlocks clue 15.
+ButcherNotebookFound then leads into Temple, where both clues remain available.
 The notebook artwork and two editable placeholder texts are under
 HUD Canvas/Recovered Notebook Panel/Notebook. Replace Page 1 and Page 2
 when the finished notebook content is available. The standalone hidden-key
 test scene retains its original key pickup.
+Clue16 - Village Picture is given at the start of TempleHallway, the hallway
+with statues. FinalPuzzlePanel opens the placeholder puzzle panel and grants
+the existing board clue immediately. No photo or camera glow is involved.
+Close or Escape dismisses the panel and restores movement and HUD controls.
+The panel is skipped on return visits and when continuing a save that already
+has clue 16. Replace the contents of HUD Canvas/Final Puzzle/Panel/Frame/
+Placeholder Content when the last puzzle is ready. The existing clue 16
+board and close-up artwork remain unchanged.
 ClueBoardUI keeps these clues unlocked across scene changes. GameSave
 includes their unlock states when saving and continuing, and a new game
-resets them. Clues 15-16 remain visible until their conditions are assigned.
+resets all 16 clues. Every clue starts hidden until its own condition is met.
 Clicking an unlocked clue shows its
 matching large picture. Clicking the same clue again, pressing Escape, or
 closing the board hides it. Clicking another clue switches to that clue's
 large picture. Escape closes the picture while leaving the board open.
 The existing Tab key and board button still open and close the panel.
+The Clues button starts without a glow. A newly unlocked clue activates
+its yellow glow until the player opens the board. This unread notification
+persists across scenes and save/continue, and resets with a new game.
+Repeated unlock events for an already collected clue do not relight it.
+Each newly unlocked clue also shows "New evidence added to your clue board."
+for five real-time seconds. The native Unity UI prefab is
+Assets/Resources/ClueNotification.prefab. The message survives scene changes,
+stays independent of modal panels, and restarts its timer for another new clue.
+Already collected clues do not repeat it, and a new game clears it.
+During a modal interaction, the pending glow appears once the button becomes
+available again. The camera glow remains separate and only signals a photo.
 
 Each clue has a ClueClick component with its largePicture assigned. The
 Closeups collection is active; its individual pictures start inactive.
@@ -83,7 +107,7 @@ The large pictures do not intercept mouse input. Transparent space around
 the small clues does not accept clicks, so their textures have Read/Write
 enabled. To inspect a close-up in Prefab Mode, enable just that one child.
 
-Edit the shared prefab to change the board in all ten scenes. Each scene
+Edit the shared prefab to change the board in all eleven scenes. Each scene
 fits it uniformly inside the previous 1540 x 865 board area. Toggle or edit
 individual children under Clues to control them separately later.
 
@@ -109,8 +133,11 @@ Photos/FridgePhotoPlaceholder.png is the original "Dead Kai Pic" placeholder
 from large PSD group 13 (top-level index 29, child index 0). The empty fridge
 interior is under HUD Canvas/Fridge Panel/Frame/Empty Interior. Replace its
 art, the photo sprite and FridgeOpening.yarn when finished materials exist.
+Photos/PuzzlePhotoPlaceholder.png is the original puzzle placeholder from
+large PSD group 14 (top-level index 31, child index 0), without its pinned
+note. Its UI preview has a cream backing so the drawing remains readable.
 PhotoClueAnimation supplies the shared popup and flight into the Clues
-button for all six photographs. The girl photo defers its clue unlock
+button for all seven photographs. The girl photo defers its clue unlock
 until her conversation finishes.
 Camera ButtonGlow components start with glowEnabled off in every scene.
 The photo triggers enable it only while waiting for their photo.

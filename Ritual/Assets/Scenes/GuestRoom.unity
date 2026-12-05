@@ -612,6 +612,11 @@ MonoBehaviour:
     y: 0.011961723
     width: 0.9673046
     height: 0.9401914
+--- !u!1 &189420474 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 201400, guid: fc3a39e300cb028b01679605ebe85a9b, type: 3}
+  m_PrefabInstance: {fileID: 6001000000000000200}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &202820967
 GameObject:
   m_ObjectHideFlags: 0
@@ -3574,6 +3579,11 @@ MonoBehaviour:
   quitButton: {fileID: 1321923217}
   saveStatusText: {fileID: 225017767}
   sceneManager: {fileID: 0}
+--- !u!1 &1400471638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 201500, guid: fc3a39e300cb028b01679605ebe85a9b, type: 3}
+  m_PrefabInstance: {fileID: 6001000000000000200}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1413903806
 GameObject:
   m_ObjectHideFlags: 0
@@ -4516,6 +4526,8 @@ MonoBehaviour:
   twelfthClue: {fileID: 300196187}
   thirteenthClue: {fileID: 1266514454}
   fourteenthClue: {fileID: 1030347732}
+  fifteenthClue: {fileID: 189420474}
+  sixteenthClue: {fileID: 1400471638}
 --- !u!1 &1820103564
 GameObject:
   m_ObjectHideFlags: 0
@@ -4654,7 +4666,7 @@ MonoBehaviour:
   sourceButton: {fileID: 1820103566}
   glowImage: {fileID: 961318725}
   glowOpacity: 0.5
-  glowEnabled: 1
+  glowEnabled: 0
 --- !u!1 &1961097553
 GameObject:
   m_ObjectHideFlags: 0

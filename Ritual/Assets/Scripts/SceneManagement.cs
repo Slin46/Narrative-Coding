@@ -26,6 +26,10 @@ public class SceneManagerScript : MonoBehaviour
         ClueBoardUI.twelfthClueUnlocked = false;
         ClueBoardUI.thirteenthClueUnlocked = false;
         ClueBoardUI.fourteenthClueUnlocked = false;
+        ClueBoardUI.fifteenthClueUnlocked = false;
+        ClueBoardUI.sixteenthClueUnlocked = false;
+        ClueBoardUI.hasUnreadClue = false;
+        ClueNotification.Hide();
     }
 
     void Awake()
