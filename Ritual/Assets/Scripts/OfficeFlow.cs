@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Yarn.Unity;
 
 public sealed class OfficeFlow : MonoBehaviour
 {
@@ -10,9 +11,14 @@ public sealed class OfficeFlow : MonoBehaviour
     [SerializeField] private GameObject email;
     [SerializeField] private SpriteRenderer emailImageLink;
     [SerializeField] private GameObject fixer;
+    [SerializeField] private Texture2D puzzleBoardArt;
+    [SerializeField] private Texture2D puzzleBackingArt;
+    [SerializeField] private Texture2D villageImage;
 
     private const int GridSize = 3;
     private const int TileCount = GridSize * GridSize;
+    private const string PuzzleSolvedNode = "OfficePuzzleSolved";
+    private static readonly Vector2 ArtworkSize = new Vector2(1920f, 1080f);
     private readonly int[] tileOrder = new int[TileCount];
     private readonly RawImage[] tileImages = new RawImage[TileCount];
     private readonly Image[] tileFrames = new Image[TileCount];
@@ -20,8 +26,9 @@ public sealed class OfficeFlow : MonoBehaviour
     private Canvas canvas;
     private Collider2D emailLinkCollider;
     private SceneManagerScript sceneManager;
-    private Sprite puzzleSprite;
-    private Rect puzzleTextureRect;
+    private RectTransform tileGrid;
+    private RawImage restoredPicture;
+    private TextMeshProUGUI puzzleHint;
     private int selectedTile = -1;
     private bool mailUnlocked;
     private bool puzzleOpened;
@@ -32,22 +39,13 @@ public sealed class OfficeFlow : MonoBehaviour
     {
         sceneManager = GetComponent<SceneManagerScript>();
         if (sceneManager == null || employeeId == null || groupPicture == null || email == null ||
-            emailImageLink == null || fixer == null)
+            emailImageLink == null || fixer == null || puzzleBoardArt == null ||
+            puzzleBackingArt == null || villageImage == null)
         {
             Debug.LogError("OfficeFlow needs SceneManagerScript and all Office scene references.", this);
             enabled = false;
             return;
         }
-
-        Transform villagePic = fixer.transform.Find("VillagePic");
-        var puzzleRenderer = villagePic != null ? villagePic.GetComponent<SpriteRenderer>() : null;
-        if (puzzleRenderer == null || puzzleRenderer.sprite == null)
-        {
-            Debug.LogError("The Fixer object needs a VillagePic child with an assigned SpriteRenderer image.", fixer);
-            enabled = false;
-            return;
-        }
-        puzzleSprite = puzzleRenderer.sprite;
 
         BuildCanvas();
         var opening = CreateFullScreenPanel("Office opening", Color.black, true);
@@ -117,8 +115,8 @@ public sealed class OfficeFlow : MonoBehaviour
 
         var scaler = canvasObject.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = .5f;
+        scaler.referenceResolution = ArtworkSize;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
     }
 
     private void OpenFixerPuzzle()
@@ -128,46 +126,37 @@ public sealed class OfficeFlow : MonoBehaviour
         canvas.sortingOrder = 20;
 
         CreateFullScreenPanel("Fixer puzzle dim", new Color(.025f, .04f, .065f, .98f), true);
-        var frame = CreatePanel("Puzzle frame", canvas.transform, Vector2.zero,
-            new Vector2(1450, 920), new Color(.10f, .14f, .18f, 1f), true);
-        CreateLabel(frame, "Click to swap pieces. Restore the picture", new Vector2(0, 388), new Vector2(1320, 62), 36,
-            TextAlignmentOptions.Center, Color.white);
+        var backing = CreateArtwork("officeP2", canvas.transform, puzzleBackingArt, Vector2.zero, ArtworkSize);
+        var board = CreateArtwork("officeP1", backing.rectTransform, puzzleBoardArt, Vector2.zero, ArtworkSize);
 
-        // Fixer artwork is the only image source. There is intentionally no reference preview.
-        BuildTileGrid(frame);
+        // The light square in officeP1 is about 799 pixels wide in the 1920 x 1080 artwork.
+        var boardCenter = new Vector2(-.5f, -3.5f);
+        float imageScale = Mathf.Min(774f / villageImage.width, 704f / villageImage.height);
+        var imageSize = new Vector2(villageImage.width, villageImage.height) * imageScale;
+        tileGrid = CreateRect("Puzzle tiles", board.rectTransform, boardCenter, imageSize);
+        BuildTileGrid(imageSize);
+        restoredPicture = CreateArtwork("Restored village photo", board.rectTransform, villageImage, boardCenter, imageSize);
+        restoredPicture.gameObject.SetActive(false);
+        puzzleHint = CreateLabel(board.rectTransform, "Click two pieces to swap them.", new Vector2(0f, -366f),
+            new Vector2(760f, 46f), 30f, TextAlignmentOptions.Center, new Color(.16f, .19f, .23f));
     }
 
-    private void BuildTileGrid(Transform parent)
+    private void BuildTileGrid(Vector2 imageSize)
     {
-        try
-        {
-            puzzleTextureRect = puzzleSprite.textureRect;
-        }
-        catch (UnityException)
-        {
-            puzzleTextureRect = puzzleSprite.rect;
-        }
-
-        Texture texture = puzzleSprite.texture;
-        if (texture == null || texture.width == 0 || texture.height == 0)
-        {
-            Debug.LogError("The Fixer image has no texture.", fixer);
-            return;
-        }
-
-        const float tileSize = 224f;
-        const float gap = 10f;
+        Vector2 slotSize = imageSize / GridSize;
+        Vector2 tileSize = slotSize - Vector2.one * 4f;
+        float artworkScale = Mathf.Min((tileSize.x - 6f) / slotSize.x, (tileSize.y - 6f) / slotSize.y);
+        Vector2 artworkSize = slotSize * artworkScale;
         for (int i = 0; i < TileCount; i++)
         {
             tileOrder[i] = i;
             int row = i / GridSize;
             int column = i % GridSize;
-            float x = (column - 1) * (tileSize + gap);
-            float y = (1 - row) * (tileSize + gap) - 28f;
+            float x = (column - 1) * slotSize.x;
+            float y = (1 - row) * slotSize.y;
             int slot = i;
 
-            var buttonRect = CreateRect("Fixer fragment " + (i + 1), parent,
-                new Vector2(x, y), new Vector2(tileSize, tileSize));
+            var buttonRect = CreateRect("Fixer fragment " + (i + 1), tileGrid, new Vector2(x, y), tileSize);
             var background = buttonRect.gameObject.AddComponent<Image>();
             background.color = new Color(.25f, .33f, .39f, 1f);
             var button = buttonRect.gameObject.AddComponent<Button>();
@@ -176,27 +165,19 @@ public sealed class OfficeFlow : MonoBehaviour
             button.onClick.AddListener(() => SelectTile(slot));
             tileFrames[i] = background;
 
-            var imageRect = CreateRect("Fragment image", buttonRect,
-                Vector2.zero, new Vector2(tileSize - 12f, tileSize - 12f));
-            tileImages[i] = imageRect.gameObject.AddComponent<RawImage>();
-            tileImages[i].texture = texture;
-            tileImages[i].raycastTarget = false;
-            tileImages[i].uvRect = GetTileUv(puzzleTextureRect, texture, i);
+            tileImages[i] = CreateArtwork("Fragment image", buttonRect, villageImage, Vector2.zero, artworkSize);
         }
 
         ShuffleTiles();
         RefreshTiles();
     }
 
-    private Rect GetTileUv(Rect source, Texture texture, int tile)
+    private static Rect GetTileUv(int tile)
     {
         int row = tile / GridSize;
         int column = tile % GridSize;
-        float width = source.width / GridSize / texture.width;
-        float height = source.height / GridSize / texture.height;
-        float x = source.x / texture.width + column * width;
-        float y = source.y / texture.height + (GridSize - 1 - row) * height;
-        return new Rect(x, y, width, height);
+        const float cell = 1f / GridSize;
+        return new Rect(column * cell, (GridSize - 1 - row) * cell, cell, cell);
     }
 
     private void ShuffleTiles()
@@ -242,9 +223,7 @@ public sealed class OfficeFlow : MonoBehaviour
         RefreshTiles();
         if (puzzleSolved)
         {
-            foreach (var tile in tileFrames)
-                if (tile != null) tile.GetComponent<Button>().interactable = false;
-            StartCoroutine(PlayLightningFlash());
+            CompletePuzzle().Forget();
         }
     }
 
@@ -259,16 +238,40 @@ public sealed class OfficeFlow : MonoBehaviour
     {
         for (int i = 0; i < TileCount; i++)
         {
-            tileImages[i].uvRect = GetTileUv(puzzleTextureRect, puzzleSprite.texture, tileOrder[i]);
+            tileImages[i].uvRect = GetTileUv(tileOrder[i]);
             tileFrames[i].color = selectedTile == i
                 ? new Color(.93f, .72f, .32f, 1f)
                 : new Color(.25f, .33f, .39f, 1f);
         }
     }
 
-    private IEnumerator PlayLightningFlash()
+    private async YarnTask CompletePuzzle()
     {
         transitioning = true;
+        tileGrid.gameObject.SetActive(false);
+        puzzleHint.gameObject.SetActive(false);
+        restoredPicture.gameObject.SetActive(true);
+
+        // The Office dialogue canvas is sorted at 10. Keep the restored photo behind it.
+        canvas.sortingOrder = 5;
+        var runner = employeeId.dialogueRunner;
+        if (runner != null && runner.YarnProject != null && runner.Dialogue.NodeExists(PuzzleSolvedNode))
+        {
+            await runner.StartDialogue(PuzzleSolvedNode);
+            await runner.DialogueTask;
+        }
+        else
+        {
+            Debug.LogError("The Office Yarn project is missing " + PuzzleSolvedNode + ".", this);
+        }
+
+        if (this != null)
+            StartCoroutine(PlayLightningFlash());
+    }
+
+    private IEnumerator PlayLightningFlash()
+    {
+        canvas.sortingOrder = 20;
         GameAudio.PlayGlitch();
         var flashRect = CreateFullScreenPanel("Lightning flash", new Color(.82f, .92f, 1f, .96f), true);
         var image = flashRect.GetComponent<Image>();
@@ -299,14 +302,13 @@ public sealed class OfficeFlow : MonoBehaviour
         return rect;
     }
 
-    private RectTransform CreatePanel(string name, Transform parent, Vector2 position,
-        Vector2 size, Color color, bool blocksRaycasts)
+    private RawImage CreateArtwork(string name, Transform parent, Texture texture, Vector2 position, Vector2 size)
     {
         var rect = CreateRect(name, parent, position, size);
-        var image = rect.gameObject.AddComponent<Image>();
-        image.color = color;
-        image.raycastTarget = blocksRaycasts;
-        return rect;
+        var image = rect.gameObject.AddComponent<RawImage>();
+        image.texture = texture;
+        image.raycastTarget = false;
+        return image;
     }
 
     private TextMeshProUGUI CreateLabel(Transform parent, string text, Vector2 position,

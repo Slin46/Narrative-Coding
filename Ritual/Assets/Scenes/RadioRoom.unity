@@ -624,6 +624,21 @@ MonoBehaviour:
   hideConversation: {fileID: 1853713322}
   exitDoor: {fileID: 2012403184}
   conversation: CallersOtherVillage
+  telephoneArt: {fileID: 2800000, guid: 44a7122540e9cdb4d9eebae9c03002d2, type: 3}
+  numberKeys:
+  - {fileID: 2800000, guid: e51fe0897de880446bb6a4233c2f4f0e, type: 3}
+  - {fileID: 2800000, guid: 44ef9cee72de11a4d831c29563eef751, type: 3}
+  - {fileID: 2800000, guid: 5be0f5fc3293c63459c551b9f06a4508, type: 3}
+  - {fileID: 2800000, guid: ec76ddb0f97b43f43b0d7aa61f432f84, type: 3}
+  - {fileID: 2800000, guid: 32d79b3eaea9eb440905442a97b7d2f0, type: 3}
+  - {fileID: 2800000, guid: f5d7bed415e88284187eb8cf4027ca2c, type: 3}
+  - {fileID: 2800000, guid: 7dc610d9e2e954148b1a0bf0794bae16, type: 3}
+  - {fileID: 2800000, guid: f06781cb31d623543b7c9f882f8ac31f, type: 3}
+  - {fileID: 2800000, guid: e337494b75f8d2845bb110a4b9ca3a88, type: 3}
+  - {fileID: 2800000, guid: 73ee19202bd729143b1be7013d52d36c, type: 3}
+  playKey: {fileID: 2800000, guid: 2fcbc0691a0fdd24ebb2b79e24b2c02f, type: 3}
+  stopKey: {fileID: 2800000, guid: d0666b4f6601a2447b0476432b82cd4e, type: 3}
+  submitKey: {fileID: 2800000, guid: fdecc8db0c5662542a5bf50639014f57, type: 3}
 --- !u!1 &265994511
 GameObject:
   m_ObjectHideFlags: 0

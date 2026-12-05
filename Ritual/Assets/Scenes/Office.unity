@@ -1285,6 +1285,9 @@ MonoBehaviour:
   email: {fileID: 1226766078}
   emailImageLink: {fileID: 912478128}
   fixer: {fileID: 915185260}
+  puzzleBoardArt: {fileID: 2800000, guid: 8ec6e47d4d89e804a89f132d5189b544, type: 3}
+  puzzleBackingArt: {fileID: 2800000, guid: 414627cd0628c934fa5166ddcf935bb3, type: 3}
+  villageImage: {fileID: 2800000, guid: 2b5f8963fc0cbdd419345174c794f869, type: 3}
 --- !u!1 &1411957093
 GameObject:
   m_ObjectHideFlags: 0

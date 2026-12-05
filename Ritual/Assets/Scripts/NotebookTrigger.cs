@@ -8,38 +8,73 @@ public class NotebookTrigger : MonoBehaviour
     public GuestHouseEnter exitDoor;
     public DialogueRunner dialogueRunner;
 
+    [SerializeField] private GameObject interactionPrompt;
+    [SerializeField] private ClueBoardUI clueBoard;
+
+    private Collider2D nearbyPlayerCollider;
+    private PlayerMovement nearbyPlayer;
     private PlayerMovement playerMovement;
+    private bool pauseWasEnabled;
+    private bool clueBoardWasEnabled;
     private bool hasRead;
 
     void Awake()
     {
         notebookPanel.SetActive(false);
+        interactionPrompt.SetActive(false);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player"))
+        if (other.CompareTag("Player") && other.TryGetComponent(out nearbyPlayer))
         {
-            return;
+            nearbyPlayerCollider = other;
         }
+    }
 
-        playerMovement = other.GetComponent<PlayerMovement>();
-        playerMovement.canMove = false;
-        pauseMenu.enabled = false;
-        notebookPanel.SetActive(true);
-
-        if (exitDoor != null)
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other == nearbyPlayerCollider)
         {
-            exitDoor.CanEnter();
+            nearbyPlayerCollider = null;
+            nearbyPlayer = null;
         }
     }
 
     void LateUpdate()
     {
-        if (notebookPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+        if (notebookPanel.activeSelf)
         {
-            CloseNotebook();
+            if (Input.GetKeyDown(KeyCode.Escape))
+                CloseNotebook();
+            return;
         }
+
+        bool canOpen = nearbyPlayer != null && nearbyPlayer.canMove &&
+            Time.timeScale > 0f && !dialogueRunner.IsDialogueRunning;
+        if (canOpen && Input.GetKeyDown(KeyCode.W))
+        {
+            OpenNotebook();
+            return;
+        }
+
+        if (interactionPrompt.activeSelf != canOpen)
+            interactionPrompt.SetActive(canOpen);
+    }
+
+    private void OpenNotebook()
+    {
+        playerMovement = nearbyPlayer;
+        playerMovement.canMove = false;
+        playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        pauseWasEnabled = pauseMenu.enabled;
+        clueBoardWasEnabled = clueBoard.enabled;
+        pauseMenu.enabled = false;
+        clueBoard.enabled = false;
+        interactionPrompt.SetActive(false);
+        notebookPanel.transform.SetAsLastSibling();
+        notebookPanel.SetActive(true);
+        exitDoor.CanEnter();
     }
 
     public async void CloseNotebook()
@@ -51,20 +86,25 @@ public class NotebookTrigger : MonoBehaviour
 
         notebookPanel.SetActive(false);
 
-        ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
-        if (clueBoard != null)
+        try
         {
             clueBoard.UnlockThirdClue();
-        }
 
-        if (!hasRead && exitDoor.destinationSceneName == "ManagerRoom")
+            if (!hasRead && exitDoor.destinationSceneName == "ManagerRoom")
+            {
+                hasRead = true;
+                await dialogueRunner.StartDialogue("NotebookThought");
+                await dialogueRunner.DialogueTask;
+            }
+        }
+        finally
         {
-            hasRead = true;
-            await dialogueRunner.StartDialogue("NotebookThought");
-            await dialogueRunner.DialogueTask;
+            if (playerMovement != null)
+                playerMovement.canMove = true;
+            if (pauseMenu != null)
+                pauseMenu.enabled = pauseWasEnabled;
+            if (clueBoard != null)
+                clueBoard.enabled = clueBoardWasEnabled;
         }
-
-        playerMovement.canMove = true;
-        pauseMenu.enabled = true;
     }
 }
