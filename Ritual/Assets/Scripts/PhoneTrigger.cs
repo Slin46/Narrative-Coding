@@ -14,14 +14,19 @@ public class PhoneTrigger : MonoBehaviour
     public GuestHouseEnter exitDoor;
     public string conversation = "CallersOtherVillage";
 
+    [SerializeField] private Texture2D telephoneArt;
+    [SerializeField] private Texture2D[] numberKeys;
+    [SerializeField] private Texture2D playKey;
+    [SerializeField] private Texture2D stopKey;
+    [SerializeField] private Texture2D submitKey;
+
     private MorsePuzzleTest puzzle;
     private bool playerNearby;
 
     void Start()
     {
         exitDoor.canEnter = false;
-        morsePanel.InitializeMorsePanel();
-        puzzle = morsePanel.GetComponent<MorsePuzzleTest>();
+        puzzle = morsePanel.InitializeMorsePanel(telephoneArt, numberKeys, playKey, stopKey, submitKey);
         morsePanel.gameObject.SetActive(false);
         interactPrompt.SetActive(false);
     }
@@ -83,6 +88,7 @@ public class PhoneTrigger : MonoBehaviour
         morsePanel.gameObject.SetActive(false);
         await dialogueRunner.StartDialogue(conversation);
         await dialogueRunner.DialogueTask;
+        clueBoard.UnlockSeventhClue();
         playerMovement.canMove = true;
         pauseMenu.enabled = true;
         clueBoard.enabled = true;

@@ -1,9 +1,12 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class PhotoFlash : MonoBehaviour
 {
+    public UnityEvent onPhotoTaken = new UnityEvent();
+
     [SerializeField] private Button cameraButton;
     [SerializeField] private Image flashImage;
     [SerializeField] private float flashInTime = 0.04f;
@@ -27,6 +30,11 @@ public class PhotoFlash : MonoBehaviour
 
     public void TakePhoto()
     {
+        if (!cameraButton.IsInteractable())
+        {
+            return;
+        }
+
         GameAudio.PlayEffect("Camera");
         if (flashRoutine != null)
         {
@@ -34,6 +42,7 @@ public class PhotoFlash : MonoBehaviour
         }
 
         flashRoutine = StartCoroutine(Flash());
+        onPhotoTaken.Invoke();
     }
 
     private IEnumerator Flash()

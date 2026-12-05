@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace Ritual.Tests
 {
@@ -11,21 +14,41 @@ namespace Ritual.Tests
         private AudioSource source;
         private AudioClip dot, dash;
         private TextMeshProUGUI entryLabel, playbackLabel;
+        private TextMeshProUGUI[] telephoneDigits;
         private string entered = "", answer;
         private Coroutine playback;
         private bool wasPaused;
         private const float Unit = .2f;
+        private const int CodeLength = 4;
+        private const float ArtworkWidth = 1920f;
+        private const float ArtworkHeight = 1080f;
+        private float digitGap = Unit * 3f;
+
+        // The button layers share the telephone's full canvas. These are their visible bounds in source pixels.
+        private static readonly Rect[] KeyBounds =
+        {
+            new Rect(572, 302, 87, 78), new Rect(444, 567, 91, 78),
+            new Rect(578, 566, 87, 78), new Rect(708, 567, 91, 79),
+            new Rect(433, 480, 91, 78), new Rect(575, 478, 87, 78),
+            new Rect(715, 478, 91, 79), new Rect(423, 391, 91, 78),
+            new Rect(573, 390, 87, 78), new Rect(721, 391, 91, 79)
+        };
         public string Answer => answer;
         public string Entered => entered;
         public bool Solved { get; private set; }
         public bool Playing => playback != null;
 
-        public void Initialize(RitualTestScene owner)
+        private void InitializeAudio(RitualTestScene owner)
         {
             host = owner;
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false; source.spatialBlend = 0;
             dot = Tone(Unit); dash = Tone(Unit * 3);
+        }
+
+        public void Initialize(RitualTestScene owner)
+        {
+            InitializeAudio(owner);
             var ui = host.UI;
             ui.Label(ui.Root, "Listen to the signal and enter the four-digit code.", 32, 140, 1200, 40);
             ui.Panel(ui.Root, "Codebook", 850, 195, 360, 435, new Color(.17f, .23f, .3f));
@@ -50,17 +73,79 @@ namespace Ritual.Tests
             ResetPuzzle();
         }
 
+        public void InitializeTelephone(RitualTestScene owner, Texture2D telephone, Texture2D[] numberKeys,
+            Texture2D playKey, Texture2D stopKey, Texture2D submitKey)
+        {
+            InitializeAudio(owner);
+            digitGap = Unit * 8f;
+
+            var ui = host.UI;
+            ui.Root.GetComponent<CanvasScaler>().referenceResolution = new Vector2(ArtworkWidth, ArtworkHeight);
+            ui.Root.gameObject.AddComponent<Image>().color = Color.black;
+            var phone = ui.Rect("Telephone", ui.Root, 0, 0, ArtworkWidth, ArtworkHeight);
+            phone.anchorMin = phone.anchorMax = phone.pivot = new Vector2(.5f, .5f);
+            phone.anchoredPosition = Vector2.zero;
+            phone.gameObject.AddComponent<RawImage>().texture = telephone;
+
+            for (int i = 0; i < KeyBounds.Length; i++)
+            {
+                int digit = i;
+                AddArtworkButton(phone, digit.ToString(), numberKeys[i], KeyBounds[i], () => EnterDigit(digit));
+            }
+            AddArtworkButton(phone, "Play", playKey, new Rect(1305, 609, 165, 81), PlaySignal);
+            AddArtworkButton(phone, "Stop", stopKey, new Rect(1529, 615, 165, 81), StopSignal);
+            AddArtworkButton(phone, "#", submitKey, new Rect(724, 304, 91, 79), Submit);
+
+            telephoneDigits = new TextMeshProUGUI[CodeLength];
+            var digitSlots = new[] { new Vector2(481, 356), new Vector2(585, 354),
+                new Vector2(690, 351), new Vector2(791, 352) };
+            for (int i = 0; i < CodeLength; i++)
+            {
+                var slot = digitSlots[i];
+                var label = ui.Label(phone, "", slot.x - 36f, slot.y - 64f, 72f, 60f, 52);
+                label.alignment = TextAlignmentOptions.Bottom;
+                label.color = new Color(.95f, .85f, .67f);
+                telephoneDigits[i] = label;
+            }
+            ResetPuzzle();
+        }
+
+        private void AddArtworkButton(RectTransform phone, string name, Texture2D artwork, Rect bounds, Action click)
+        {
+            var hitArea = host.UI.Panel(phone, name, bounds.x, ArtworkHeight - bounds.yMax,
+                bounds.width, bounds.height, Color.clear, true);
+            var uv = new Rect(bounds.x / ArtworkWidth, bounds.y / ArtworkHeight,
+                bounds.width / ArtworkWidth, bounds.height / ArtworkHeight);
+            var shadow = CreateKeyLayer(hitArea, "Shadow", artwork, uv, new Vector2(2f, -4f));
+            var face = CreateKeyLayer(hitArea, "Face", artwork, uv, Vector2.zero);
+            var button = hitArea.gameObject.AddComponent<TelephoneKeyButton>();
+            button.SetArtwork(face, shadow);
+            button.onClick.AddListener(() => click());
+        }
+
+        private RawImage CreateKeyLayer(RectTransform key, string name, Texture2D artwork, Rect uv, Vector2 offset)
+        {
+            var rect = host.UI.Rect(name, key, 0f, 0f, key.sizeDelta.x, key.sizeDelta.y);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+            rect.anchoredPosition = offset;
+            var layer = rect.gameObject.AddComponent<RawImage>();
+            layer.texture = artwork;
+            layer.uvRect = uv;
+            layer.raycastTarget = false;
+            return layer;
+        }
+
         public void ResetPuzzle()
         {
             StopSignal(); Solved = false; entered = ""; answer = "";
-            for (int i = 0; i < 4; i++) answer += Random.Range(0, 10).ToString();
+            for (int i = 0; i < CodeLength; i++) answer += Random.Range(0, 10).ToString();
             RefreshEntry();
-            host.Status.text = "";
+            if (host.Status != null) host.Status.text = "";
         }
 
         public void EnterDigit(int digit)
         {
-            if (host.Blocked || Solved || entered.Length >= 4 || digit < 0 || digit > 9) return;
+            if (host.Blocked || Solved || entered.Length >= CodeLength || digit < 0 || digit > 9) return;
             entered += digit.ToString(); RefreshEntry();
         }
         public void Backspace()
@@ -68,13 +153,33 @@ namespace Ritual.Tests
             if (host.Blocked || Solved || entered.Length == 0) return;
             entered = entered.Substring(0, entered.Length - 1); RefreshEntry();
         }
-        private void RefreshEntry() { entryLabel.text = "CODE:  " + entered.PadRight(4, '_'); }
+        private void RefreshEntry()
+        {
+            if (telephoneDigits != null)
+            {
+                for (int i = 0; i < telephoneDigits.Length; i++)
+                    telephoneDigits[i].text = i < entered.Length ? entered[i].ToString() : "";
+            }
+            else
+            {
+                entryLabel.text = "CODE:  " + entered.PadRight(CodeLength, '_');
+            }
+        }
+
         public void Submit()
         {
             if (host.Blocked || Solved) return;
             Solved = entered == answer;
-            host.Status.text = Solved ? "Correct code." : "Incorrect code. Try again.";
-            if (Solved) StopSignal();
+            if (Solved)
+            {
+                StopSignal();
+            }
+            else if (telephoneDigits != null)
+            {
+                entered = "";
+                RefreshEntry();
+            }
+            if (host.Status != null) host.Status.text = Solved ? "Correct code." : "Incorrect code. Try again.";
         }
         public void PlaySignal()
         {
@@ -90,11 +195,11 @@ namespace Ritual.Tests
         }
         private IEnumerator Transmit()
         {
-            playbackLabel.text = "Get ready...";
+            if (playbackLabel != null) playbackLabel.text = "Get ready...";
             yield return Wait(Unit * 5);
             for (int i = 0; i < answer.Length; i++)
             {
-                playbackLabel.text = $"Listening: digit {i + 1} / 4";
+                if (playbackLabel != null) playbackLabel.text = $"Listening: digit {i + 1} / {CodeLength}";
                 string code = Codes[answer[i] - '0'];
                 for (int j = 0; j < code.Length; j++)
                 {
@@ -105,9 +210,9 @@ namespace Ritual.Tests
                     source.Stop();
                     if (j < code.Length - 1) yield return Wait(Unit);
                 }
-                if (i < answer.Length - 1) yield return Wait(Unit * 3);
+                if (i < answer.Length - 1) yield return Wait(digitGap);
             }
-            playbackLabel.text = "Signal complete.";
+            if (playbackLabel != null) playbackLabel.text = "Signal complete.";
             playback = null;
         }
         private IEnumerator Wait(float seconds)

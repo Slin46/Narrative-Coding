@@ -16,6 +16,8 @@ public class VillageOpening : MonoBehaviour
 
     void Awake()
     {
+        hasVisited = hasVisited || ClueBoardUI.fifthClueUnlocked;
+
         if (controlsPrompt != null)
         {
             controlsPrompt.SetActive(false);
@@ -51,6 +53,15 @@ public class VillageOpening : MonoBehaviour
 
     void ClosePanel()
     {
+        if (dialogueRunner.startNode == "VillageOpening")
+        {
+            ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
+            if (clueBoard != null)
+            {
+                clueBoard.UnlockFirstClue();
+            }
+        }
+
         openingPanel.SetActive(false);
         if (controlsPrompt != null)
         {

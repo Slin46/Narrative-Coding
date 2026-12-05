@@ -10,12 +10,19 @@ public class NPCDialogueTrigger : MonoBehaviour
     public CinemachineCamera playerCamera;
     public CinemachineBrain cameraBrain;
     public GuestHouseEnter exitDoor;
+    public GirlPhotoTrigger girlPhoto;
 
     private bool hasStarted;
 
-    async void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player") || hasStarted || dialogueRunner.IsDialogueRunning)
+        BeginConversation(other);
+    }
+
+    public async void BeginConversation(Collider2D other)
+    {
+        if (!other.CompareTag("Player") || hasStarted || dialogueRunner.IsDialogueRunning ||
+            (girlPhoto != null && ClueBoardUI.eleventhClueUnlocked))
         {
             return;
         }
@@ -23,6 +30,18 @@ public class NPCDialogueTrigger : MonoBehaviour
         PlayerMovement playerMovement = other.GetComponent<PlayerMovement>();
         PlayerCamera playerFollow = Camera.main.GetComponent<PlayerCamera>();
         hasStarted = true;
+
+        if (girlPhoto != null)
+        {
+            girlPhoto.BeginPhoto();
+            await YarnTask.WaitUntil(() => this == null || girlPhoto == null ||
+                girlPhoto.PhotoFinished || girlPhoto.PhotoFailed);
+            if (this == null || girlPhoto == null || !girlPhoto.PhotoFinished)
+            {
+                return;
+            }
+        }
+
         playerMovement.canMove = false;
 
         try
@@ -38,6 +57,20 @@ public class NPCDialogueTrigger : MonoBehaviour
 
             await dialogueRunner.StartDialogue(conversation);
             await dialogueRunner.DialogueTask;
+
+            if (conversation == "GuestHouseLady")
+            {
+                ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
+                if (clueBoard != null)
+                {
+                    clueBoard.UnlockSecondClue();
+                }
+            }
+
+            if (girlPhoto != null && girlPhoto.PhotoFinished)
+            {
+                girlPhoto.pipesPhoto.clueBoard.UnlockEleventhClue();
+            }
         }
         finally
         {

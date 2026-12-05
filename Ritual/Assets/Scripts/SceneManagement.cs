@@ -12,6 +12,24 @@ public class SceneManagerScript : MonoBehaviour
     {
         BedTrigger.canSleep = false;
         VillageOpening.hasVisited = false;
+        ClueBoardUI.firstClueUnlocked = false;
+        ClueBoardUI.secondClueUnlocked = false;
+        ClueBoardUI.thirdClueUnlocked = false;
+        ClueBoardUI.fourthClueUnlocked = false;
+        ClueBoardUI.fifthClueUnlocked = false;
+        ClueBoardUI.sixthClueUnlocked = false;
+        ClueBoardUI.seventhClueUnlocked = false;
+        ClueBoardUI.eighthClueUnlocked = false;
+        ClueBoardUI.ninthClueUnlocked = false;
+        ClueBoardUI.tenthClueUnlocked = false;
+        ClueBoardUI.eleventhClueUnlocked = false;
+        ClueBoardUI.twelfthClueUnlocked = false;
+        ClueBoardUI.thirteenthClueUnlocked = false;
+        ClueBoardUI.fourteenthClueUnlocked = false;
+        ClueBoardUI.fifteenthClueUnlocked = false;
+        ClueBoardUI.sixteenthClueUnlocked = false;
+        ClueBoardUI.hasUnreadClue = false;
+        ClueNotification.Hide();
     }
 
     void Awake()

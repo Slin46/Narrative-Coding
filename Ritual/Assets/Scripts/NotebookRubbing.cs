@@ -1,113 +1,153 @@
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public sealed class NotebookRubbing : MonoBehaviour
 {
-    [SerializeField] private Texture2D pencilCursor;
+    [SerializeField] private Image pencil;
+    [SerializeField] private Image leftPageInk;
+    [SerializeField] private Image rightPageInk;
+    [SerializeField] private Shader revealShader;
     [SerializeField, Min(1f)] private float brushRadius = 24f;
 
-    private bool[] revealed;
-    private bool hasPreviousPoint;
+    private const int MaskWidth = 384;
+    private const int MaskHeight = 216;
+    private const float ArtworkWidth = 1920f;
+
+    private RectTransform page;
+    private Camera uiCamera;
+    private Texture2D revealMask;
+    private Material inkMaterial;
+    private Color32[] maskPixels;
     private Vector2 previousPoint;
+    private bool hasPreviousPoint;
     private bool cursorWasVisible;
     private CursorLockMode previousLock;
-    private TextMeshProUGUI notebookText;
-    private Canvas canvas;
-    private bool cursorChanged;
+    private bool ownsCursor;
 
     private void OnEnable()
     {
-        // Resolve the actual page text each time the existing panel opens.
-        var textObject = transform.Find("Notebook Text");
-        if (textObject == null || !textObject.TryGetComponent(out notebookText))
+        if (revealMask == null)
         {
-            Debug.LogError("Notebook Panel requires a Notebook Text child with TextMeshProUGUI.", this);
-            return;
+            page = (RectTransform)transform;
+            Canvas canvas = GetComponentInParent<Canvas>();
+            uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+
+            revealMask = new Texture2D(MaskWidth, MaskHeight, TextureFormat.RGBA32, false, true)
+            {
+                name = "Notebook reveal mask",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            maskPixels = new Color32[MaskWidth * MaskHeight];
+            UploadMask();
+
+            inkMaterial = new Material(revealShader);
+            inkMaterial.SetTexture("_RevealMask", revealMask);
+            leftPageInk.material = inkMaterial;
+            rightPageInk.material = inkMaterial;
         }
 
-        canvas = GetComponentInParent<Canvas>();
-        notebookText.OnPreRenderText += HideUnrevealedLetters;
-        notebookText.ForceMeshUpdate();
         cursorWasVisible = Cursor.visible;
         previousLock = Cursor.lockState;
         Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        Cursor.SetCursor(pencilCursor, new Vector2(2, 29), CursorMode.Auto);
-        cursorChanged = true;
+        Cursor.visible = false;
+        ownsCursor = true;
+        MovePencil(out _);
     }
 
     private void OnDisable()
     {
-        if (notebookText != null)
-            notebookText.OnPreRenderText -= HideUnrevealedLetters;
         hasPreviousPoint = false;
-        if (!cursorChanged)
+        if (!ownsCursor)
             return;
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+
         Cursor.lockState = previousLock;
         Cursor.visible = cursorWasVisible;
-        cursorChanged = false;
+        ownsCursor = false;
+    }
+
+    private void OnDestroy()
+    {
+        Destroy(inkMaterial);
+        Destroy(revealMask);
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        hasPreviousPoint = false;
     }
 
     private void Update()
     {
-        if (canvas == null || notebookText == null || revealed == null)
-            return;
-
-        Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        Vector2 point = Input.mousePosition;
-        var page = (RectTransform)transform;
-        if (!Input.GetMouseButton(0) ||
-            !RectTransformUtility.RectangleContainsScreenPoint(page, point, camera))
+        if (!MovePencil(out Vector2 localPoint) || !Application.isFocused || !Input.GetMouseButton(0))
         {
             hasPreviousPoint = false;
             return;
         }
 
-        Vector2 start = hasPreviousPoint ? previousPoint : point;
-        Vector2 stroke = point - start;
-        float strokeLengthSquared = stroke.sqrMagnitude;
-        float radiusSquared = Mathf.Pow(brushRadius * canvas.scaleFactor, 2);
-        var info = notebookText.textInfo;
-        bool changed = false;
-        for (int i = 0; i < info.characterCount; i++)
+        Rect rect = page.rect;
+        Vector2 uv = Rect.PointToNormalized(rect, localPoint);
+        // The handwritten artwork lies within the two paper pages.
+        if (!rect.Contains(localPoint) || uv.x < 0.21f || uv.x > 0.83f || uv.y < 0.19f || uv.y > 0.90f)
         {
-            var glyph = info.characterInfo[i];
-            if (!glyph.isVisible || revealed[i])
-                continue;
-
-            Vector3 localCenter = (glyph.bottomLeft + glyph.topRight) * .5f;
-            Vector2 center = RectTransformUtility.WorldToScreenPoint(camera, notebookText.transform.TransformPoint(localCenter));
-            float distanceAlongStroke = strokeLengthSquared > 0f
-                ? Mathf.Clamp01(Vector2.Dot(center - start, stroke) / strokeLengthSquared)
-                : 0f;
-            if ((center - (start + stroke * distanceAlongStroke)).sqrMagnitude > radiusSquared)
-                continue;
-
-            revealed[i] = true;
-            changed = true;
+            hasPreviousPoint = false;
+            return;
         }
 
-        if (changed)
-            notebookText.ForceMeshUpdate();
+        Vector2 point = new Vector2(uv.x * MaskWidth, uv.y * MaskHeight);
+        if (hasPreviousPoint && (point - previousPoint).sqrMagnitude > 0f)
+            RevealStroke(previousPoint, point);
+
         previousPoint = point;
         hasPreviousPoint = true;
     }
 
-    private void HideUnrevealedLetters(TMP_TextInfo info)
+    private bool MovePencil(out Vector2 localPoint)
     {
-        if (revealed == null || revealed.Length != info.characterCount)
-            revealed = new bool[info.characterCount];
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(page, Input.mousePosition, uiCamera, out localPoint))
+            return false;
 
-        for (int i = 0; i < info.characterCount; i++)
+        pencil.rectTransform.localPosition = localPoint;
+        return true;
+    }
+
+    private void RevealStroke(Vector2 start, Vector2 end)
+    {
+        float radius = brushRadius * MaskWidth / ArtworkWidth;
+        float radiusSquared = radius * radius;
+        Vector2 stroke = end - start;
+        float strokeLengthSquared = stroke.sqrMagnitude;
+        int minX = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(start.x, end.x) - radius));
+        int maxX = Mathf.Min(MaskWidth - 1, Mathf.CeilToInt(Mathf.Max(start.x, end.x) + radius));
+        int minY = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(start.y, end.y) - radius));
+        int maxY = Mathf.Min(MaskHeight - 1, Mathf.CeilToInt(Mathf.Max(start.y, end.y) + radius));
+
+        bool changed = false;
+        for (int y = minY; y <= maxY; y++)
         {
-            var glyph = info.characterInfo[i];
-            if (!glyph.isVisible || revealed[i])
-                continue;
+            for (int x = minX; x <= maxX; x++)
+            {
+                int index = y * MaskWidth + x;
+                if (maskPixels[index].a == 255)
+                    continue;
 
-            var colors = info.meshInfo[glyph.materialReferenceIndex].colors32;
-            for (int vertex = glyph.vertexIndex; vertex < glyph.vertexIndex + 4; vertex++)
-                colors[vertex].a = 0;
+                Vector2 pixel = new Vector2(x + 0.5f, y + 0.5f);
+                float alongStroke = Mathf.Clamp01(Vector2.Dot(pixel - start, stroke) / strokeLengthSquared);
+                if ((pixel - (start + stroke * alongStroke)).sqrMagnitude <= radiusSquared)
+                {
+                    maskPixels[index].a = 255;
+                    changed = true;
+                }
+            }
         }
+
+        if (changed)
+            UploadMask();
+    }
+
+    private void UploadMask()
+    {
+        revealMask.SetPixels32(maskPixels);
+        revealMask.Apply(false);
     }
 }
