@@ -34,21 +34,37 @@ public class NotebookTrigger : MonoBehaviour
         }
     }
 
-    async void LateUpdate()
+    void LateUpdate()
     {
         if (notebookPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
         {
-            notebookPanel.SetActive(false);
-
-            if (!hasRead && exitDoor.destinationSceneName == "ManagerRoom")
-            {
-                hasRead = true;
-                await dialogueRunner.StartDialogue("NotebookThought");
-                await dialogueRunner.DialogueTask;
-            }
-
-            playerMovement.canMove = true;
-            pauseMenu.enabled = true;
+            CloseNotebook();
         }
+    }
+
+    public async void CloseNotebook()
+    {
+        if (!notebookPanel.activeSelf)
+        {
+            return;
+        }
+
+        notebookPanel.SetActive(false);
+
+        ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
+        if (clueBoard != null)
+        {
+            clueBoard.UnlockThirdClue();
+        }
+
+        if (!hasRead && exitDoor.destinationSceneName == "ManagerRoom")
+        {
+            hasRead = true;
+            await dialogueRunner.StartDialogue("NotebookThought");
+            await dialogueRunner.DialogueTask;
+        }
+
+        playerMovement.canMove = true;
+        pauseMenu.enabled = true;
     }
 }

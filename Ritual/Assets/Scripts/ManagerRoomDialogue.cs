@@ -13,6 +13,7 @@ public class ManagerRoomDialogue : MonoBehaviour
     public CinemachineCamera playerCamera;
     public CinemachineBrain cameraBrain;
     public float waitTime = 10f;
+    public bool waitForAltarPhoto;
     public string conversation = "ManagerRoomConversation";
     public bool returnToGuestRoom = true;
     public Transform leavingNPC;
@@ -23,6 +24,11 @@ public class ManagerRoomDialogue : MonoBehaviour
     IEnumerator Start()
     {
         hidePrompt.SetActive(false);
+        if (waitForAltarPhoto)
+        {
+            yield return new WaitUntil(() => ClueBoardUI.fourthClueUnlocked &&
+                playerMovement.canMove && !dialogueRunner.IsDialogueRunning);
+        }
         yield return new WaitForSeconds(waitTime);
         hidePrompt.SetActive(true);
         yield return new WaitUntil(() => Time.timeScale > 0f && Input.GetKeyDown(KeyCode.S));
@@ -53,6 +59,31 @@ public class ManagerRoomDialogue : MonoBehaviour
 
             await dialogueRunner.StartDialogue(conversation);
             await dialogueRunner.DialogueTask;
+
+            if (conversation == "ManagerRoomConversation")
+            {
+                ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
+                if (clueBoard != null)
+                {
+                    clueBoard.UnlockFifthClue();
+                }
+            }
+            else if (conversation == "RadioRoomConversation")
+            {
+                ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
+                if (clueBoard != null)
+                {
+                    clueBoard.UnlockSixthClue();
+                }
+            }
+            else if (conversation == "Butcher")
+            {
+                ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
+                if (clueBoard != null)
+                {
+                    clueBoard.UnlockTwelfthClue();
+                }
+            }
 
             if (leavingNPC != null && npcExit != null)
             {

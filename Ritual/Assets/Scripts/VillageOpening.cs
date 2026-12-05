@@ -51,6 +51,15 @@ public class VillageOpening : MonoBehaviour
 
     void ClosePanel()
     {
+        if (dialogueRunner.startNode == "VillageOpening")
+        {
+            ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
+            if (clueBoard != null)
+            {
+                clueBoard.UnlockFirstClue();
+            }
+        }
+
         openingPanel.SetActive(false);
         if (controlsPrompt != null)
         {

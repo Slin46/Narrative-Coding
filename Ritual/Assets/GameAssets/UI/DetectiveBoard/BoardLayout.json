@@ -1,0 +1,531 @@
+{
+  "canvas": [
+    1681,
+    950
+  ],
+  "groups": [
+    {
+      "name": "Clue01-Board",
+      "number": 1,
+      "role": "Board",
+      "sourceIndex": 3,
+      "sourceGroup": "1",
+      "bounds": [
+        70,
+        81,
+        489,
+        384
+      ],
+      "spriteGuid": "428e534ed635c0d5ffc9f7315ba080cf",
+      "objectName": "Clue01 - Kai Invitation",
+      "gameObjectFileID": 200000
+    },
+    {
+      "name": "Clue01-Closeup",
+      "number": 1,
+      "role": "Closeup",
+      "sourceIndex": 4,
+      "sourceGroup": "1",
+      "bounds": [
+        197,
+        52,
+        1359,
+        912
+      ],
+      "spriteGuid": "cf75f2334b716f6e979669e19de249ec",
+      "objectName": "Clue01 - Kai Invitation",
+      "gameObjectFileID": 300000
+    },
+    {
+      "name": "Clue02-Board",
+      "number": 2,
+      "role": "Board",
+      "sourceIndex": 5,
+      "sourceGroup": "2",
+      "bounds": [
+        407,
+        91,
+        644,
+        254
+      ],
+      "spriteGuid": "9c29d8183bbfa3ae93a18fdf1a40818f",
+      "objectName": "Clue02 - Guesthouse Owner",
+      "gameObjectFileID": 200100
+    },
+    {
+      "name": "Clue02-Closeup",
+      "number": 2,
+      "role": "Closeup",
+      "sourceIndex": 6,
+      "sourceGroup": "2",
+      "bounds": [
+        407,
+        33,
+        1161,
+        866
+      ],
+      "spriteGuid": "ad02a4f7c6b3a3ccfb535a6e229f6ec9",
+      "objectName": "Clue02 - Guesthouse Owner",
+      "gameObjectFileID": 300100
+    },
+    {
+      "name": "Clue03-Board",
+      "number": 3,
+      "role": "Board",
+      "sourceIndex": 7,
+      "sourceGroup": "3",
+      "bounds": [
+        586,
+        93,
+        1162,
+        421
+      ],
+      "spriteGuid": "781f57120a2080b735ba6ffd2ac08970",
+      "objectName": "Clue03 - Kai Notebook",
+      "gameObjectFileID": 200200
+    },
+    {
+      "name": "Clue03-Closeup",
+      "number": 3,
+      "role": "Closeup",
+      "sourceIndex": 8,
+      "sourceGroup": "3",
+      "bounds": [
+        27,
+        45,
+        1607,
+        942
+      ],
+      "spriteGuid": "53d34184a0c03ead48f9aba451ae1f68",
+      "objectName": "Clue03 - Kai Notebook",
+      "gameObjectFileID": 300200
+    },
+    {
+      "name": "Clue04-Board",
+      "number": 4,
+      "role": "Board",
+      "sourceIndex": 9,
+      "sourceGroup": "4",
+      "bounds": [
+        1104,
+        119,
+        1424,
+        356
+      ],
+      "spriteGuid": "e62e2f20c4258ce1fd179e1d44e46afe",
+      "objectName": "Clue04 - Manager Altar",
+      "gameObjectFileID": 200300
+    },
+    {
+      "name": "Clue04-Closeup",
+      "number": 4,
+      "role": "Closeup",
+      "sourceIndex": 10,
+      "sourceGroup": "4",
+      "bounds": [
+        303,
+        8,
+        1339,
+        950
+      ],
+      "spriteGuid": "511ac0986683975c3aed9122dda34f1a",
+      "objectName": "Clue04 - Manager Altar",
+      "gameObjectFileID": 300300
+    },
+    {
+      "name": "Clue05-Board",
+      "number": 5,
+      "role": "Board",
+      "sourceIndex": 11,
+      "sourceGroup": "5",
+      "bounds": [
+        1372,
+        106,
+        1577,
+        273
+      ],
+      "spriteGuid": "65518a79df93d71a7b46ba960600edf2",
+      "objectName": "Clue05 - Manager Room Conversation",
+      "gameObjectFileID": 200400
+    },
+    {
+      "name": "Clue05-Closeup",
+      "number": 5,
+      "role": "Closeup",
+      "sourceIndex": 12,
+      "sourceGroup": "5",
+      "bounds": [
+        461,
+        61,
+        1227,
+        890
+      ],
+      "spriteGuid": "ccc8687bc1f1e39089027dfcf65e7a48",
+      "objectName": "Clue05 - Manager Room Conversation",
+      "gameObjectFileID": 300400
+    },
+    {
+      "name": "Clue06-Board",
+      "number": 6,
+      "role": "Board",
+      "sourceIndex": 13,
+      "sourceGroup": "6",
+      "bounds": [
+        1421,
+        128,
+        1572,
+        512
+      ],
+      "spriteGuid": "265aef3c42197bd8ba14aad750828ad1",
+      "objectName": "Clue06 - Radio Room Conversation",
+      "gameObjectFileID": 200500
+    },
+    {
+      "name": "Clue06-Closeup",
+      "number": 6,
+      "role": "Closeup",
+      "sourceIndex": 14,
+      "sourceGroup": "6",
+      "bounds": [
+        408,
+        21,
+        1212,
+        901
+      ],
+      "spriteGuid": "be39e2f67dcfb3b9f69cf72094eb305b",
+      "objectName": "Clue06 - Radio Room Conversation",
+      "gameObjectFileID": 300500
+    },
+    {
+      "name": "Clue07-Board",
+      "number": 7,
+      "role": "Board",
+      "sourceIndex": 16,
+      "sourceGroup": "7",
+      "bounds": [
+        1118,
+        358,
+        1503,
+        602
+      ],
+      "spriteGuid": "d458320b1118d96bd02b8ad5523ba8fd",
+      "objectName": "Clue07 - Morse Code",
+      "gameObjectFileID": 200600
+    },
+    {
+      "name": "Clue07-Closeup",
+      "number": 7,
+      "role": "Closeup",
+      "sourceIndex": 17,
+      "sourceGroup": "7",
+      "bounds": [
+        269,
+        53,
+        1440,
+        897
+      ],
+      "spriteGuid": "1f39dc64f5301d46f92dff8908ed61e6",
+      "objectName": "Clue07 - Morse Code",
+      "gameObjectFileID": 300600
+    },
+    {
+      "name": "Clue08-Board",
+      "number": 8,
+      "role": "Board",
+      "sourceIndex": 18,
+      "sourceGroup": "8",
+      "bounds": [
+        829,
+        393,
+        1209,
+        674
+      ],
+      "spriteGuid": "9f941fad1d902610722824957d4c250a",
+      "objectName": "Clue08 - Farm Figures",
+      "gameObjectFileID": 200700
+    },
+    {
+      "name": "Clue08-Closeup",
+      "number": 8,
+      "role": "Closeup",
+      "sourceIndex": 19,
+      "sourceGroup": "8",
+      "bounds": [
+        284,
+        18,
+        1237,
+        948
+      ],
+      "spriteGuid": "69d21ae5f134fd56fb78f7b2c3485cfa",
+      "objectName": "Clue08 - Farm Figures",
+      "gameObjectFileID": 300700
+    },
+    {
+      "name": "Clue09-Board",
+      "number": 9,
+      "role": "Board",
+      "sourceIndex": 20,
+      "sourceGroup": "9",
+      "bounds": [
+        507,
+        426,
+        1046,
+        648
+      ],
+      "spriteGuid": "783fe8b73cd31efee50e8d842eb40317",
+      "objectName": "Clue09 - Pig Feed",
+      "gameObjectFileID": 200800
+    },
+    {
+      "name": "Clue09-Closeup",
+      "number": 9,
+      "role": "Closeup",
+      "sourceIndex": 21,
+      "sourceGroup": "9",
+      "bounds": [
+        177,
+        41,
+        1423,
+        912
+      ],
+      "spriteGuid": "3380a10f979d0abcf28482ae71346adc",
+      "objectName": "Clue09 - Pig Feed",
+      "gameObjectFileID": 300800
+    },
+    {
+      "name": "Clue10-Board",
+      "number": 10,
+      "role": "Board",
+      "sourceIndex": 22,
+      "sourceGroup": "10",
+      "bounds": [
+        210,
+        354,
+        580,
+        571
+      ],
+      "spriteGuid": "bce4ecb3ce23a121e5267a3f5c1d127e",
+      "objectName": "Clue10 - Hanging Figures",
+      "gameObjectFileID": 200900
+    },
+    {
+      "name": "Clue10-Closeup",
+      "number": 10,
+      "role": "Closeup",
+      "sourceIndex": 23,
+      "sourceGroup": "10",
+      "bounds": [
+        227,
+        18,
+        1447,
+        899
+      ],
+      "spriteGuid": "8389664e14be067c0712a3be17bfa05b",
+      "objectName": "Clue10 - Hanging Figures",
+      "gameObjectFileID": 300900
+    },
+    {
+      "name": "Clue11-Board",
+      "number": 11,
+      "role": "Board",
+      "sourceIndex": 24,
+      "sourceGroup": "11",
+      "bounds": [
+        70,
+        370,
+        442,
+        727
+      ],
+      "spriteGuid": "3742ffd13d6ffb52d77e300a72387512",
+      "objectName": "Clue11 - Number 128",
+      "gameObjectFileID": 201000
+    },
+    {
+      "name": "Clue11-Closeup",
+      "number": 11,
+      "role": "Closeup",
+      "sourceIndex": 25,
+      "sourceGroup": "11",
+      "bounds": [
+        323,
+        50,
+        1368,
+        915
+      ],
+      "spriteGuid": "a74a47ec0f9578ceb4f6dd8ef8ca5390",
+      "objectName": "Clue11 - Number 128",
+      "gameObjectFileID": 301000
+    },
+    {
+      "name": "Clue12-Board",
+      "number": 12,
+      "role": "Board",
+      "sourceIndex": 26,
+      "sourceGroup": "12",
+      "bounds": [
+        166,
+        586,
+        312,
+        885
+      ],
+      "spriteGuid": "0ae883c16944a2084d6b29123d75b3f0",
+      "objectName": "Clue12 - Butcher Conversation",
+      "gameObjectFileID": 201100
+    },
+    {
+      "name": "Clue12-Closeup",
+      "number": 12,
+      "role": "Closeup",
+      "sourceIndex": 27,
+      "sourceGroup": "12",
+      "bounds": [
+        468,
+        46,
+        1203,
+        866
+      ],
+      "spriteGuid": "570338ceee1184b88146dd18ea80cb14",
+      "objectName": "Clue12 - Butcher Conversation",
+      "gameObjectFileID": 301100
+    },
+    {
+      "name": "Clue13-Board",
+      "number": 13,
+      "role": "Board",
+      "sourceIndex": 28,
+      "sourceGroup": "13",
+      "bounds": [
+        247,
+        637,
+        650,
+        867
+      ],
+      "spriteGuid": "66fda58b0f886491c4fa27925c267e14",
+      "objectName": "Clue13 - Kai Death",
+      "gameObjectFileID": 201200
+    },
+    {
+      "name": "Clue13-Closeup",
+      "number": 13,
+      "role": "Closeup",
+      "sourceIndex": 29,
+      "sourceGroup": "13",
+      "bounds": [
+        290,
+        61,
+        1393,
+        925
+      ],
+      "spriteGuid": "97e578856f405eab1606a5e0023e9200",
+      "objectName": "Clue13 - Kai Death",
+      "gameObjectFileID": 301200
+    },
+    {
+      "name": "Clue14-Board",
+      "number": 14,
+      "role": "Board",
+      "sourceIndex": 30,
+      "sourceGroup": "14",
+      "bounds": [
+        597,
+        668,
+        992,
+        858
+      ],
+      "spriteGuid": "fa2dcf8368a19698e66c5a31bcf9c9d1",
+      "objectName": "Clue14 - Meat Bucket Puzzle",
+      "gameObjectFileID": 201300
+    },
+    {
+      "name": "Clue14-Closeup",
+      "number": 14,
+      "role": "Closeup",
+      "sourceIndex": 31,
+      "sourceGroup": "14",
+      "bounds": [
+        148,
+        74,
+        1507,
+        851
+      ],
+      "spriteGuid": "7a4c43cf8948b856efe821da51f60e90",
+      "objectName": "Clue14 - Meat Bucket Puzzle",
+      "gameObjectFileID": 301300
+    },
+    {
+      "name": "Clue15-Board",
+      "number": 15,
+      "role": "Board",
+      "sourceIndex": 32,
+      "sourceGroup": "15",
+      "bounds": [
+        920,
+        592,
+        1354,
+        856
+      ],
+      "spriteGuid": "1fdd5f3f8b63bf868cd72fd24324b193",
+      "objectName": "Clue15 - Kai Notes",
+      "gameObjectFileID": 201400
+    },
+    {
+      "name": "Clue15-Closeup",
+      "number": 15,
+      "role": "Closeup",
+      "sourceIndex": 33,
+      "sourceGroup": "15",
+      "bounds": [
+        271,
+        7,
+        1320,
+        918
+      ],
+      "spriteGuid": "1cf68374d7eb90ecb69415099362136a",
+      "objectName": "Clue15 - Kai Notes",
+      "gameObjectFileID": 301400
+    },
+    {
+      "name": "Clue16-Board",
+      "number": 16,
+      "role": "Board",
+      "sourceIndex": 34,
+      "sourceGroup": "16",
+      "bounds": [
+        1287,
+        582,
+        1591,
+        874
+      ],
+      "spriteGuid": "75a0e8f864affc94223eec2255d4db0f",
+      "objectName": "Clue16 - Village Picture",
+      "gameObjectFileID": 201500
+    },
+    {
+      "name": "Clue16-Closeup",
+      "number": 16,
+      "role": "Closeup",
+      "sourceIndex": 35,
+      "sourceGroup": "16",
+      "bounds": [
+        482,
+        43,
+        1172,
+        914
+      ],
+      "spriteGuid": "9c89a4fa423c20417fca2401ab2bb30d",
+      "objectName": "Clue16 - Village Picture",
+      "gameObjectFileID": 301500
+    }
+  ],
+  "sourceFile": "复古软木调查板.psd",
+  "sourceSha256": "8ac0f506279faea3bb4b719a7e4a0edc9e05f602e1bfe2f397bc59b54665d424",
+  "prefabGuid": "fc3a39e300cb028b01679605ebe85a9b",
+  "scenes": [
+    "Village",
+    "Act2Village",
+    "GuestRoom",
+    "GuestHouse",
+    "ManagerRoom",
+    "RadioRoom"
+  ]
+}

@@ -45,17 +45,17 @@ namespace Ritual.Tests
             gameObject.AddComponent<MorsePuzzleTest>().Initialize(this);
         }
 
-        public StackSearchTest InitializeSearchPanel(System.Action close, System.Action collected)
+        public StackSearchTest InitializeSearchPanel(System.Action close, System.Action collected, bool notebookPages = false)
         {
             UI = gameObject.AddComponent<TestUI>();
             UI.Initialize(FindFirstObjectByType<EventSystem>() == null);
             var backdrop = UI.Root.gameObject.AddComponent<UnityEngine.UI.Image>();
             backdrop.color = new Color(0f, 0f, 0f, .5f);
-            UI.Label(UI.Root, "SEARCH THE STACK", 32, 20, 950, 45, 30);
+            UI.Label(UI.Root, notebookPages ? "SEARCH FOR NOTEBOOK PAGES" : "SEARCH THE STACK", 32, 20, 950, 45, 30);
             UI.Button(UI.Root, "Close", 1030, 20, 205, 44, close);
             Status = UI.Label(UI.Root, "", 32, 667, 1200, 42, 23);
             var puzzle = gameObject.AddComponent<StackSearchTest>();
-            puzzle.Initialize(this, showReset: false, collected: collected);
+            puzzle.Initialize(this, showReset: false, collected: collected, notebookPages: notebookPages);
             return puzzle;
         }
 

@@ -83,6 +83,7 @@ public class PhoneTrigger : MonoBehaviour
         morsePanel.gameObject.SetActive(false);
         await dialogueRunner.StartDialogue(conversation);
         await dialogueRunner.DialogueTask;
+        clueBoard.UnlockSeventhClue();
         playerMovement.canMove = true;
         pauseMenu.enabled = true;
         clueBoard.enabled = true;

@@ -7,6 +7,20 @@ public static class GameSave
     private const string PositionXKey = "Save.PositionX";
     private const string PositionYKey = "Save.PositionY";
     private const string PositionZKey = "Save.PositionZ";
+    private const string FirstClueKey = "Save.FirstClue";
+    private const string SecondClueKey = "Save.SecondClue";
+    private const string ThirdClueKey = "Save.ThirdClue";
+    private const string FourthClueKey = "Save.FourthClue";
+    private const string FifthClueKey = "Save.FifthClue";
+    private const string SixthClueKey = "Save.SixthClue";
+    private const string SeventhClueKey = "Save.SeventhClue";
+    private const string EighthClueKey = "Save.EighthClue";
+    private const string NinthClueKey = "Save.NinthClue";
+    private const string TenthClueKey = "Save.TenthClue";
+    private const string EleventhClueKey = "Save.EleventhClue";
+    private const string TwelfthClueKey = "Save.TwelfthClue";
+    private const string ThirteenthClueKey = "Save.ThirteenthClue";
+    private const string FourteenthClueKey = "Save.FourteenthClue";
 
     private static Vector3 savedPosition;
     private static bool shouldRestorePosition;
@@ -22,6 +36,20 @@ public static class GameSave
         PlayerPrefs.SetFloat(PositionXKey, playerPosition.x);
         PlayerPrefs.SetFloat(PositionYKey, playerPosition.y);
         PlayerPrefs.SetFloat(PositionZKey, playerPosition.z);
+        PlayerPrefs.SetInt(FirstClueKey, ClueBoardUI.firstClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(SecondClueKey, ClueBoardUI.secondClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(ThirdClueKey, ClueBoardUI.thirdClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(FourthClueKey, ClueBoardUI.fourthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(FifthClueKey, ClueBoardUI.fifthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(SixthClueKey, ClueBoardUI.sixthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(SeventhClueKey, ClueBoardUI.seventhClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(EighthClueKey, ClueBoardUI.eighthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(NinthClueKey, ClueBoardUI.ninthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(TenthClueKey, ClueBoardUI.tenthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(EleventhClueKey, ClueBoardUI.eleventhClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(TwelfthClueKey, ClueBoardUI.twelfthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(ThirteenthClueKey, ClueBoardUI.thirteenthClueUnlocked ? 1 : 0);
+        PlayerPrefs.SetInt(FourteenthClueKey, ClueBoardUI.fourteenthClueUnlocked ? 1 : 0);
         PlayerPrefs.Save();
     }
 
@@ -37,6 +65,20 @@ public static class GameSave
             PlayerPrefs.GetFloat(PositionYKey),
             PlayerPrefs.GetFloat(PositionZKey));
 
+        ClueBoardUI.firstClueUnlocked = PlayerPrefs.GetInt(FirstClueKey, 0) == 1;
+        ClueBoardUI.secondClueUnlocked = PlayerPrefs.GetInt(SecondClueKey, 0) == 1;
+        ClueBoardUI.thirdClueUnlocked = PlayerPrefs.GetInt(ThirdClueKey, 0) == 1;
+        ClueBoardUI.fourthClueUnlocked = PlayerPrefs.GetInt(FourthClueKey, 0) == 1;
+        ClueBoardUI.fifthClueUnlocked = PlayerPrefs.GetInt(FifthClueKey, 0) == 1;
+        ClueBoardUI.sixthClueUnlocked = PlayerPrefs.GetInt(SixthClueKey, 0) == 1;
+        ClueBoardUI.seventhClueUnlocked = PlayerPrefs.GetInt(SeventhClueKey, 0) == 1;
+        ClueBoardUI.eighthClueUnlocked = PlayerPrefs.GetInt(EighthClueKey, 0) == 1;
+        ClueBoardUI.ninthClueUnlocked = PlayerPrefs.GetInt(NinthClueKey, 0) == 1;
+        ClueBoardUI.tenthClueUnlocked = PlayerPrefs.GetInt(TenthClueKey, 0) == 1;
+        ClueBoardUI.eleventhClueUnlocked = PlayerPrefs.GetInt(EleventhClueKey, 0) == 1;
+        ClueBoardUI.twelfthClueUnlocked = PlayerPrefs.GetInt(TwelfthClueKey, 0) == 1;
+        ClueBoardUI.thirteenthClueUnlocked = PlayerPrefs.GetInt(ThirteenthClueKey, 0) == 1;
+        ClueBoardUI.fourteenthClueUnlocked = PlayerPrefs.GetInt(FourteenthClueKey, 0) == 1;
         shouldRestorePosition = true;
         SceneManager.sceneLoaded += RestorePlayerPosition;
         SceneManager.LoadScene(PlayerPrefs.GetString(SceneKey));
