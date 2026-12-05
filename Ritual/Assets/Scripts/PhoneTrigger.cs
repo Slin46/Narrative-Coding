@@ -22,9 +22,16 @@ public class PhoneTrigger : MonoBehaviour
 
     private MorsePuzzleTest puzzle;
     private bool playerNearby;
+    private AudioSource phoneAudio;
+    private bool phoneAnswered;
 
     void Start()
     {
+        phoneAudio = gameObject.AddComponent<AudioSource>();
+        phoneAudio.clip = Resources.Load<AudioClip>("Phone");
+        phoneAudio.playOnAwake = false;
+        phoneAudio.loop = true;
+        phoneAudio.volume = 0.25f;
         exitDoor.canEnter = false;
         puzzle = morsePanel.InitializeMorsePanel(telephoneArt, numberKeys, playKey, stopKey, submitKey);
         morsePanel.gameObject.SetActive(false);
@@ -49,6 +56,11 @@ public class PhoneTrigger : MonoBehaviour
 
     void Update()
     {
+        if (hideConversation.Finished && !phoneAnswered && Time.timeScale > 0f && phoneAudio.clip != null && !phoneAudio.isPlaying)
+        {
+            phoneAudio.Play();
+        }
+
         interactPrompt.SetActive(hideConversation.Finished && playerMovement.canMove && !puzzle.Solved);
 
         if (hideConversation.Finished && playerNearby && playerMovement.canMove && Time.timeScale > 0f &&
@@ -76,6 +88,8 @@ public class PhoneTrigger : MonoBehaviour
 
     void OpenPanel()
     {
+        phoneAnswered = true;
+        phoneAudio.Stop();
         playerMovement.canMove = false;
         pauseMenu.enabled = false;
         clueBoard.enabled = false;
