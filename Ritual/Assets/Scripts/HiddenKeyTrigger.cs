@@ -55,7 +55,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (!isActiveAndEnabled || openedFor != null ||
+        if (!isActiveAndEnabled || openedFor != null || dialogueRunner.IsDialogueRunning ||
             (butcherConversation != null && !butcherConversation.Finished) ||
             (waitForFridgePhoto && !ClueBoardUI.thirteenthClueUnlocked) ||
             (puzzle != null && puzzle.Collected))
@@ -97,11 +97,36 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         puzzle.Refresh();
         if (puzzle.inputLocked)
         {
-            waitingForPhoto = true;
+            BeginPuzzlePhoto().Forget();
+        }
+    }
+
+    private async YarnTask BeginPuzzlePhoto()
+    {
+        waitingForPhoto = true;
+
+        try
+        {
+            await dialogueRunner.StartDialogue("ButcherPuzzleOpening");
+            await dialogueRunner.DialogueTask;
+            if (this == null || !isActiveAndEnabled || !waitingForPhoto)
+            {
+                return;
+            }
+
             photoCanvas.overrideSorting = true;
             cameraButton.interactable = true;
             cameraGlow.glowEnabled = true;
             photoPrompt.SetActive(true);
+        }
+        catch (System.Exception exception)
+        {
+            if (this != null)
+            {
+                waitingForPhoto = false;
+                ClosePanel();
+                Debug.LogException(exception, this);
+            }
         }
     }
 

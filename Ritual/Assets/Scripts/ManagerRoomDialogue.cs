@@ -30,8 +30,10 @@ public class ManagerRoomDialogue : MonoBehaviour
                 playerMovement.canMove && !dialogueRunner.IsDialogueRunning);
         }
         yield return new WaitForSeconds(waitTime);
+        yield return new WaitUntil(() => playerMovement.canMove && !dialogueRunner.IsDialogueRunning);
         hidePrompt.SetActive(true);
-        yield return new WaitUntil(() => Time.timeScale > 0f && Input.GetKeyDown(KeyCode.S));
+        yield return new WaitUntil(() => Time.timeScale > 0f && playerMovement.canMove &&
+            !dialogueRunner.IsDialogueRunning && Input.GetKeyDown(KeyCode.S));
         hidePrompt.SetActive(false);
         RunConversation().Forget();
     }

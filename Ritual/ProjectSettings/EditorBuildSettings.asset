@@ -50,5 +50,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TempleHallway.unity
     guid: 64868834094d581469cdf3ff893fe615
+  - enabled: 1
+    path: Assets/Scenes/TempleMain.unity
+    guid: 872274ba8b3cffe43bfd195f73d5e446
+  - enabled: 1
+    path: Assets/Scenes/EndingVillageSacrifice.unity
+    guid: 35d3e452cbedb5e4bb4ee84964d75c5b
+  - enabled: 1
+    path: Assets/Scenes/EndingKaiSacrifice.unity
+    guid: 4894e21616a465f4ca4ff1bad81ada8e
+  - enabled: 1
+    path: Assets/Scenes/EndingOffice.unity
+    guid: 9fae8ed96caaa7f4fa3c83ae34e8b47e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

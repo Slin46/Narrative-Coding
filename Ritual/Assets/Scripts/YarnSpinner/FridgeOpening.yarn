@@ -1,5 +1,17 @@
 title: FridgeOpening
 ---
-Lin: Placeholder fridge dialogue.
-Lin: I should take a photo of this.
+Lin: There’s a tag sticking out of the fridge… 127?
+Lin: Kai…
+Girl: 127 is dead… That means I’m next. We have to go!
+Lin: Kai was 127… and now he’s dead.
+Lin: They were talking about sacrifices.
+Lin: If she’s 128… does that mean I’m 129?
+-> Your story…
+    <<ending_choice fridge_story 2 0>>
+    Lin: You said you were just here for a story. You were supposed to bring it out with you.
+-> My story…
+    <<ending_choice fridge_story 0 2>>
+    Lin: I’ll do whatever it takes to get this story out.
+Lin: I’m sorry, Kai.
+Lin: I need photographic evidence.
 ===

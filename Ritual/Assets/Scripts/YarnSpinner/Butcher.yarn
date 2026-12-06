@@ -2,11 +2,41 @@ title: Butcher
 ---
 Butcher: “They bring the meat down and leave me to clean it… asses.
 Butcher: I gotta get rid of the jewelry and ha!
-Butcher: The last one had a book, fuck it i’m not cleaning this bullshit,
+Butcher: The last one had pieces of paper on him, fuck it I’m not cleaning this bullshit,
 Butcher: pigs’ll eat it either way.”
 ===
 
 title: ButcherNotebookFound
 ---
-Lin: I found pieces of a notebook. I should go to the temple.
+Lin: The coffee Kai brought me… he made it himself? Every morning, for an entire year.
+Lin: I…
+-> Wish I'd known.
+    <<ending_choice butcher_notebook 2 0>>
+    Lin: I didn’t realize how much he was part of my life. I wish I hadn’t ignored his feelings.
+-> It wouldn’t have changed how I felt.
+    <<ending_choice butcher_notebook 0 2>>
+    Lin: I’m grateful he cared. But even if I’d known, I don’t think I would have felt the same way.
+Lin: Kai wrote that he left evidence in the temple. That’s where I need to go next.
+===
+
+title: ButcherPuzzleOpening
+---
+Girl: “The people they took… This is where they went.”
+Girl: “They’ve been feeding us…”
+Lin: “We’re getting out.”
+Girl: “And then what? They’ll come for me.”
+Lin: “You’re coming with me.”
+Girl: “You heard them. I’m the reserve. If they lose you, they’ll use me.”
+Girl: “Please. The temple. That’s where they decide. We have to find out how to stop it.”
+-> Listen to her.
+    <<ending_choice butcher_temple 2 0>>
+    Lin: “All right. I’ll go to the temple and find a way to stop this.”
+-> Doubt her.
+    <<ending_choice butcher_temple 0 2>>
+    Lin: “How do I know you’re telling the truth?”
+    Girl: “Go to the temple. See for yourself.”
+Girl: “I’m staying behind. I don’t want to drag you down.”
+Lin: “If you change your mind, meet me at the village entrance.”
+Lin: “I need photographic evidence.”
+Lin: “Pages… the butcher mentioned pages. They must be somewhere around here.”
 ===

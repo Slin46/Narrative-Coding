@@ -16,6 +16,8 @@ public class NotebookTrigger : MonoBehaviour
     private PlayerMovement playerMovement;
     private bool pauseWasEnabled;
     private bool clueBoardWasEnabled;
+    private bool hasOpened;
+    private bool isThinking;
     private bool hasRead;
 
     void Awake()
@@ -62,7 +64,7 @@ public class NotebookTrigger : MonoBehaviour
             interactionPrompt.SetActive(canOpen);
     }
 
-    private void OpenNotebook()
+    private async void OpenNotebook()
     {
         playerMovement = nearbyPlayer;
         playerMovement.canMove = false;
@@ -75,11 +77,33 @@ public class NotebookTrigger : MonoBehaviour
         notebookPanel.transform.SetAsLastSibling();
         notebookPanel.SetActive(true);
         exitDoor.CanEnter();
+
+        if (!hasOpened && !ClueBoardUI.thirdClueUnlocked)
+        {
+            hasOpened = true;
+            isThinking = true;
+            NotebookRubbing rubbing = notebookPanel.GetComponentInChildren<NotebookRubbing>();
+            rubbing.enabled = false;
+
+            try
+            {
+                await dialogueRunner.StartDialogue("NotebookOpening");
+                await dialogueRunner.DialogueTask;
+            }
+            finally
+            {
+                if (this != null)
+                {
+                    isThinking = false;
+                    rubbing.enabled = true;
+                }
+            }
+        }
     }
 
     public async void CloseNotebook()
     {
-        if (!notebookPanel.activeSelf)
+        if (!notebookPanel.activeSelf || isThinking)
         {
             return;
         }

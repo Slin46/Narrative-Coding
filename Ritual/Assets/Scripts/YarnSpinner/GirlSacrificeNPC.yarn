@@ -1,20 +1,29 @@
 title: GirlSacrificeNPC
 ---
-Girl: “Save me…”
-Lin: “I will try, what is going on here.”
-Girl: “They want us dead, help me, they won’t let us leave, you have to try.”
-Lin: “How long have you been here, what does 128 mean.”
-Girl: “A day they brought me in, said I was a backup for 129, Said 129 fits the time better.
-Girl: In the village I came from, we were all numbered.
-Girl: They take us in order, I never saw them again.
-Girl: I’m guessing this place is the same.”
-(Time.. time of arrival? Or possible time of birth? Where could they have gone)
+Girl: “Help me...”
+Lin: “I’ll try to help. Tell me what happened.”
+Girl: “They brought me yesterday. Said I was a reserve for one-two-nine.”
+Lin: “A reserve for what?”
+Girl: “I don’t know. They said the new one’s time was a better match.”
+Lin: “And the number on your waist?”
+Girl: “Everyone had one where I came from. They took us in order. Once someone went, they never came back.”
+
 Girl: “Your birthday doesn’t happen to be in the spring does it?”
--> Yes
-    Lin: “Yes, my birthday’s in February, why do you ask.”
-    Girl: “Never mind it isn’t important.”
--> No
-    Lin: “No, it’s in the winter why do you ask.”
-    Girl: “That’s strange, why are you here… Never-mind”
-(She’s not being honest, or she’s just not telling me what she knows..)
+-> Tell her the truth.
+    <<ending_choice girl_birthday 2 0>>
+    Lin: “The first day. Why?”
+    Girl: “Then you must be… Never mind it isn’t important.”
+-> Lie.
+    <<ending_choice girl_birthday 0 2>>
+    Lin: “No. It’s in winter.”
+    Girl: “That’s strange, why are you here…”
+    Lin: “What do you mean?”
+    Girl: “Nothing. Forget it.”
+
+Villager, above: “She’s not in her room!”
+Another voice: “Check the farm!”
+Girl: “Take me with you. Please.”
+Lin: “Can you walk?”
+Girl: “Yes. I can.”
+Lin: “Stay low. Follow me, and don’t make a sound. I think there’s a door up ahead.”
 ===

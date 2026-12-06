@@ -1,0 +1,12 @@
+title: FinalTempleThought
+---
+Lin: They sacrificed people to that god… but I don’t see a god here.
+Lin: Only people deciding who gets to live and who has to die.
+Lin: This is…
+-> An abomination.
+    <<ending_choice temple_sacrifice 2 0>>
+    Lin: No one should have to die so that others can prosper.
+-> For the good of the village.
+    <<ending_choice temple_sacrifice 0 2>>
+    Lin: One life to save hundreds… maybe that’s the price of keeping the village alive.
+===

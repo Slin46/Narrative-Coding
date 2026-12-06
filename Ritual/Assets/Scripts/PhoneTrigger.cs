@@ -4,6 +4,8 @@ using Ritual.Tests;
 
 public class PhoneTrigger : MonoBehaviour
 {
+    public static bool hasEntered;
+
     public RitualTestScene morsePanel;
     public GameObject interactPrompt;
     public PlayerMovement playerMovement;
@@ -25,7 +27,7 @@ public class PhoneTrigger : MonoBehaviour
     private AudioSource phoneAudio;
     private bool phoneAnswered;
 
-    void Start()
+    async void Start()
     {
         phoneAudio = gameObject.AddComponent<AudioSource>();
         phoneAudio.clip = Resources.Load<AudioClip>("Phone");
@@ -36,6 +38,27 @@ public class PhoneTrigger : MonoBehaviour
         puzzle = morsePanel.InitializeMorsePanel(telephoneArt, numberKeys, playKey, stopKey, submitKey);
         morsePanel.gameObject.SetActive(false);
         interactPrompt.SetActive(false);
+
+        if (!hasEntered && !ClueBoardUI.sixthClueUnlocked)
+        {
+            hasEntered = true;
+            bool movementWasEnabled = playerMovement.canMove;
+            playerMovement.canMove = false;
+            playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+
+            try
+            {
+                await dialogueRunner.StartDialogue("RadioRoomOpening");
+                await dialogueRunner.DialogueTask;
+            }
+            finally
+            {
+                if (playerMovement != null)
+                {
+                    playerMovement.canMove = movementWasEnabled;
+                }
+            }
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)

@@ -1,0 +1,96 @@
+title: EntityEndingOne
+---
+<<set $entity_ending_version = 1>>
+<<jump EntityOffer>>
+===
+
+title: EntityEndingTwo
+---
+<<set $entity_ending_version = 2>>
+<<jump EntityOffer>>
+===
+
+title: EntityOffer
+---
+<<declare $entity_ending_version = 0>>
+Entity: “I’ve been watching you for a while, Lin.”
+Entity: “Tell me. What do you want most in this world?”
+Lin: “And you can give it to me?”
+Entity: “Anything. More than you could ever imagine.”
+Entity: “All you have to do is ask.”
+-> Save Kai.
+    Lin: “Kai. Can you bring him back?”
+    Entity: “Yes. Even death is not beyond me.”
+    <<if $entity_ending_version == 1>>
+        Entity: “But one life must take the place of another.”
+        Lin: “Mine?”
+        Entity: “Give me your life, and your colleague will live. He will be free to leave this village.”
+        Lin: “And you won’t take him again?”
+        Entity: “His life will be his own. Yours will be mine.”
+        Lin: “Then take mine. Let him go.”
+        Entity: “So be it.”
+        <<ending_outcome kai>>
+    <<else>>
+        Entity: “Now you ask me to save him?”
+        Entity: “Every choice that brought you here served yourself. And now you offer me this imitation of affection.”
+        Lin: “I want him back.”
+        Entity: “If your compassion is so great, why stop at one life?”
+        Entity: “Their fields are failing. Their families are hungry. Would you not save the villagers too?”
+        Lin: “That isn’t what I asked.”
+        Entity: “Then let your devotion mean something. Let them make their offering.”
+        Entity: “The harvest will have its due.”
+        <<ending_outcome villagers>>
+    <<endif>>
+-> Let me leave.
+    Lin: “I want to leave this place.”
+    <<if $entity_ending_version == 1>>
+        Entity: “After all that concern for Kai, this is what you want most?”
+        Entity: “Your own life. How very human.”
+        Lin: “Someone has to tell the world what happened here.”
+        Entity: “And whose name will they remember when you do?”
+        Entity: “You will have your story, your praise, your fame. And Kai will be left here to rot.”
+        Lin: “That’s not why I came.”
+        Entity: “Yet it is what you ask for now.”
+        Entity: “No, Lin. You will not leave. The villagers are waiting for their offering.”
+        <<ending_outcome villagers>>
+    <<else>>
+        Entity: “At last. An honest wish.”
+        Entity: “You will leave. Your story will be the greatest of the century.”
+        Entity: “Fame, wealth, a life without want. Everything you came here hoping to find.”
+        Lin: “What do you want in return?”
+        Entity: “Take me with you.”
+        Entity: “Carry my name beyond this village. Spread my gospel. Let the world hear me through your words.”
+        Lin: “And you’ll let me go?”
+        Entity: “You will be free of this village. You will never be free of me.”
+        Lin: “Then I’ll carry your words. Open the door.”
+        Entity: “Go, Lin. The world is waiting for our story.”
+        <<ending_outcome office>>
+    <<endif>>
+===
+
+title: EndingVillageSacrifice
+---
+The villagers are waiting outside the chamber.
+They take you to the altar. No one speaks your name.
+Before dawn, they make their offering.
+You never leave the village.
+===
+
+title: EndingKaiSacrifice
+---
+Kai opens his eyes beyond the village gates.
+He is alive. He is free to leave.
+Kai: “Lin…?”
+There is no answer.
+Your life has paid for his.
+===
+
+title: EndingOfficeReturn
+---
+Back at your desk, you write the story that changes your life.
+It becomes the story of the century.
+Your name is everywhere. So are the awards, the offers, the money.
+But with every reader, every interview, every retelling, another name travels farther.
+Entity: “You wanted the world to hear your story.”
+Entity: “Now it hears me.”
+===

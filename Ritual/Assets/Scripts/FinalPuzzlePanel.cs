@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Yarn.Unity;
 
 public class FinalPuzzlePanel : MonoBehaviour
 {
@@ -9,8 +10,10 @@ public class FinalPuzzlePanel : MonoBehaviour
     [SerializeField] private ClueBoardUI clueBoard;
     [SerializeField] private PauseMenuController pauseMenu;
     [SerializeField] private Button[] hudButtons;
+    [SerializeField] private DialogueRunner dialogueRunner;
 
     private bool isOpen;
+    private bool controlsLocked;
     private bool movementWasEnabled;
     private bool boardWasEnabled;
     private bool pauseWasEnabled;
@@ -28,6 +31,11 @@ public class FinalPuzzlePanel : MonoBehaviour
         {
             OpenPanel();
         }
+        else if (!EndingScores.HasChoice("temple_sacrifice"))
+        {
+            LockControls();
+            PlayThought().Forget();
+        }
     }
 
     private void LateUpdate()
@@ -41,6 +49,15 @@ public class FinalPuzzlePanel : MonoBehaviour
     private void OpenPanel()
     {
         isOpen = true;
+        LockControls();
+        puzzlePanel.SetActive(true);
+        clueBoard.UnlockSixteenthClue();
+        GameAudio.PlayUI();
+    }
+
+    private void LockControls()
+    {
+        controlsLocked = true;
         if (playerMovement != null)
         {
             movementWasEnabled = playerMovement.canMove;
@@ -58,10 +75,6 @@ public class FinalPuzzlePanel : MonoBehaviour
             buttonStates[i] = hudButtons[i].interactable;
             hudButtons[i].interactable = false;
         }
-
-        puzzlePanel.SetActive(true);
-        clueBoard.UnlockSixteenthClue();
-        GameAudio.PlayUI();
     }
 
     public void ClosePanel()
@@ -73,6 +86,37 @@ public class FinalPuzzlePanel : MonoBehaviour
 
         isOpen = false;
         puzzlePanel.SetActive(false);
+        PlayThought().Forget();
+    }
+
+    private async YarnTask PlayThought()
+    {
+        try
+        {
+            await dialogueRunner.StartDialogue("FinalTempleThought");
+            await dialogueRunner.DialogueTask;
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogException(exception, this);
+        }
+        finally
+        {
+            if (this != null)
+            {
+                RestoreControls();
+            }
+        }
+    }
+
+    private void RestoreControls()
+    {
+        if (!controlsLocked)
+        {
+            return;
+        }
+
+        controlsLocked = false;
         if (playerMovement != null) playerMovement.canMove = movementWasEnabled;
         if (clueBoard != null) clueBoard.enabled = boardWasEnabled;
         if (pauseMenu != null) pauseMenu.enabled = pauseWasEnabled;
@@ -84,6 +128,8 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private void OnDisable()
     {
-        ClosePanel();
+        isOpen = false;
+        puzzlePanel.SetActive(false);
+        RestoreControls();
     }
 }

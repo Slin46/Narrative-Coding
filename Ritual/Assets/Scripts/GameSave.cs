@@ -24,9 +24,18 @@ public static class GameSave
     private const string FifteenthClueKey = "Save.FifteenthClue";
     private const string SixteenthClueKey = "Save.SixteenthClue";
     private const string UnreadClueKey = "Save.UnreadClue";
+    private const string EndingChoicesKey = "Save.EndingChoices";
 
     private static Vector3 savedPosition;
     private static bool shouldRestorePosition;
+
+    public static bool IsRestoring
+    {
+        get
+        {
+            return shouldRestorePosition;
+        }
+    }
 
     public static bool HasSave()
     {
@@ -56,6 +65,7 @@ public static class GameSave
         PlayerPrefs.SetInt(FifteenthClueKey, ClueBoardUI.fifteenthClueUnlocked ? 1 : 0);
         PlayerPrefs.SetInt(SixteenthClueKey, ClueBoardUI.sixteenthClueUnlocked ? 1 : 0);
         PlayerPrefs.SetInt(UnreadClueKey, ClueBoardUI.hasUnreadClue ? 1 : 0);
+        PlayerPrefs.SetString(EndingChoicesKey, EndingScores.Serialize());
         PlayerPrefs.Save();
     }
 
@@ -88,6 +98,7 @@ public static class GameSave
         ClueBoardUI.fifteenthClueUnlocked = PlayerPrefs.GetInt(FifteenthClueKey, 0) == 1;
         ClueBoardUI.sixteenthClueUnlocked = PlayerPrefs.GetInt(SixteenthClueKey, 0) == 1;
         ClueBoardUI.hasUnreadClue = PlayerPrefs.GetInt(UnreadClueKey, 0) == 1;
+        EndingScores.Restore(PlayerPrefs.GetString(EndingChoicesKey, ""));
         shouldRestorePosition = true;
         SceneManager.sceneLoaded += RestorePlayerPosition;
         SceneManager.LoadScene(PlayerPrefs.GetString(SceneKey));

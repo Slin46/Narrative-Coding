@@ -12,6 +12,8 @@ public class SceneManagerScript : MonoBehaviour
     {
         BedTrigger.canSleep = false;
         VillageOpening.hasVisited = false;
+        PhoneTrigger.hasEntered = false;
+        EndingScores.Reset();
         ClueBoardUI.firstClueUnlocked = false;
         ClueBoardUI.secondClueUnlocked = false;
         ClueBoardUI.thirdClueUnlocked = false;
@@ -34,7 +36,7 @@ public class SceneManagerScript : MonoBehaviour
 
     void Awake()
     {
-        if (gameObject.scene.name == "Office" || gameObject.scene.name == "StartScene")
+        if ((gameObject.scene.name == "Office" && !GameSave.IsRestoring) || gameObject.scene.name == "StartScene")
         {
             ResetProgress();
         }
