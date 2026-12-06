@@ -1,6 +1,6 @@
 title: GirlSacrificeNPC
 ---
-Girl: “Help me...”
+Girl: “Help me…”
 Lin: “I’ll try to help. Tell me what happened.”
 Girl: “They brought me yesterday. Said I was a reserve for one-two-nine.”
 Lin: “A reserve for what?”
@@ -8,15 +8,16 @@ Girl: “I don’t know. They said the new one’s time was a better match.”
 Lin: “And the number on your waist?”
 Girl: “Everyone had one where I came from. They took us in order. Once someone went, they never came back.”
 
-Girl: “Your birthday doesn’t happen to be in the spring does it?”
+Girl: “Your birthday doesn’t happen to be in the spring, does it?”
+Lin: I should…
 -> Tell her the truth.
     <<ending_choice girl_birthday 2 0>>
     Lin: “The first day. Why?”
-    Girl: “Then you must be… Never mind it isn’t important.”
+    Girl: “Then you must be… Never mind. It isn’t important.”
 -> Lie.
     <<ending_choice girl_birthday 0 2>>
     Lin: “No. It’s in winter.”
-    Girl: “That’s strange, why are you here…”
+    Girl: “That’s strange. Why are you here…?”
     Lin: “What do you mean?”
     Girl: “Nothing. Forget it.”
 

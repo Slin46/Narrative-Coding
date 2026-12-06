@@ -2857,7 +2857,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "The villagers are treating me well but they are distant. They do not look at me like im a visitor, nor a friend. More like they want something that I have. \n[Theres like a picture of a symbol]\nI don\u2019t know what it means. I first time i saw it was in the Manager Room \n(There will be a mechanic added here later on)Interview Notes: There was a drought in this area a couple of years ago. But at the beginning of spring in the next year, it was said that someone had arrived to save them and strangely enough, it snowed. The village survived and ever since, they thrived. "
+  m_text: "The villagers are treating me well, but they are distant. They do not look at me like I’m a visitor or a friend. More like they want something that I have.\n[There’s like a picture of a symbol.]\nI don’t know what it means. The first time I saw it was in the manager room.\n(There will be a mechanic added here later on.)\nInterview Notes: There was a drought in this area a couple of years ago. But at the beginning of spring in the next year, it was said that someone had arrived to save them, and strangely enough, it snowed. The village survived, and ever since, they have thrived."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

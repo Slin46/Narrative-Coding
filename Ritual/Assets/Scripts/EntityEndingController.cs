@@ -89,7 +89,8 @@ public class EntityEndingController : MonoBehaviour
         {
             await dialogueRunner.StartDialogue(node);
             await dialogueRunner.DialogueTask;
-            if (this == null)
+            if (this == null || dialogueRunner == null || fadeImage == null ||
+                !Application.isPlaying || !isActiveAndEnabled)
             {
                 return;
             }
@@ -101,7 +102,7 @@ public class EntityEndingController : MonoBehaviour
 
             fadeImage.gameObject.SetActive(true);
             float timer = 0f;
-            while (this != null && timer < fadeDuration)
+            while (this != null && fadeImage != null && timer < fadeDuration)
             {
                 timer += Time.unscaledDeltaTime;
                 Color color = fadeImage.color;
@@ -117,7 +118,8 @@ public class EntityEndingController : MonoBehaviour
         }
         catch (System.Exception exception)
         {
-            if (this != null)
+            if (this != null && dialogueRunner != null && fadeImage != null &&
+                Application.isPlaying && isActiveAndEnabled)
             {
                 isRunning = false;
                 fadeImage.gameObject.SetActive(false);

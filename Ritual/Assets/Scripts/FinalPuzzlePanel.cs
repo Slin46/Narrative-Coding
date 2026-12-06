@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Yarn.Unity;
 
@@ -11,6 +12,8 @@ public class FinalPuzzlePanel : MonoBehaviour
     [SerializeField] private PauseMenuController pauseMenu;
     [SerializeField] private Button[] hudButtons;
     [SerializeField] private DialogueRunner dialogueRunner;
+    [SerializeField] private Image fadeImage;
+    [SerializeField] private float fadeDuration = 1f;
 
     private bool isOpen;
     private bool controlsLocked;
@@ -22,6 +25,7 @@ public class FinalPuzzlePanel : MonoBehaviour
     private void Awake()
     {
         puzzlePanel.SetActive(false);
+        fadeImage.gameObject.SetActive(false);
         closeButton.onClick.AddListener(ClosePanel);
     }
 
@@ -31,7 +35,7 @@ public class FinalPuzzlePanel : MonoBehaviour
         {
             OpenPanel();
         }
-        else if (!EndingScores.HasChoice("temple_sacrifice"))
+        else
         {
             LockControls();
             PlayThought().Forget();
@@ -91,10 +95,36 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private async YarnTask PlayThought()
     {
+        bool leaving = false;
         try
         {
-            await dialogueRunner.StartDialogue("FinalTempleThought");
-            await dialogueRunner.DialogueTask;
+            if (!EndingScores.HasChoice("temple_sacrifice"))
+            {
+                await dialogueRunner.StartDialogue("FinalTempleThought");
+                await dialogueRunner.DialogueTask;
+            }
+
+            if (this == null || !isActiveAndEnabled)
+            {
+                return;
+            }
+
+            fadeImage.gameObject.SetActive(true);
+            float timer = 0f;
+            while (this != null && isActiveAndEnabled && timer < fadeDuration)
+            {
+                timer += Time.unscaledDeltaTime;
+                Color color = fadeImage.color;
+                color.a = Mathf.Clamp01(timer / fadeDuration);
+                fadeImage.color = color;
+                await YarnTask.Yield();
+            }
+
+            if (this != null && isActiveAndEnabled)
+            {
+                SceneManager.LoadScene("TempleMain");
+                leaving = true;
+            }
         }
         catch (System.Exception exception)
         {
@@ -102,8 +132,9 @@ public class FinalPuzzlePanel : MonoBehaviour
         }
         finally
         {
-            if (this != null)
+            if (this != null && !leaving)
             {
+                fadeImage.gameObject.SetActive(false);
                 RestoreControls();
             }
         }

@@ -1,9 +1,9 @@
 title: Butcher
 ---
-Butcher: “They bring the meat down and leave me to clean it… asses.
-Butcher: I gotta get rid of the jewelry and ha!
-Butcher: The last one had pieces of paper on him, fuck it I’m not cleaning this bullshit,
-Butcher: pigs’ll eat it either way.”
+Butcher: “They bring the meat down and leave me to clean it… Asses.”
+Butcher: “I gotta get rid of the jewelry. And, ha!”
+Butcher: “The last one had pieces of paper on him. Fuck it, I’m not cleaning this bullshit.”
+Butcher: “Pigs’ll eat it either way.”
 ===
 
 title: ButcherNotebookFound
@@ -28,6 +28,7 @@ Girl: “And then what? They’ll come for me.”
 Lin: “You’re coming with me.”
 Girl: “You heard them. I’m the reserve. If they lose you, they’ll use me.”
 Girl: “Please. The temple. That’s where they decide. We have to find out how to stop it.”
+Lin: I should…
 -> Listen to her.
     <<ending_choice butcher_temple 2 0>>
     Lin: “All right. I’ll go to the temple and find a way to stop this.”

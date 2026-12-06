@@ -800,7 +800,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Content Warning: This game contains religious themes, graphic violence, and potentially disturbing imagery. Player discretion is adviced. \n\nAll characters, scenes, events, and settings are fictional. Any resemblance to real people, locations, events, or organizations is purely coincidential. "
+  m_text: "Content Warning: This game contains religious themes, graphic violence, and potentially disturbing imagery. Player discretion is advised. \n\nAll characters, scenes, events, and settings are fictional. Any resemblance to real people, locations, events, or organizations is purely coincidental. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

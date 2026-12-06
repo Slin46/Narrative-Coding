@@ -18,6 +18,7 @@ Entity: “Tell me. What do you want most in this world?”
 Lin: “And you can give it to me?”
 Entity: “Anything. More than you could ever imagine.”
 Entity: “All you have to do is ask.”
+Lin: I want you to…
 -> Save Kai.
     Lin: “Kai. Can you bring him back?”
     Entity: “Yes. Even death is not beyond me.”
@@ -70,27 +71,27 @@ Entity: “All you have to do is ask.”
 
 title: EndingVillageSacrifice
 ---
-The villagers are waiting outside the chamber.
-They take you to the altar. No one speaks your name.
-Before dawn, they make their offering.
-You never leave the village.
+Narrator: The villagers are waiting outside the chamber.
+Narrator: They take you to the altar. No one speaks your name.
+Narrator: Before dawn, they make their offering.
+Narrator: You never leave the village.
 ===
 
 title: EndingKaiSacrifice
 ---
-Kai opens his eyes beyond the village gates.
-He is alive. He is free to leave.
+Narrator: Kai opens his eyes beyond the village gates.
+Narrator: He is alive. He is free to leave.
 Kai: “Lin…?”
-There is no answer.
-Your life has paid for his.
+Narrator: There is no answer.
+Narrator: Your life has paid for his.
 ===
 
 title: EndingOfficeReturn
 ---
-Back at your desk, you write the story that changes your life.
-It becomes the story of the century.
-Your name is everywhere. So are the awards, the offers, the money.
-But with every reader, every interview, every retelling, another name travels farther.
+Narrator: Back at your desk, you write the story that changes your life.
+Narrator: It becomes the story of the century.
+Narrator: Your name is everywhere. So are the awards, the offers, the money.
+Narrator: But with every reader, every interview, every retelling, another name travels farther.
 Entity: “You wanted the world to hear your story.”
 Entity: “Now it hears me.”
 ===

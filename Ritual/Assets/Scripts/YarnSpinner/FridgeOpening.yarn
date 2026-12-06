@@ -6,6 +6,7 @@ Girl: 127 is dead… That means I’m next. We have to go!
 Lin: Kai was 127… and now he’s dead.
 Lin: They were talking about sacrifices.
 Lin: If she’s 128… does that mean I’m 129?
+Lin: The story…
 -> Your story…
     <<ending_choice fridge_story 2 0>>
     Lin: You said you were just here for a story. You were supposed to bring it out with you.

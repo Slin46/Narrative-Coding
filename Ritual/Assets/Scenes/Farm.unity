@@ -2959,7 +2959,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: I should take a photo of this.
+  m_text: "Lin: I should take a photo of this."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4152,7 +4152,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Live pigs and wooden pigs... Why are they kept and fed together?\nIt\u2019s almost as if I can hear the wooden pigs squealing...\nI should take a photo of the pig feed."
+  m_text: "Lin: Live pigs and wooden pigs\u2026 Why are they kept and fed together?\nIt\u2019s almost as if I can hear the wooden pigs squealing\u2026\nI should take a photo of the pig feed."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
