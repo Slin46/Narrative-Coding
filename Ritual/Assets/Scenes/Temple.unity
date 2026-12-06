@@ -893,7 +893,7 @@ MonoBehaviour:
   mainMenuButton: {fileID: 1832731634}
   quitButton: {fileID: 58771144}
   saveStatusText: {fileID: 1668355404}
-  sceneManager: {fileID: 0}
+  sceneManager: {fileID: 1440083220}
 --- !u!1 &197404263
 GameObject:
   m_ObjectHideFlags: 0

@@ -2305,7 +2305,7 @@ MonoBehaviour:
   mainMenuButton: {fileID: 1819717386}
   quitButton: {fileID: 73207828}
   saveStatusText: {fileID: 932033737}
-  sceneManager: {fileID: 0}
+  sceneManager: {fileID: 1578011593}
 --- !u!1 &1051599473
 GameObject:
   m_ObjectHideFlags: 0
@@ -3396,12 +3396,12 @@ MonoBehaviour:
   puzzlePanel: {fileID: 1792473059}
   closeButton: {fileID: 564272843}
   playerMovement: {fileID: 1924212361}
-  clueBoard: {fileID: 0}
-  pauseMenu: {fileID: 0}
+  clueBoard: {fileID: 1848729970}
+  pauseMenu: {fileID: 981348331}
   hudButtons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 407833777}
+  - {fileID: 1189644431}
+  - {fileID: 160515310}
 --- !u!1 &1472039831
 GameObject:
   m_ObjectHideFlags: 0

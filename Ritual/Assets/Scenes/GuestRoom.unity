@@ -907,11 +907,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NotebookTrigger
   notebookPanel: {fileID: 122622403}
-  pauseMenu: {fileID: 0}
+  pauseMenu: {fileID: 1672333924}
   exitDoor: {fileID: 46048836}
   dialogueRunner: {fileID: 1238630704}
   interactionPrompt: {fileID: 719430205}
-  clueBoard: {fileID: 0}
+  clueBoard: {fileID: 1942378571}
 --- !u!61 &204499558
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1250,7 +1250,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BedTrigger
   nextMorningPanel: {fileID: 1236995383}
-  pauseMenu: {fileID: 0}
+  pauseMenu: {fileID: 1672333924}
   exitDoor: {fileID: 46048836}
   panelTime: 3
 --- !u!61 &478090653
