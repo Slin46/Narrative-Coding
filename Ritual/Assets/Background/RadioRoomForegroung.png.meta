@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 8ba7cbb0ceb36f449a113461cfb0a85e
+guid: 20f0d961bd0ce3049aafe2505770fab7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4495440122235666822
-    second: notebook_0
+      213: 7671348265537806340
+    second: RadioRoomForegroung_0
+  - first:
+      213: -4092822662472216640
+    second: RadioRoomForegroung_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +49,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -56,7 +59,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -96,17 +101,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: notebook_0
+      name: RadioRoomForegroung_0
       rect:
         serializedVersion: 2
-        x: 1555
-        y: 341
-        width: 120
-        height: 52
+        x: 0
+        y: 0
+        width: 448
+        height: 278
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +133,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 68145ea29f2036e30800000000000000
-      internalID: 4495440122235666822
+      spriteID: 400a0bb5a9a167a60800000000000000
+      internalID: 7671348265537806340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadioRoomForegroung_1
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 0
+        width: 486
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cfcca2297f5337c0800000000000000
+      internalID: -4092822662472216640
       vertices: []
       indices: 
       edges: []
@@ -125,7 +165,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +175,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      notebook_0: 4495440122235666822
+      RadioRoomForegroung_0: 7671348265537806340
+      RadioRoomForegroung_1: -4092822662472216640
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
