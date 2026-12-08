@@ -27,6 +27,11 @@ public class ManagerRoomDialogue : MonoBehaviour
     public CanvasGroup caughtPanel;
     public float crouchTime = 5f;
 
+    [SerializeField] private SpriteRenderer curtainShadow;
+    [SerializeField] private AudioClip approachingFootsteps;
+
+    private const float PeakFootstepVolume = 0.8f;
+    private AudioSource approachAudio;
     private bool running;
     private bool failed;
 
@@ -37,6 +42,7 @@ public class ManagerRoomDialogue : MonoBehaviour
         hidePrompt.SetActive(false);
         if (crouchTimer != null) crouchTimer.gameObject.SetActive(false);
         if (caughtPanel != null) caughtPanel.gameObject.SetActive(false);
+        SetApproachProgress(0f);
         if ((conversation == "ManagerRoomConversation" && ClueBoardUI.fifthClueUnlocked) ||
             (conversation == "RadioRoomConversation" && ClueBoardUI.sixthClueUnlocked))
         {
@@ -63,8 +69,17 @@ public class ManagerRoomDialogue : MonoBehaviour
             yield return new WaitUntil(() => ClueBoardUI.fourthClueUnlocked &&
                 playerMovement.canMove && !dialogueRunner.IsDialogueRunning);
         }
-        yield return new WaitForSeconds(waitTime);
+        if (curtainShadow != null || approachingFootsteps != null)
+        {
+            yield return PlayApproach();
+        }
+        else
+        {
+            yield return new WaitForSeconds(waitTime);
+        }
+
         yield return new WaitUntil(() => playerMovement.canMove && !dialogueRunner.IsDialogueRunning);
+        SetApproachProgress(1f);
         hidePrompt.SetActive(true);
         crouchTimer.gameObject.SetActive(true);
         float remaining = crouchTime;
@@ -83,6 +98,50 @@ public class ManagerRoomDialogue : MonoBehaviour
         if (!running) FailEncounter();
     }
 
+    IEnumerator PlayApproach()
+    {
+        if (approachingFootsteps != null)
+        {
+            approachAudio = gameObject.AddComponent<AudioSource>();
+            approachAudio.playOnAwake = false;
+            approachAudio.clip = approachingFootsteps;
+            approachAudio.loop = true;
+            approachAudio.spatialBlend = 0f;
+            approachAudio.pitch = 0.85f;
+            approachAudio.volume = 0f;
+            approachAudio.Play();
+        }
+
+        float elapsed = 0f;
+        while (elapsed < waitTime)
+        {
+            SetApproachProgress(elapsed / waitTime);
+            yield return null;
+            elapsed += Time.deltaTime;
+        }
+    }
+
+    void SetApproachProgress(float progress)
+    {
+        if (curtainShadow != null)
+        {
+            Color color = curtainShadow.color;
+            color.a = Mathf.SmoothStep(0f, 1f, progress);
+            curtainShadow.color = color;
+            curtainShadow.enabled = progress > 0f;
+        }
+
+        if (approachAudio != null)
+        {
+            approachAudio.volume = PeakFootstepVolume * progress * progress;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (approachAudio != null) approachAudio.Stop();
+    }
+
     void Update()
     {
         if (butcherHiding == null && running && !Finished && !failed &&
@@ -96,6 +155,7 @@ public class ManagerRoomDialogue : MonoBehaviour
     {
         if (failed) return;
         failed = true;
+        if (approachAudio != null) approachAudio.Stop();
         hidePrompt.SetActive(false);
         crouchTimer.gameObject.SetActive(false);
         if (dialogueRunner.IsDialogueRunning) dialogueRunner.Stop();
@@ -132,6 +192,7 @@ public class ManagerRoomDialogue : MonoBehaviour
     {
         if (running || Finished || Failed) return;
         running = true;
+        if (approachAudio != null) approachAudio.Stop();
         hidePrompt.SetActive(false);
         if (crouchTimer != null) crouchTimer.gameObject.SetActive(false);
         RunConversation().Forget();
@@ -240,6 +301,7 @@ public class ManagerRoomDialogue : MonoBehaviour
         }
 
         if (this == null || Failed) return;
+        SetApproachProgress(0f);
         Finished = true;
         running = false;
 

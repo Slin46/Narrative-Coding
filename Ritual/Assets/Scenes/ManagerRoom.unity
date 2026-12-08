@@ -1722,7 +1722,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 689686455}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -5074,6 +5074,8 @@ MonoBehaviour:
   crouchTimer: {fileID: 830693695}
   caughtPanel: {fileID: 1844132228}
   crouchTime: 5
+  curtainShadow: {fileID: 689686457}
+  approachingFootsteps: {fileID: 8300000, guid: 8333c493854eb8741ac154a79c0b6498, type: 3}
 --- !u!4 &1900106808 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
