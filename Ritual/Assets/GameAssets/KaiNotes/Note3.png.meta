@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1180b13d36d79b4449fe77fe7a5f337e
+guid: aa93c8ddba45b2149884d7ebbf5d52d3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1089634622887681156
-    second: AnnouncementRoom_0
+      213: -6184957895236375650
+    second: Note3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -56,7 +56,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -96,17 +98,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: AnnouncementRoom_0
+      name: Note3_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1080
+        x: 424
+        y: 225
+        width: 1135
+        height: 704
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 48cdf289ae82f1f00800000000000000
-      internalID: 1089634622887681156
+      spriteID: e9b20b7409d9a2aa0800000000000000
+      internalID: -6184957895236375650
       vertices: []
       indices: 
       edges: []
@@ -135,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      AnnouncementRoom_0: 1089634622887681156
+      Note3_0: -6184957895236375650
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

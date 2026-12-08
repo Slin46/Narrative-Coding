@@ -348,9 +348,9 @@ MonoBehaviour:
   cameraGlow: {fileID: 1959783630}
   cameraButton: {fileID: 1959783631}
   clueButton: {fileID: 1215677562}
-  pauseButton: {fileID: 0}
+  pauseButton: {fileID: 468718087}
   clueBoard: {fileID: 2029076328}
-  pauseMenu: {fileID: 0}
+  pauseMenu: {fileID: 1595105834}
   photoCanvas: {fileID: 1233993273}
   photoImage: {fileID: 757069138}
   photoGroup: {fileID: 757069135}

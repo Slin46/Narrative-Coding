@@ -1,16 +1,13 @@
 fileFormatVersion: 2
-guid: b0e04d1dada40a04da194b5343b61b35
+guid: 867c5ea94a17f8840b66df10ae8dfbe1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5795814407860715475
-    second: shelf_0
+      213: 5856112897169928521
+    second: FrogStatues_0
   - first:
-      213: 8205129164779952402
-    second: shelf_1
-  - first:
-      213: 3483445361601594082
-    second: shelf_2
+      213: 4595770569253640769
+    second: FrogStatues_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -62,7 +59,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -102,17 +101,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: shelf_0
+      name: FrogStatues_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 82
-        width: 73
-        height: 59
+        y: 0
+        width: 332
+        height: 515
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -121,20 +133,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3dff0a41f7ede6050800000000000000
-      internalID: 5795814407860715475
+      spriteID: 941b56827a7154150800000000000000
+      internalID: 5856112897169928521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shelf_1
+      name: FrogStatues_1
       rect:
         serializedVersion: 2
-        x: 0
+        x: 1469
         y: 0
-        width: 834
-        height: 125
+        width: 451
+        height: 514
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,30 +155,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 21918e2b0897ed170800000000000000
-      internalID: 8205129164779952402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shelf_2
-      rect:
-        serializedVersion: 2
-        x: 1329
-        y: 0
-        width: 591
-        height: 412
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2e2cebca91fa75030800000000000000
-      internalID: 3483445361601594082
+      spriteID: 14ade89bbf477cf30800000000000000
+      internalID: 4595770569253640769
       vertices: []
       indices: 
       edges: []
@@ -185,9 +175,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      shelf_0: 5795814407860715475
-      shelf_1: 8205129164779952402
-      shelf_2: 3483445361601594082
+      FrogStatues_0: 5856112897169928521
+      FrogStatues_1: 4595770569253640769
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
