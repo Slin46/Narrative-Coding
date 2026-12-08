@@ -27,9 +27,11 @@ public static class GameSave
     private const string EndingChoicesKey = "Save.EndingChoices";
     private const string SleptKey = "Save.Slept";
     private const string GirlStayedBehindKey = "Save.GirlStayedBehind";
+    private const string TempleAltarPuzzleKey = "Save.TempleAltarPuzzleSolved";
 
     private static Vector3 savedPosition;
     private static bool shouldRestorePosition;
+    public static bool TempleAltarPuzzleSolved { get; set; }
 
     public static bool IsRestoring
     {
@@ -70,6 +72,7 @@ public static class GameSave
         PlayerPrefs.SetString(EndingChoicesKey, EndingScores.Serialize());
         PlayerPrefs.SetInt(SleptKey, BedTrigger.hasSlept ? 1 : 0);
         PlayerPrefs.SetInt(GirlStayedBehindKey, BasementGirlFollower.HasStayedBehind ? 1 : 0);
+        PlayerPrefs.SetInt(TempleAltarPuzzleKey, TempleAltarPuzzleSolved ? 1 : 0);
         PlayerPrefs.Save();
     }
 
@@ -107,6 +110,7 @@ public static class GameSave
         BedTrigger.canSleep = ClueBoardUI.fifthClueUnlocked && !BedTrigger.hasSlept;
         BasementGirlFollower.HasStayedBehind = PlayerPrefs.GetInt(GirlStayedBehindKey,
             ClueBoardUI.fourteenthClueUnlocked ? 1 : 0) == 1;
+        TempleAltarPuzzleSolved = PlayerPrefs.GetInt(TempleAltarPuzzleKey, 0) == 1;
         shouldRestorePosition = true;
         SceneManager.sceneLoaded += RestorePlayerPosition;
         SceneManager.LoadScene(PlayerPrefs.GetString(SceneKey));

@@ -3776,6 +3776,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AshcanTrigger
   panel: {fileID: 2078110002}
+  background: {fileID: 2078110013}
+  ashcan: {fileID: 2078110023}
+  info: {fileID: 1392731376351608574, guid: 029cf5eac9d18db4da093c0f580c3cbd, type: 3}
+  glowTemplate: {fileID: 2100000, guid: d939c2a4b0535c64ca3a779ab5b5344f, type: 2}
+  monologue: {fileID: 2078110033}
+  hint: {fileID: 2078110043}
 --- !u!1 &2078110000
 GameObject:
   m_ObjectHideFlags: 0
@@ -4079,7 +4085,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 123
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4216,7 +4222,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: E / Esc to close
+  m_text: Esc to close
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

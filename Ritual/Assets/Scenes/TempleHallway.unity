@@ -5178,7 +5178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinalPuzzlePanel
   puzzlePanel: {fileID: 1792473059}
-  closeButton: {fileID: 564272843}
+  altarPuzzle: {fileID: 870620203}
   playerMovement: {fileID: 169373273}
   clueBoard: {fileID: 1848729970}
   pauseMenu: {fileID: 844926337}
@@ -8710,6 +8710,57 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!1 &870620200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 870620201}
+  - component: {fileID: 870620203}
+  m_Layer: 0
+  m_Name: Entrance Vision Puzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &870620201
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870620200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.48, y: -1.71, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &870620203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870620200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ac9f1b8d23f4d29a90b3121958f5913, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TempleAltarPuzzle
+  player: {fileID: 169373273}
+  sceneCamera: {fileID: 87788793}
+  photograph: {fileID: 2800000, guid: 061fba1765c4468458a56d1367911c81, type: 3}
+  incense: {fileID: -1884684323607465790, guid: 6196a6fc1c2d78447b89a10968e4a797, type: 3}
+  visionShader: {fileID: 4800000, guid: a427bbd11a2c499bb3bd206ec89d3da2, type: 3}
+  blackoutDuration: 3
+  solvedDisplayTime: 2.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -8735,3 +8786,4 @@ SceneRoots:
   - {fileID: 1011853145}
   - {fileID: 1690109626}
   - {fileID: 1085786370}
+  - {fileID: 870620201}

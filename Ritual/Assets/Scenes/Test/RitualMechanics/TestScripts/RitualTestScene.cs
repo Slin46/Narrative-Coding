@@ -43,7 +43,7 @@ namespace Ritual.Tests
         }
 
         public StackSearchTest InitializeSearchPanel(System.Action close, System.Action collected,
-            Sprite background, Sprite bucket, Sprite wallet, Sprite[] bodyParts)
+            Sprite background, Sprite bucket, Sprite wallet, Sprite[] bodyParts, Shader artworkShader)
         {
             UI = gameObject.AddComponent<TestUI>();
             UI.Initialize(FindFirstObjectByType<EventSystem>() == null);
@@ -62,7 +62,7 @@ namespace Ritual.Tests
             closeButton.image.color = new Color(.16f, .10f, .08f, .94f);
             UI.Panel(layout, "Search Hint Background", 132, 649, 588, 42, new Color(.045f, .03f, .025f, .9f));
             Status = UI.Label(layout, "", 146, 658, 560, 29, 20);
-            puzzle.InitializeButcherRoom(this, board, bucket, wallet, bodyParts, collected);
+            puzzle.InitializeButcherRoom(this, board, bucket, wallet, bodyParts, artworkShader, collected);
             return puzzle;
         }
 

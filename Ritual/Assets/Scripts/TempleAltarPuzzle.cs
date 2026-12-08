@@ -7,29 +7,36 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
 {
     [SerializeField] private PlayerMovement player;
     [SerializeField] private Camera sceneCamera;
-    [SerializeField] private EntityEndingController ending;
     [SerializeField] private Texture2D photograph;
     [SerializeField] private Sprite incense;
     [SerializeField] private Shader visionShader;
     [SerializeField] private float blackoutDuration = 3f;
     [SerializeField] private float solvedDisplayTime = 2.2f;
 
-    private enum Phase { Exploring, Blackout, Turning, Reveal, Dialogue }
+    private enum Phase { Idle, Retry, Blackout, Turning, Reveal, Complete }
 
     private static readonly int SceneMode = Shader.PropertyToID("_SceneMode");
     private static readonly int Amount = Shader.PropertyToID("_Amount");
     private static readonly int Blackout = Shader.PropertyToID("_Blackout");
     private static readonly int Elapsed = Shader.PropertyToID("_Elapsed");
     private static readonly int PhotoAspect = Shader.PropertyToID("_PhotoAspect");
-    private static readonly int Spin = Shader.PropertyToID("_Spin");
+    private static readonly int RingAngles = Shader.PropertyToID("_RingAngles");
+    private static readonly int RingRadii = Shader.PropertyToID("_RingRadii");
+    private static readonly int ActiveRing = Shader.PropertyToID("_ActiveRing");
+    private static readonly int RingProgress = Shader.PropertyToID("_RingProgress");
     private const float FullTurn = 360f;
+    private const float PlantedIncenseScale = 1.7f;
+    private static readonly float[] Radii = { .5f, .345f, .195f, 0f };
+    private static readonly float[] StartingAngles = { -1.65f, 2.2f, -2.65f };
+    private static readonly string[] RingNames = { "Outer ring", "Middle ring", "Inner circle" };
     private static readonly Color Parchment = new Color(.86f, .75f, .59f);
 
     private Phase phase;
-    private bool playerNearby;
+    private System.Action onSolved;
     private bool previousCursorVisibility;
     private bool ownsCursor;
     private bool controlsLocked;
+    private int activeRing;
     private float turn;
     private float previousAngle;
     private bool hasAngle;
@@ -42,6 +49,7 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
     private RawImage screen;
     private RawImage artwork;
     private Image incenseCursor;
+    private readonly Image[] plantedIncense = new Image[3];
     private TMP_Text prompt;
     private TMP_Text instruction;
     private bool[] uiStates;
@@ -53,24 +61,22 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         sceneVision.SetFloat(SceneMode, 1f);
         photoVision = new Material(visionShader);
         photoVision.SetFloat(PhotoAspect, (float)photograph.width / photograph.height);
+        photoVision.SetVector(RingRadii, new Vector4(Radii[0], Radii[1], Radii[2], Radii[3]));
         BuildPresentation();
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void BeginAtEntry(System.Action completed)
     {
-        if (other.gameObject == player.gameObject) playerNearby = true;
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.gameObject == player.gameObject) playerNearby = false;
+        if (phase != Phase.Idle) return;
+        onSolved = completed;
+        BeginVision();
     }
 
     private void Update()
     {
-        if (phase == Phase.Exploring)
+        if (phase == Phase.Retry)
         {
-            bool ready = playerNearby && player.canMove && Time.timeScale > 0f;
+            bool ready = player.canMove && Time.timeScale > 0f;
             prompt.gameObject.SetActive(ready);
             if (ready && Input.GetKeyDown(KeyCode.W)) BeginVision();
             return;
@@ -83,7 +89,7 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
                 StopAllCoroutines();
                 ClearPresentation();
                 UnlockControls();
-                phase = Phase.Exploring;
+                phase = Phase.Retry;
                 return;
             }
         }
@@ -144,12 +150,11 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         screen.color = Color.black;
         yield return new WaitForSecondsRealtime(.18f);
 
-        turn = 0f;
-        hasAngle = false;
+        activeRing = 0;
+        ResetRingGesture();
         elapsed = 0f;
         photoVision.SetFloat(Amount, 1f);
         photoVision.SetFloat(Elapsed, 0f);
-        photoVision.SetFloat(Spin, 0f);
         artwork.material = photoVision;
         artwork.color = Color.white;
         artwork.gameObject.SetActive(true);
@@ -171,25 +176,43 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         incenseCursor.rectTransform.anchoredPosition = pointer;
 
         ReadRotation(pointer, diameter);
-        float remaining = 1f - Mathf.Clamp01(Mathf.Abs(turn) / FullTurn);
-        photoVision.SetFloat(Amount, remaining);
         photoVision.SetFloat(Elapsed, elapsed);
-        photoVision.SetFloat(Spin, turn * Mathf.Deg2Rad);
-        if (remaining <= 0f)
+        if (turn >= FullTurn - .001f)
         {
-            phase = Phase.Reveal;
-            StartCoroutine(ShowSolvedPhoto());
+            StartCoroutine(PlantIncense(activeRing));
+            activeRing++;
+            if (activeRing == plantedIncense.Length)
+            {
+                phase = Phase.Reveal;
+                StartCoroutine(ShowSolvedPhoto());
+                return;
+            }
+            ResetRingGesture();
         }
+
+        var angles = Vector4.zero;
+        float progress = Mathf.Clamp01(turn / FullTurn);
+        for (int i = activeRing; i < StartingAngles.Length; i++)
+            angles[i] = StartingAngles[i] * (i == activeRing ? 1f - progress : 1f);
+        photoVision.SetVector(RingAngles, angles);
+        photoVision.SetFloat(ActiveRing, activeRing);
+        photoVision.SetFloat(RingProgress, progress);
     }
 
     private void ReadRotation(Vector2 pointer, float diameter)
     {
         float radius = pointer.magnitude / diameter;
-        if (radius >= .20f && radius <= .62f)
+        float inner = Mathf.Max(.055f, Radii[activeRing + 1]);
+        float outer = Radii[activeRing] + (activeRing == 0 ? .025f : 0f);
+        if (radius >= inner && radius <= outer)
         {
             float angle = Mathf.Atan2(pointer.y, pointer.x) * Mathf.Rad2Deg;
             float change = Mathf.DeltaAngle(previousAngle, angle);
-            if (hasAngle && Mathf.Abs(change) <= 60f) turn += change;
+            if (hasAngle && Mathf.Abs(change) <= 60f)
+            {
+                float direction = Mathf.Sign(StartingAngles[activeRing]);
+                turn = Mathf.Clamp(turn + change * direction, 0f, FullTurn);
+            }
             previousAngle = angle;
             hasAngle = true;
         }
@@ -197,6 +220,31 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         {
             hasAngle = false;
         }
+    }
+
+    private void ResetRingGesture()
+    {
+        turn = 0f;
+        hasAngle = false;
+        string direction = StartingAngles[activeRing] < 0f ? "clockwise" : "counterclockwise";
+        instruction.text = $"{RingNames[activeRing]}: circle {direction} once ({activeRing + 1}/3)\nEsc to back out";
+    }
+
+    private IEnumerator PlantIncense(int index)
+    {
+        RectTransform stick = plantedIncense[index].rectTransform;
+        var rest = new Vector2((index - 1f) * 26f * PlantedIncenseScale, 38f);
+        var lifted = rest + Vector2.up * 52f;
+        stick.anchoredPosition = lifted;
+        stick.gameObject.SetActive(true);
+        const float duration = .32f;
+        for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+        {
+            float progress = Mathf.Clamp01(time / duration);
+            stick.anchoredPosition = Vector2.LerpUnclamped(lifted, rest, progress * progress);
+            yield return null;
+        }
+        stick.anchoredPosition = rest;
     }
 
     private IEnumerator ShowSolvedPhoto()
@@ -211,16 +259,22 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         yield return new WaitForSecondsRealtime(solvedDisplayTime);
 
         artwork.gameObject.SetActive(false);
+        yield return new WaitForSecondsRealtime(1.15f);
         const float returnDuration = .4f;
         for (float time = 0f; time < returnDuration; time += Time.unscaledDeltaTime)
         {
-            screen.color = new Color(0f, 0f, 0f, 1f - time / returnDuration);
+            float opacity = 1f - time / returnDuration;
+            screen.color = new Color(0f, 0f, 0f, opacity);
+            foreach (var stick in plantedIncense) stick.color = new Color(1f, 1f, 1f, opacity);
             yield return null;
         }
 
         ClearPresentation();
-        phase = Phase.Dialogue;
-        ending.BeginEncounter();
+        UnlockControls();
+        phase = Phase.Complete;
+        var completed = onSolved;
+        onSolved = null;
+        completed?.Invoke();
     }
 
     private void BuildPresentation()
@@ -244,15 +298,28 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         screen.raycastTarget = true;
         artwork = AddGraphic<RawImage>("Altar Photograph", new Vector2(.5f, .5f));
         artwork.texture = photograph;
+        float incenseAspect = incense.rect.height / incense.rect.width;
+        float stickAngle = 90f - Mathf.Atan2(.82f * incenseAspect, .62f) * Mathf.Rad2Deg;
+        for (int i = 0; i < plantedIncense.Length; i++)
+        {
+            var stick = AddGraphic<Image>("Planted Incense " + (i + 1), new Vector2(.5f, 0f));
+            stick.sprite = incense;
+            stick.rectTransform.pivot = new Vector2(.19f, .10f);
+            float width = 143f * PlantedIncenseScale;
+            stick.rectTransform.sizeDelta = new Vector2(width, width * incenseAspect);
+            stick.rectTransform.localRotation = Quaternion.Euler(0f, 0f, stickAngle);
+            plantedIncense[i] = stick;
+        }
         incenseCursor = AddGraphic<Image>("Incense Cursor", new Vector2(.5f, .5f));
         incenseCursor.sprite = incense;
         // The ember in the incense sprite is the pointer tip.
         incenseCursor.rectTransform.pivot = new Vector2(.81f, .92f);
         incenseCursor.rectTransform.sizeDelta = new Vector2(130f, 130f * incense.rect.height / incense.rect.width);
 
-        prompt = AddLabel("Altar Prompt", "Press W to look at the altar", 100f);
-        instruction = AddLabel("Rotation Instructions",
-            "Circle the image clockwise or counterclockwise  •  Esc to back out", 55f);
+        prompt = AddLabel("Altar Prompt", "Press W to return to the vision", 100f);
+        instruction = AddLabel("Rotation Instructions", "", 55f);
+        instruction.rectTransform.anchorMin = instruction.rectTransform.anchorMax = new Vector2(.5f, 1f);
+        instruction.rectTransform.anchoredPosition = new Vector2(0f, -48f);
         ClearPresentation();
     }
 
@@ -303,6 +370,11 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         screen.gameObject.SetActive(false);
         artwork.gameObject.SetActive(false);
         incenseCursor.gameObject.SetActive(false);
+        foreach (var stick in plantedIncense)
+        {
+            stick.gameObject.SetActive(false);
+            stick.color = Color.white;
+        }
         prompt.gameObject.SetActive(false);
         instruction.gameObject.SetActive(false);
     }
@@ -323,7 +395,8 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         StopAllCoroutines();
         if (screen != null) ClearPresentation();
         UnlockControls();
-        phase = Phase.Exploring;
+        phase = Phase.Idle;
+        onSolved = null;
     }
 
     private void OnDestroy()

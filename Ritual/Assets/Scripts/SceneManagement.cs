@@ -16,6 +16,7 @@ public class SceneManagerScript : MonoBehaviour
         PhoneTrigger.hasEntered = false;
         EndingScores.Reset();
         BasementGirlFollower.HasStayedBehind = false;
+        GameSave.TempleAltarPuzzleSolved = false;
         ClueBoardUI.firstClueUnlocked = false;
         ClueBoardUI.secondClueUnlocked = false;
         ClueBoardUI.thirdClueUnlocked = false;

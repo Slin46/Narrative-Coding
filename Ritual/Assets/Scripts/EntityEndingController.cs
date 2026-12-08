@@ -1,3 +1,4 @@
+using Ritual.Tests;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -17,8 +18,13 @@ public class EntityEndingController : MonoBehaviour
     [SerializeField] private Image fadeImage;
     [SerializeField] private float fadeDuration = 1f;
     [SerializeField] private bool playOnStart = true;
+    [SerializeField] private PlayerMovement player;
 
     private bool isRunning;
+    private bool playerNearby;
+    private bool playerWasMovable;
+    private GameObject interactionPrompt;
+    private Behaviour[] lockedMenus;
     private string endingScene;
 
     private void Awake()
@@ -29,7 +35,42 @@ public class EntityEndingController : MonoBehaviour
 
     private void Start()
     {
-        if (playOnStart) BeginEncounter();
+        if (playOnStart)
+        {
+            BeginEncounter();
+        }
+        else if (player != null)
+        {
+            var ui = gameObject.AddComponent<TestUI>();
+            ui.Initialize(false);
+            ui.Root.GetComponent<Canvas>().sortingOrder = 90;
+            var label = ui.Label(ui.Root, "Press W to look at the altar", 0, 0, 720f, 55f, 23);
+            var rect = label.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 0f);
+            rect.anchoredPosition = new Vector2(0f, 70f);
+            label.alignment = TMPro.TextAlignmentOptions.Center;
+            interactionPrompt = label.gameObject;
+            interactionPrompt.SetActive(false);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (player != null && other.gameObject == player.gameObject) playerNearby = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (player != null && other.gameObject == player.gameObject) playerNearby = false;
+    }
+
+    private void Update()
+    {
+        if (interactionPrompt == null) return;
+        bool ready = playerNearby && player.canMove && !isRunning && !dialogueRunner.IsDialogueRunning &&
+            Time.timeScale > 0f;
+        interactionPrompt.SetActive(ready);
+        if (ready && Input.GetKeyDown(KeyCode.W)) BeginEncounter();
     }
 
     public void BeginEncounter()
@@ -85,6 +126,7 @@ public class EntityEndingController : MonoBehaviour
         }
 
         isRunning = true;
+        LockControls();
         endingScene = null;
         Time.timeScale = 1f;
         AudioListener.pause = false;
@@ -126,10 +168,44 @@ public class EntityEndingController : MonoBehaviour
                 Application.isPlaying && isActiveAndEnabled)
             {
                 isRunning = false;
+                UnlockControls();
                 fadeImage.gameObject.SetActive(false);
                 Debug.LogException(exception, this);
             }
         }
+    }
+
+    private void LockControls()
+    {
+        if (player == null) return;
+
+        playerWasMovable = player.canMove;
+        player.canMove = false;
+        if (player.TryGetComponent(out Rigidbody2D body)) body.linearVelocity = Vector2.zero;
+        if (interactionPrompt != null) interactionPrompt.SetActive(false);
+
+        var menus = new System.Collections.Generic.List<Behaviour>();
+        foreach (var menu in FindObjectsByType<PauseMenuController>(FindObjectsInactive.Exclude))
+            if (menu.isActiveAndEnabled) menus.Add(menu);
+        foreach (var board in FindObjectsByType<ClueBoardUI>(FindObjectsInactive.Exclude))
+            if (board.isActiveAndEnabled) menus.Add(board);
+        lockedMenus = menus.ToArray();
+        foreach (var menu in lockedMenus) menu.enabled = false;
+    }
+
+    private void UnlockControls()
+    {
+        if (lockedMenus == null) return;
+        if (player != null) player.canMove = playerWasMovable;
+        foreach (var menu in lockedMenus)
+            if (menu != null) menu.enabled = true;
+        lockedMenus = null;
+    }
+
+    private void OnDisable()
+    {
+        UnlockControls();
+        if (interactionPrompt != null) interactionPrompt.SetActive(false);
     }
 
     private void OnDestroy()

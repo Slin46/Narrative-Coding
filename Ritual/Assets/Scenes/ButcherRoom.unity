@@ -1001,6 +1001,11 @@ MonoBehaviour:
   npcExit: {fileID: 53586914}
   npcWalkSpeed: 3
   butcherHiding: {fileID: 402808288}
+  crouchTimer: {fileID: 0}
+  caughtPanel: {fileID: 0}
+  crouchTime: 5
+  curtainShadow: {fileID: 0}
+  approachingFootsteps: {fileID: 0}
 --- !u!4 &165149628
 Transform:
   m_ObjectHideFlags: 0
@@ -8439,6 +8444,7 @@ MonoBehaviour:
   photoPrompt: {fileID: 1755039055}
   photoDisplayTime: 1.2
   puzzleBackground: {fileID: -5698419674126617942, guid: 8a425e2232ae9db4cbfefffde43faf9c, type: 3}
+  puzzleArtworkShader: {fileID: 4800000, guid: 2a61ec8e76c54a16a787531ffc4f6a65, type: 3}
   bucket: {fileID: 4147800968621480737, guid: 262494adc5323d24ba94af2900d51790, type: 3}
   wallet: {fileID: 3288183018727488999, guid: 11d668ae0ffa6f94e8b78eccacedd4ff, type: 3}
   bodyParts:

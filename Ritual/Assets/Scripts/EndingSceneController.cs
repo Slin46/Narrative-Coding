@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,6 +10,8 @@ public class EndingSceneController : MonoBehaviour
     [SerializeField] private string dialogueNode;
     [SerializeField] private GameObject endingPanel;
     [SerializeField] private Button mainMenuButton;
+    [SerializeField] private Image secondEndingImage;
+    [SerializeField] private KaiEndingIntro kaiIntro;
 
     private void Awake()
     {
@@ -18,7 +21,26 @@ public class EndingSceneController : MonoBehaviour
         mainMenuButton.onClick.AddListener(ReturnToMainMenu);
     }
 
-    private async void Start()
+    private IEnumerator Start()
+    {
+        if (secondEndingImage != null)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            secondEndingImage.enabled = true;
+            secondEndingImage.canvasRenderer.SetAlpha(0f);
+            const float transitionSeconds = 2f;
+            secondEndingImage.CrossFadeAlpha(1f, transitionSeconds, true);
+            yield return new WaitForSecondsRealtime(transitionSeconds);
+            secondEndingImage.canvasRenderer.SetAlpha(1f);
+        }
+
+        if (kaiIntro != null)
+            yield return kaiIntro.Play();
+
+        PlayEndingDialogue();
+    }
+
+    private async void PlayEndingDialogue()
     {
         try
         {
