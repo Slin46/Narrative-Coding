@@ -49,7 +49,7 @@ namespace Ritual.Tests
             var backdrop = UI.Root.gameObject.AddComponent<UnityEngine.UI.Image>();
             backdrop.color = new Color(0f, 0f, 0f, .5f);
             UI.Label(UI.Root, notebookPages ? "SEARCH FOR NOTEBOOK PAGES" : "SEARCH THE STACK", 32, 20, 950, 45, 30);
-            UI.Button(UI.Root, "Close", 1030, 20, 205, 44, close);
+            UI.Button(UI.Root, "Close", 1030, 77, 205, 44, close);
             Status = UI.Label(UI.Root, "", 32, 667, 1200, 42, 23);
             var puzzle = gameObject.AddComponent<StackSearchTest>();
             puzzle.Initialize(this, showReset: false, collected: collected, notebookPages: notebookPages);

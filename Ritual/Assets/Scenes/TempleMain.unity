@@ -1421,6 +1421,7 @@ GameObject:
   - component: {fileID: 357847679}
   - component: {fileID: 357847678}
   - component: {fileID: 357847680}
+  - component: {fileID: 357847681}
   m_Layer: 0
   m_Name: Dialogue System
   m_TagString: Untagged
@@ -1501,6 +1502,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   showDebug: 0
   debugTextView: {fileID: 0}
+--- !u!114 &357847681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357847677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d8a0fb4134eb634aac156a151caeb58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueClickAdvance
 --- !u!1 &370044079
 GameObject:
   m_ObjectHideFlags: 0

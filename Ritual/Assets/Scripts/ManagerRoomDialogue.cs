@@ -1,6 +1,8 @@
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using Yarn.Unity;
 
 public class ManagerRoomDialogue : MonoBehaviour
@@ -19,11 +21,43 @@ public class ManagerRoomDialogue : MonoBehaviour
     public Transform leavingNPC;
     public Transform npcExit;
     public float npcWalkSpeed = 3f;
+    public ButcherHiding butcherHiding;
     public bool Finished { get; private set; }
+    public Slider crouchTimer;
+    public CanvasGroup caughtPanel;
+    public float crouchTime = 5f;
+
+    private bool running;
+    private bool failed;
+
+    public bool Failed => failed || (butcherHiding != null && butcherHiding.Failed);
 
     IEnumerator Start()
     {
         hidePrompt.SetActive(false);
+        if (crouchTimer != null) crouchTimer.gameObject.SetActive(false);
+        if (caughtPanel != null) caughtPanel.gameObject.SetActive(false);
+        if ((conversation == "ManagerRoomConversation" && ClueBoardUI.fifthClueUnlocked) ||
+            (conversation == "RadioRoomConversation" && ClueBoardUI.sixthClueUnlocked))
+        {
+            Finished = true;
+            if (returnToGuestRoom)
+            {
+                BedTrigger.canSleep = !BedTrigger.hasSlept;
+                sceneManager.exitDoor.CanEnter();
+            }
+            yield break;
+        }
+        if (butcherHiding != null)
+        {
+            if (ClueBoardUI.twelfthClueUnlocked)
+            {
+                leavingNPC.gameObject.SetActive(false);
+                Finished = true;
+                butcherHiding.AllowStand();
+            }
+            yield break;
+        }
         if (waitForAltarPhoto)
         {
             yield return new WaitUntil(() => ClueBoardUI.fourthClueUnlocked &&
@@ -32,9 +66,74 @@ public class ManagerRoomDialogue : MonoBehaviour
         yield return new WaitForSeconds(waitTime);
         yield return new WaitUntil(() => playerMovement.canMove && !dialogueRunner.IsDialogueRunning);
         hidePrompt.SetActive(true);
-        yield return new WaitUntil(() => Time.timeScale > 0f && playerMovement.canMove &&
-            !dialogueRunner.IsDialogueRunning && Input.GetKeyDown(KeyCode.S));
+        crouchTimer.gameObject.SetActive(true);
+        float remaining = crouchTime;
+        while (remaining > 0f && !running)
+        {
+            crouchTimer.value = remaining / crouchTime;
+            if (Time.timeScale > 0f && playerMovement.canMove &&
+                !dialogueRunner.IsDialogueRunning && Input.GetKeyDown(KeyCode.S))
+            {
+                BeginConversation();
+                yield break;
+            }
+            remaining -= Time.deltaTime;
+            yield return null;
+        }
+        if (!running) FailEncounter();
+    }
+
+    void Update()
+    {
+        if (butcherHiding == null && running && !Finished && !failed &&
+            Time.timeScale > 0f && Input.GetKeyDown(KeyCode.W))
+        {
+            FailEncounter();
+        }
+    }
+
+    void FailEncounter()
+    {
+        if (failed) return;
+        failed = true;
         hidePrompt.SetActive(false);
+        crouchTimer.gameObject.SetActive(false);
+        if (dialogueRunner.IsDialogueRunning) dialogueRunner.Stop();
+        StartCoroutine(RestartEncounter());
+    }
+
+    IEnumerator RestartEncounter()
+    {
+        playerMovement.canMove = false;
+        playerMovement.enabled = false;
+        playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        playerMovement.GetComponent<Animator>().SetBool("IsWalking", false);
+        ClueBoardUI board = FindFirstObjectByType<ClueBoardUI>();
+        PauseMenuController pause = FindFirstObjectByType<PauseMenuController>();
+        if (board != null) board.enabled = false;
+        if (pause != null) pause.enabled = false;
+        ClueNotification.Hide();
+        caughtPanel.gameObject.SetActive(true);
+        caughtPanel.transform.SetAsLastSibling();
+        float timer = 0f;
+        while (timer < 0.6f)
+        {
+            timer += Time.unscaledDeltaTime;
+            caughtPanel.alpha = Mathf.Clamp01(timer / 0.6f);
+            yield return null;
+        }
+        yield return new WaitForSecondsRealtime(3.5f);
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene(gameObject.scene.name);
+    }
+
+    public void BeginConversation()
+    {
+        if (running || Finished || Failed) return;
+        running = true;
+        hidePrompt.SetActive(false);
+        if (crouchTimer != null) crouchTimer.gameObject.SetActive(false);
         RunConversation().Forget();
     }
 
@@ -61,6 +160,8 @@ public class ManagerRoomDialogue : MonoBehaviour
 
             await dialogueRunner.StartDialogue(conversation);
             await dialogueRunner.DialogueTask;
+            if (this == null || Failed) return;
+            running = false;
 
             if (conversation == "ManagerRoomConversation")
             {
@@ -78,25 +179,28 @@ public class ManagerRoomDialogue : MonoBehaviour
                     clueBoard.UnlockSixthClue();
                 }
             }
-            else if (conversation == "Butcher")
-            {
-                ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
-                if (clueBoard != null)
-                {
-                    clueBoard.UnlockTwelfthClue();
-                }
-            }
 
             if (leavingNPC != null && npcExit != null)
             {
+                Animator leavingAnimator = leavingNPC.GetComponent<Animator>();
+                if (leavingAnimator != null)
+                {
+                    leavingAnimator.SetBool("IsWalking", true);
+                }
+
                 while (leavingNPC != null && Vector3.Distance(leavingNPC.position, npcExit.position) > 0.01f)
                 {
+                    if (this == null || Failed) return;
                     leavingNPC.position = Vector3.MoveTowards(leavingNPC.position, npcExit.position, npcWalkSpeed * Time.deltaTime);
                     await YarnTask.Yield();
                 }
 
                 if (leavingNPC != null)
                 {
+                    if (leavingAnimator != null)
+                    {
+                        leavingAnimator.SetBool("IsWalking", false);
+                    }
                     leavingNPC.gameObject.SetActive(false);
                 }
             }
@@ -120,7 +224,14 @@ public class ManagerRoomDialogue : MonoBehaviour
                 }
             }
 
-            if (playerMovement != null)
+            if (butcherHiding != null)
+            {
+                if (!butcherHiding.Safe)
+                {
+                    butcherHiding.AllowStand();
+                }
+            }
+            else if (playerMovement != null && !Failed)
             {
                 animator.SetBool("IsCrouching", false);
                 playerMovement.canMove = true;
@@ -128,11 +239,14 @@ public class ManagerRoomDialogue : MonoBehaviour
             }
         }
 
+        if (this == null || Failed) return;
         Finished = true;
+        running = false;
 
         if (this != null && returnToGuestRoom)
         {
-            sceneManager.ReturnToGuestRoom();
+            BedTrigger.canSleep = true;
+            sceneManager.exitDoor.CanEnter();
         }
     }
 }

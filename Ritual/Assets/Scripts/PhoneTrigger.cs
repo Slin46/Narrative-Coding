@@ -1,6 +1,7 @@
 using UnityEngine;
 using Yarn.Unity;
 using Ritual.Tests;
+using UnityEngine.UI;
 
 public class PhoneTrigger : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class PhoneTrigger : MonoBehaviour
     public ManagerRoomDialogue hideConversation;
     public GuestHouseEnter exitDoor;
     public string conversation = "CallersOtherVillage";
+    public Button[] hudButtons;
 
     [SerializeField] private Texture2D telephoneArt;
     [SerializeField] private Texture2D[] numberKeys;
@@ -26,6 +28,11 @@ public class PhoneTrigger : MonoBehaviour
     private bool playerNearby;
     private AudioSource phoneAudio;
     private bool phoneAnswered;
+    private bool phoneIntroduced;
+    private bool isOpening;
+    private bool messagePlaying;
+    private bool controlsLocked;
+    private bool[] buttonStates;
 
     async void Start()
     {
@@ -34,8 +41,10 @@ public class PhoneTrigger : MonoBehaviour
         phoneAudio.playOnAwake = false;
         phoneAudio.loop = true;
         phoneAudio.volume = 0.25f;
-        exitDoor.canEnter = false;
+        exitDoor.canEnter = ClueBoardUI.seventhClueUnlocked;
+        phoneAnswered = ClueBoardUI.seventhClueUnlocked;
         puzzle = morsePanel.InitializeMorsePanel(telephoneArt, numberKeys, playKey, stopKey, submitKey);
+        morsePanel.UI.Root.GetComponent<Canvas>().sortingOrder = -1;
         morsePanel.gameObject.SetActive(false);
         interactPrompt.SetActive(false);
 
@@ -84,15 +93,22 @@ public class PhoneTrigger : MonoBehaviour
             phoneAudio.Play();
         }
 
-        interactPrompt.SetActive(hideConversation.Finished && playerMovement.canMove && !puzzle.Solved);
+        if (hideConversation.Finished && !phoneIntroduced && !phoneAnswered &&
+            playerMovement.canMove && !dialogueRunner.IsDialogueRunning && Time.timeScale > 0f)
+        {
+            IntroducePhone().Forget();
+        }
+
+        interactPrompt.SetActive(hideConversation.Finished && phoneIntroduced && playerNearby &&
+            playerMovement.canMove && !puzzle.Solved && !ClueBoardUI.seventhClueUnlocked);
 
         if (hideConversation.Finished && playerNearby && playerMovement.canMove && Time.timeScale > 0f &&
-            !puzzle.Solved && Input.GetKeyDown(KeyCode.W))
+            phoneIntroduced && !puzzle.Solved && !ClueBoardUI.seventhClueUnlocked && Input.GetKeyDown(KeyCode.W))
         {
             OpenPanel();
         }
 
-        if (morsePanel.gameObject.activeSelf && puzzle.Solved)
+        if (morsePanel.gameObject.activeSelf && puzzle.Solved && !isOpening && !messagePlaying)
         {
             RunConversation().Forget();
         }
@@ -100,35 +116,107 @@ public class PhoneTrigger : MonoBehaviour
 
     void LateUpdate()
     {
-        if (morsePanel.gameObject.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+        if (morsePanel.gameObject.activeSelf && !isOpening && !messagePlaying && Input.GetKeyDown(KeyCode.Escape))
         {
             morsePanel.gameObject.SetActive(false);
-            playerMovement.canMove = true;
-            pauseMenu.enabled = true;
-            clueBoard.enabled = true;
+            RestoreControls();
         }
     }
 
-    void OpenPanel()
+    async void OpenPanel()
     {
+        if (isOpening || messagePlaying || dialogueRunner.IsDialogueRunning)
+            return;
+
+        bool firstAnswer = !phoneAnswered;
+        isOpening = true;
         phoneAnswered = true;
         phoneAudio.Stop();
-        playerMovement.canMove = false;
-        pauseMenu.enabled = false;
-        clueBoard.enabled = false;
+        LockControls();
         interactPrompt.SetActive(false);
         morsePanel.gameObject.SetActive(true);
+        CanvasGroup group = morsePanel.UI.Root.GetComponent<CanvasGroup>();
+        if (group == null) group = morsePanel.UI.Root.gameObject.AddComponent<CanvasGroup>();
+        group.interactable = false;
+        try
+        {
+            if (firstAnswer)
+            {
+                await dialogueRunner.StartDialogue("RadioPhoneAnswer");
+                await dialogueRunner.DialogueTask;
+            }
+        }
+        finally
+        {
+            if (this != null)
+            {
+                group.interactable = true;
+                isOpening = false;
+            }
+        }
     }
 
     async YarnTask RunConversation()
     {
+        messagePlaying = true;
         morsePanel.gameObject.SetActive(false);
-        await dialogueRunner.StartDialogue(conversation);
-        await dialogueRunner.DialogueTask;
-        clueBoard.UnlockSeventhClue();
+        try
+        {
+            await dialogueRunner.StartDialogue(conversation);
+            await dialogueRunner.DialogueTask;
+            if (this == null) return;
+            clueBoard.UnlockSeventhClue();
+            exitDoor.CanEnter();
+        }
+        finally
+        {
+            if (this != null)
+            {
+                RestoreControls();
+                messagePlaying = false;
+            }
+        }
+    }
+
+    async YarnTask IntroducePhone()
+    {
+        phoneIntroduced = true;
+        LockControls();
+        try
+        {
+            await dialogueRunner.StartDialogue("RadioPhoneRinging");
+            await dialogueRunner.DialogueTask;
+        }
+        finally
+        {
+            if (this != null) RestoreControls();
+        }
+    }
+
+    void LockControls()
+    {
+        if (controlsLocked) return;
+        controlsLocked = true;
+        playerMovement.canMove = false;
+        playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        pauseMenu.enabled = false;
+        clueBoard.enabled = false;
+        buttonStates = new bool[hudButtons.Length];
+        for (int i = 0; i < hudButtons.Length; i++)
+        {
+            buttonStates[i] = hudButtons[i].interactable;
+            hudButtons[i].interactable = false;
+        }
+    }
+
+    void RestoreControls()
+    {
+        if (!controlsLocked) return;
+        controlsLocked = false;
         playerMovement.canMove = true;
         pauseMenu.enabled = true;
         clueBoard.enabled = true;
-        exitDoor.CanEnter();
+        for (int i = 0; i < hudButtons.Length; i++)
+            hudButtons[i].interactable = buttonStates[i];
     }
 }

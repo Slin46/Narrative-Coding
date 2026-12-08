@@ -19,8 +19,8 @@ Lin: “And you can give it to me?”
 Entity: “Anything. More than you could ever imagine.”
 Entity: “All you have to do is ask.”
 Lin: I want you to…
--> Save Kai.
-    Lin: “Kai. Can you bring him back?”
+-> Save Kai, whatever it costs me.
+    Lin: “Kai. Can you bring him back? I’m willing to give anything—even my own life—if it means he can leave.”
     Entity: “Yes. Even death is not beyond me.”
     <<if $entity_ending_version == 1>>
         Entity: “But one life must take the place of another.”
@@ -42,8 +42,8 @@ Lin: I want you to…
         Entity: “The harvest will have its due.”
         <<ending_outcome villagers>>
     <<endif>>
--> Let me leave.
-    Lin: “I want to leave this place.”
+-> Spare my life and let me leave.
+    Lin: “I don’t want to die here. Spare my life and let me leave. Let me bring this story to the world.”
     <<if $entity_ending_version == 1>>
         Entity: “After all that concern for Kai, this is what you want most?”
         Entity: “Your own life. How very human.”

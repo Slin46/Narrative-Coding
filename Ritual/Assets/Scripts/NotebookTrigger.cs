@@ -19,11 +19,14 @@ public class NotebookTrigger : MonoBehaviour
     private bool hasOpened;
     private bool isThinking;
     private bool hasRead;
+    private NotebookRubbing rubbing;
 
     void Awake()
     {
         notebookPanel.SetActive(false);
         interactionPrompt.SetActive(false);
+        rubbing = notebookPanel.GetComponentInChildren<NotebookRubbing>(true);
+        rubbing.Revealed += ReadRevealedWriting;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -76,13 +79,15 @@ public class NotebookTrigger : MonoBehaviour
         interactionPrompt.SetActive(false);
         notebookPanel.transform.SetAsLastSibling();
         notebookPanel.SetActive(true);
-        exitDoor.CanEnter();
+        if (ClueBoardUI.thirdClueUnlocked)
+        {
+            rubbing.RevealAll();
+        }
 
         if (!hasOpened && !ClueBoardUI.thirdClueUnlocked)
         {
             hasOpened = true;
             isThinking = true;
-            NotebookRubbing rubbing = notebookPanel.GetComponentInChildren<NotebookRubbing>();
             rubbing.enabled = false;
 
             try
@@ -112,7 +117,16 @@ public class NotebookTrigger : MonoBehaviour
 
         try
         {
+            if (!rubbing.IsRevealed)
+            {
+                return;
+            }
+
             clueBoard.UnlockThirdClue();
+            if (exitDoor.destinationSceneName == "ManagerRoom")
+            {
+                exitDoor.CanEnter();
+            }
 
             if (!hasRead && exitDoor.destinationSceneName == "ManagerRoom")
             {
@@ -130,5 +144,35 @@ public class NotebookTrigger : MonoBehaviour
             if (clueBoard != null)
                 clueBoard.enabled = clueBoardWasEnabled;
         }
+    }
+
+    private async void ReadRevealedWriting()
+    {
+        if (ClueBoardUI.thirdClueUnlocked || isThinking)
+        {
+            return;
+        }
+
+        isThinking = true;
+        rubbing.enabled = false;
+        try
+        {
+            await dialogueRunner.StartDialogue("NotebookRevealed");
+            await dialogueRunner.DialogueTask;
+        }
+        finally
+        {
+            if (this != null)
+            {
+                isThinking = false;
+                rubbing.enabled = true;
+            }
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (rubbing != null)
+            rubbing.Revealed -= ReadRevealedWriting;
     }
 }

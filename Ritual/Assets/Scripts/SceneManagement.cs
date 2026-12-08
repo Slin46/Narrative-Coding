@@ -11,6 +11,7 @@ public class SceneManagerScript : MonoBehaviour
     static void ResetProgress()
     {
         BedTrigger.canSleep = false;
+        BedTrigger.hasSlept = false;
         VillageOpening.hasVisited = false;
         PhoneTrigger.hasEntered = false;
         EndingScores.Reset();

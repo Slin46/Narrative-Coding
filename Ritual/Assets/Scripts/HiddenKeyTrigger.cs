@@ -43,6 +43,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         photoImage.gameObject.SetActive(false);
         photoPrompt.SetActive(false);
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
     }
 
     private void Update()
@@ -71,7 +72,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
             panelObject.transform.SetParent(transform, false);
             panel = panelObject.AddComponent<RitualTestScene>();
             puzzle = panel.InitializeSearchPanel(ClosePanel, OpenNotebook, notebookPages: true);
-            panel.UI.Root.GetComponent<Canvas>().sortingOrder = 5;
+            panel.UI.Root.GetComponent<Canvas>().sortingOrder = -1;
         }
 
         openedFor = other;
@@ -117,7 +118,8 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
             photoCanvas.overrideSorting = true;
             cameraButton.interactable = true;
             cameraGlow.glowEnabled = true;
-            photoPrompt.SetActive(true);
+            photoFlash.SetAvailable(true);
+            photoPrompt.SetActive(false);
         }
         catch (System.Exception exception)
         {
@@ -157,6 +159,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         waitingForPhoto = false;
         storingPhoto = true;
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
         cameraButton.interactable = false;
         photoPrompt.SetActive(false);
         StartCoroutine(StorePuzzlePhoto());
@@ -237,6 +240,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
             waitingForPhoto = false;
             storingPhoto = false;
             cameraGlow.glowEnabled = false;
+            photoFlash.SetAvailable(false);
             photoPrompt.SetActive(false);
             photoImage.gameObject.SetActive(false);
             photoCanvas.overrideSorting = false;

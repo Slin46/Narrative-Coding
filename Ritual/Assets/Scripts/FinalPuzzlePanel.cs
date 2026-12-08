@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Yarn.Unity;
 
@@ -13,8 +12,11 @@ public class FinalPuzzlePanel : MonoBehaviour
     [SerializeField] private Button[] hudButtons;
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private Image fadeImage;
-    [SerializeField] private float fadeDuration = 1f;
 
+    public Transform statueThoughtPoint;
+    public GuestHouseEnter exitDoor;
+
+    private bool statueThoughtPlayed;
     private bool isOpen;
     private bool controlsLocked;
     private bool movementWasEnabled;
@@ -27,6 +29,7 @@ public class FinalPuzzlePanel : MonoBehaviour
         puzzlePanel.SetActive(false);
         fadeImage.gameObject.SetActive(false);
         closeButton.onClick.AddListener(ClosePanel);
+        exitDoor.canEnter = false;
     }
 
     private void Start()
@@ -44,6 +47,14 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (!isOpen && !controlsLocked && !statueThoughtPlayed && playerMovement.canMove &&
+            Time.timeScale > 0f && playerMovement.transform.position.x >= statueThoughtPoint.position.x)
+        {
+            statueThoughtPlayed = true;
+            LockControls();
+            PlayStatueThought().Forget();
+        }
+
         if (isOpen && Input.GetKeyDown(KeyCode.Escape))
         {
             ClosePanel();
@@ -95,7 +106,6 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private async YarnTask PlayThought()
     {
-        bool leaving = false;
         try
         {
             if (!EndingScores.HasChoice("temple_sacrifice"))
@@ -103,40 +113,24 @@ public class FinalPuzzlePanel : MonoBehaviour
                 await dialogueRunner.StartDialogue("FinalTempleThought");
                 await dialogueRunner.DialogueTask;
             }
-
-            if (this == null || !isActiveAndEnabled)
-            {
-                return;
-            }
-
-            fadeImage.gameObject.SetActive(true);
-            float timer = 0f;
-            while (this != null && isActiveAndEnabled && timer < fadeDuration)
-            {
-                timer += Time.unscaledDeltaTime;
-                Color color = fadeImage.color;
-                color.a = Mathf.Clamp01(timer / fadeDuration);
-                fadeImage.color = color;
-                await YarnTask.Yield();
-            }
-
-            if (this != null && isActiveAndEnabled)
-            {
-                SceneManager.LoadScene("TempleMain");
-                leaving = true;
-            }
-        }
-        catch (System.Exception exception)
-        {
-            Debug.LogException(exception, this);
         }
         finally
         {
-            if (this != null && !leaving)
-            {
-                fadeImage.gameObject.SetActive(false);
-                RestoreControls();
-            }
+            if (this != null) RestoreControls();
+        }
+    }
+
+    private async YarnTask PlayStatueThought()
+    {
+        try
+        {
+            await dialogueRunner.StartDialogue("MovingStatues");
+            await dialogueRunner.DialogueTask;
+            if (this != null) exitDoor.CanEnter();
+        }
+        finally
+        {
+            if (this != null) RestoreControls();
         }
     }
 

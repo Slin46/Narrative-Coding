@@ -13,3 +13,16 @@ Villager 1: “The leader has made arrangements.”
 Villager 2: “What arrangements?”
 Villager 1: “Save your questions. It’s time to pray.”
 ===
+
+title: RadioPhoneRinging
+---
+Lin: The phone's ringing. Could it be someone from the village on the other side of the mountain?
+Lin: I should answer it before they come back.
+===
+
+title: RadioPhoneAnswer
+---
+Lin: No voice… just short and long tones.
+Lin: Morse code. I learned a little when I first started this job.
+Lin: They must be using it to check who's answering. I should decode the four digits and enter them.
+===

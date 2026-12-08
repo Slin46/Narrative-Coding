@@ -1,10 +1,35 @@
 title: NotebookOpening
 ---
-Lin: This is Kai's notebook.
-Lin: Why did that lady put me in this room?
+Lin: Hm? There's something written here, but I can't make out what it says.
+Lin: I saw a trick on a police show. Rubbing a pencil over the page might bring out the marks.
+Lin: Let's try it.
+===
+
+title: NotebookRevealed
+---
+Lin: This handwriting… I've seen it before. It's Kai's!
+Lin: Why did that old lady put me in this room? Is she suspicious of me?
+Lin: Or is it just a coincidence? Maybe they didn't notice the notebook he left behind.
 ===
 
 title: NotebookThought
 ---
-Lin: Maybe I should check out the manager room.
+Lin: I should check out the manager room Kai mentioned.
+===
+
+title: ManagerReturnThought
+---
+Lin: I need to get back to my room before they notice I'm gone.
+Lin: It's getting late. I should get some sleep and keep investigating tomorrow.
+===
+
+title: GuestRoomNight
+---
+Lin: So much happened today. I need a good night's sleep if I'm going to keep investigating tomorrow.
+===
+
+title: GuestRoomMorning
+---
+Lin: Morning already… I should take a look outside.
+Lin: I'll check the radio room those villagers mentioned last night.
 ===

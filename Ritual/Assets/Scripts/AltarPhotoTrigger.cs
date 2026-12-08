@@ -33,6 +33,7 @@ public class AltarPhotoTrigger : MonoBehaviour
         dialogueRunner.AddCommandHandler("take_altar_photo", WaitForPhoto);
         photoFlash.onPhotoTaken.AddListener(TakePhoto);
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
         photoImage.gameObject.SetActive(false);
         photoPrompt.SetActive(false);
     }
@@ -89,6 +90,7 @@ public class AltarPhotoTrigger : MonoBehaviour
             if (this != null)
             {
                 cameraGlow.glowEnabled = false;
+                photoFlash.SetAvailable(false);
                 photoPrompt.SetActive(false);
                 cameraRig.cam_move("return");
                 await YarnTask.WaitUntil(() => cameraBrain == null ||
@@ -116,7 +118,8 @@ public class AltarPhotoTrigger : MonoBehaviour
         waitingForPhoto = true;
         cameraButton.interactable = true;
         cameraGlow.glowEnabled = true;
-        photoPrompt.SetActive(true);
+        photoFlash.SetAvailable(true);
+        photoPrompt.SetActive(false);
 
         while (!photoFinished)
         {
@@ -135,6 +138,7 @@ public class AltarPhotoTrigger : MonoBehaviour
 
         photoCaptured = true;
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
         cameraButton.interactable = false;
         photoPrompt.SetActive(false);
         StartCoroutine(ShowPhoto());

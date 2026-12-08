@@ -1,5 +1,7 @@
 title: FinalTempleThought
 ---
+Lin: I can hear them outside. I don't have much time.
+Lin: I'm scared… but I have to get out of here with this story. People need to know what happened.
 Lin: They sacrificed people to that god… but I don’t see a god here.
 Lin: Only people deciding who gets to live and who has to die.
 Lin: This is…
@@ -9,4 +11,11 @@ Lin: This is…
 -> For the good of the village.
     <<ending_choice temple_sacrifice 0 2>>
     Lin: One life to save hundreds… maybe that’s the price of keeping the village alive.
+===
+
+
+title: MovingStatues
+---
+Lin: The statues are moving...
+Lin: I... I must be going crazy.
 ===

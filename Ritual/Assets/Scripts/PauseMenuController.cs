@@ -76,6 +76,8 @@ public sealed class PauseMenuController : MonoBehaviour
 
     public void TogglePause()
     {
+        if (!enabled) return;
+
         if (isPaused)
         {
             ResumeGame();
