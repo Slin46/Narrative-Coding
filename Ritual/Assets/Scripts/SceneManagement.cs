@@ -15,6 +15,7 @@ public class SceneManagerScript : MonoBehaviour
         VillageOpening.hasVisited = false;
         PhoneTrigger.hasEntered = false;
         EndingScores.Reset();
+        BasementGirlFollower.HasStayedBehind = false;
         ClueBoardUI.firstClueUnlocked = false;
         ClueBoardUI.secondClueUnlocked = false;
         ClueBoardUI.thirdClueUnlocked = false;

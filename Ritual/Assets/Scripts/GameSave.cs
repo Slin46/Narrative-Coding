@@ -26,6 +26,7 @@ public static class GameSave
     private const string UnreadClueKey = "Save.UnreadClue";
     private const string EndingChoicesKey = "Save.EndingChoices";
     private const string SleptKey = "Save.Slept";
+    private const string GirlStayedBehindKey = "Save.GirlStayedBehind";
 
     private static Vector3 savedPosition;
     private static bool shouldRestorePosition;
@@ -68,6 +69,7 @@ public static class GameSave
         PlayerPrefs.SetInt(UnreadClueKey, ClueBoardUI.hasUnreadClue ? 1 : 0);
         PlayerPrefs.SetString(EndingChoicesKey, EndingScores.Serialize());
         PlayerPrefs.SetInt(SleptKey, BedTrigger.hasSlept ? 1 : 0);
+        PlayerPrefs.SetInt(GirlStayedBehindKey, BasementGirlFollower.HasStayedBehind ? 1 : 0);
         PlayerPrefs.Save();
     }
 
@@ -103,6 +105,8 @@ public static class GameSave
         EndingScores.Restore(PlayerPrefs.GetString(EndingChoicesKey, ""));
         BedTrigger.hasSlept = PlayerPrefs.GetInt(SleptKey, ClueBoardUI.sixthClueUnlocked ? 1 : 0) == 1;
         BedTrigger.canSleep = ClueBoardUI.fifthClueUnlocked && !BedTrigger.hasSlept;
+        BasementGirlFollower.HasStayedBehind = PlayerPrefs.GetInt(GirlStayedBehindKey,
+            ClueBoardUI.fourteenthClueUnlocked ? 1 : 0) == 1;
         shouldRestorePosition = true;
         SceneManager.sceneLoaded += RestorePlayerPosition;
         SceneManager.LoadScene(PlayerPrefs.GetString(SceneKey));

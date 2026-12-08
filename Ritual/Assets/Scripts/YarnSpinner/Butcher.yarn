@@ -36,8 +36,9 @@ Lin: I should…
     <<ending_choice butcher_temple 0 2>>
     Lin: “How do I know you’re telling the truth?”
     Girl: “Go to the temple. See for yourself.”
-Girl: “I’ll come with you. Just stay close.”
-Lin: “I will. Give me a second.”
+<<girl_stay_behind>>
+Girl: “I’m staying behind. I don’t want to drag you down.”
+Lin: “If you change your mind, meet me at the village entrance.”
 Lin: “I need photographic evidence.”
 Lin: “Pages… the butcher mentioned pages. They must be somewhere around here.”
 ===

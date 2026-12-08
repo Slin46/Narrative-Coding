@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Yarn.Unity;
 
 public sealed class BasementGirlFollower : MonoBehaviour
 {
@@ -16,10 +17,28 @@ public sealed class BasementGirlFollower : MonoBehaviour
     private readonly Queue<float> trail = new Queue<float>();
     private PlayerMovement player;
     private PlayerMovement arrivingPlayer;
+    private SpriteRenderer playerSprite;
+    private Animator playerAnimator;
     private float lastPlayerX;
     private float trailLength;
     private float riseTime;
     private float strideProgress;
+
+    public static bool HasStayedBehind { get; set; }
+
+    [YarnCommand("girl_stay_behind")]
+    public static void StayBehind()
+    {
+        HasStayedBehind = true;
+        foreach (var girl in FindObjectsByType<BasementGirlFollower>(FindObjectsInactive.Include))
+        {
+            girl.player = null;
+            girl.arrivingPlayer = null;
+            girl.trail.Clear();
+            girl.trailLength = 0f;
+            girl.ShowStanding();
+        }
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void RegisterSceneArrival()
@@ -31,7 +50,7 @@ public sealed class BasementGirlFollower : MonoBehaviour
     private static void AddCompanionToScene(Scene scene, LoadSceneMode mode)
     {
         // Basement owns the girl before her conversation. Other rooms only need her after she joins.
-        if (!ClueBoardUI.eleventhClueUnlocked || scene.name == "Basement")
+        if (!ClueBoardUI.eleventhClueUnlocked || HasStayedBehind || scene.name == "Basement")
         {
             return;
         }
@@ -66,16 +85,25 @@ public sealed class BasementGirlFollower : MonoBehaviour
             RestoreFollowing(arrivingPlayer);
             arrivingPlayer = null;
         }
+        else
+        {
+            var leader = FindFirstObjectByType<PlayerMovement>();
+            if (leader != null)
+            {
+                MatchPlayer(leader);
+            }
+        }
     }
 
     public void BeginFollowing(PlayerMovement leader)
     {
-        if (player != null || leader == null)
+        if (player != null || leader == null || HasStayedBehind)
         {
             return;
         }
 
         player = leader;
+        MatchPlayer(leader);
         lastPlayerX = transform.position.x;
         RecordPlayerPosition();
         character.flipX = lastPlayerX < transform.position.x;
@@ -83,11 +111,12 @@ public sealed class BasementGirlFollower : MonoBehaviour
 
     public void RestoreFollowing(PlayerMovement leader)
     {
-        if (leader == null)
+        if (leader == null || HasStayedBehind)
         {
             return;
         }
 
+        MatchPlayer(leader);
         var leaderPosition = leader.transform.position;
         float behind = leaderPosition.x + (leader.FacesLeft ? followDistance : -followDistance);
         var camera = Camera.main;
@@ -99,18 +128,7 @@ public sealed class BasementGirlFollower : MonoBehaviour
             behind = Mathf.Clamp(behind, background.min.x + edgeClearance, background.max.x - edgeClearance);
         }
 
-        float floorY = leaderPosition.y;
-        if (leader.TryGetComponent(out Collider2D playerCollider))
-        {
-            floorY = playerCollider.bounds.min.y + .45f;
-        }
-        if (leader.TryGetComponent(out SpriteRenderer playerSprite))
-        {
-            character.sortingLayerID = playerSprite.sortingLayerID;
-            character.sortingOrder = playerSprite.sortingOrder;
-        }
-
-        transform.position = new Vector3(behind, floorY, leaderPosition.z + .1f);
+        transform.position = new Vector3(behind, transform.position.y, leaderPosition.z + .1f);
         trail.Clear();
         trailLength = 0f;
         player = null;
@@ -128,6 +146,18 @@ public sealed class BasementGirlFollower : MonoBehaviour
         }
 
         RecordPlayerPosition();
+        if (playerSprite != null)
+        {
+            character.sortingLayerID = playerSprite.sortingLayerID;
+            character.sortingOrder = playerSprite.sortingOrder;
+        }
+        if (playerAnimator != null && playerAnimator.GetBool("IsCrouching"))
+        {
+            character.sprite = riseFrames[0];
+            riseTime = 0f;
+            strideProgress = 0f;
+            return;
+        }
         if (riseTime < riseDuration)
         {
             riseTime = Mathf.Min(riseTime + Time.deltaTime, riseDuration);
@@ -166,6 +196,56 @@ public sealed class BasementGirlFollower : MonoBehaviour
             trailLength += distance;
             lastPlayerX = playerX;
         }
+    }
+
+    private void MatchPlayer(PlayerMovement leader)
+    {
+        playerSprite = leader.GetComponent<SpriteRenderer>();
+        playerAnimator = leader.GetComponent<Animator>();
+        if (playerSprite == null || playerSprite.sprite == null)
+        {
+            return;
+        }
+
+        Bounds leaderBounds = VisibleBounds(playerSprite.sprite);
+        Bounds standingBounds = VisibleBounds(riseFrames[riseFrames.Length - 1]);
+        float height = leaderBounds.size.y * Mathf.Abs(playerSprite.transform.lossyScale.y);
+        float currentHeight = standingBounds.size.y * Mathf.Abs(character.transform.lossyScale.y);
+        if (currentHeight > PositionTolerance)
+        {
+            transform.localScale *= height / currentHeight;
+        }
+
+        Vector3 position = transform.position;
+        position.y = playerSprite.transform.TransformPoint(leaderBounds.min).y -
+            standingBounds.min.y * character.transform.lossyScale.y;
+        transform.position = position;
+        character.sortingLayerID = playerSprite.sortingLayerID;
+        character.sortingOrder = playerSprite.sortingOrder;
+    }
+
+    private static Bounds VisibleBounds(Sprite sprite)
+    {
+        var points = new List<Vector2>();
+        Bounds bounds = sprite.bounds;
+        bool first = true;
+        for (int i = 0; i < sprite.GetPhysicsShapeCount(); i++)
+        {
+            sprite.GetPhysicsShape(i, points);
+            foreach (Vector2 point in points)
+            {
+                if (first)
+                {
+                    bounds = new Bounds(point, Vector3.zero);
+                    first = false;
+                }
+                else
+                {
+                    bounds.Encapsulate(point);
+                }
+            }
+        }
+        return bounds;
     }
 
     private float AdvanceAlongTrail(float currentX, float maxDistance)
