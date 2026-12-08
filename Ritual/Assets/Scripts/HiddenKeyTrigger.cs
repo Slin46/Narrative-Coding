@@ -22,6 +22,10 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
     [SerializeField] private CanvasGroup photoGroup;
     [SerializeField] private GameObject photoPrompt;
     [SerializeField] private float photoDisplayTime = 1.2f;
+    [SerializeField] private Sprite puzzleBackground;
+    [SerializeField] private Sprite bucket;
+    [SerializeField] private Sprite wallet;
+    [SerializeField] private Sprite[] bodyParts;
 
     private PlayerMovement player;
     private RitualTestScene panel;
@@ -68,10 +72,10 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
 
         if (panel == null)
         {
-            var panelObject = new GameObject("Notebook Pages Search");
+            var panelObject = new GameObject("Butcher Room Puzzle");
             panelObject.transform.SetParent(transform, false);
             panel = panelObject.AddComponent<RitualTestScene>();
-            puzzle = panel.InitializeSearchPanel(ClosePanel, OpenNotebook, notebookPages: true);
+            puzzle = panel.InitializeSearchPanel(ClosePanel, OpenNotebook, puzzleBackground, bucket, wallet, bodyParts);
             panel.UI.Root.GetComponent<Canvas>().sortingOrder = -1;
         }
 

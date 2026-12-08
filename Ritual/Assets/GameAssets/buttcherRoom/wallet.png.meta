@@ -1,0 +1,834 @@
+fileFormatVersion: 2
+guid: 11d668ae0ffa6f94e8b78eccacedd4ff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3288183018727488999
+    second: wallet_0
+  - first:
+      213: -3926925461984573144
+    second: wallet_1
+  - first:
+      213: 2588552455670755739
+    second: wallet_2
+  - first:
+      213: 7591464965049233435
+    second: wallet_3
+  - first:
+      213: -4015201559586016689
+    second: wallet_4
+  - first:
+      213: 3059712160774223214
+    second: wallet_5
+  - first:
+      213: -1119399686415610592
+    second: wallet_6
+  - first:
+      213: 4340202452784608775
+    second: wallet_7
+  - first:
+      213: -6709515782424243723
+    second: wallet_8
+  - first:
+      213: 8823909520160855802
+    second: wallet_9
+  - first:
+      213: 1934944570999777194
+    second: wallet_10
+  - first:
+      213: -3881719610811080422
+    second: wallet_11
+  - first:
+      213: -3315627794019051776
+    second: wallet_12
+  - first:
+      213: 8757328818276743597
+    second: wallet_13
+  - first:
+      213: -7191356660759424845
+    second: wallet_14
+  - first:
+      213: 5605453355179503374
+    second: wallet_15
+  - first:
+      213: 3748414879487428412
+    second: wallet_16
+  - first:
+      213: 8660866066021257404
+    second: wallet_17
+  - first:
+      213: 6804785102737882336
+    second: wallet_18
+  - first:
+      213: 3024346481717035738
+    second: wallet_19
+  - first:
+      213: 1887268084742166862
+    second: wallet_20
+  - first:
+      213: 8989488687405817621
+    second: wallet_21
+  - first:
+      213: 6428811956365736281
+    second: wallet_22
+  - first:
+      213: 2982777844583532560
+    second: wallet_23
+  - first:
+      213: -2278714233632852784
+    second: wallet_24
+  - first:
+      213: -6942477057460703640
+    second: wallet_25
+  - first:
+      213: -5966922947630848257
+    second: wallet_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wallet_0
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 1399
+        height: 985
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed39b3b809f1ad20800000000000000
+      internalID: 3288183018727488999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_1
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 975
+        width: 149
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82909fa1912c089c0800000000000000
+      internalID: -3926925461984573144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_2
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 981
+        width: 61
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9178b26eb26ce320800000000000000
+      internalID: 2588552455670755739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_3
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 976
+        width: 155
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1035961a2d4a5960800000000000000
+      internalID: 7591464965049233435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_4
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 967
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42f74b74732748c0800000000000000
+      internalID: -4015201559586016689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_5
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 959
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65f3e9cff7467a20800000000000000
+      internalID: 3059712160774223214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_6
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 927
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d83818ae71770f0800000000000000
+      internalID: -1119399686415610592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_7
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 911
+        width: 24
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706718ba22f7b3c30800000000000000
+      internalID: 4340202452784608775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_8
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 941
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f1d9b5c1f203e2a0800000000000000
+      internalID: -6709515782424243723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_9
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 943
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af6106f15f2d47a70800000000000000
+      internalID: 8823909520160855802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_10
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 937
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa72386e5dd4ada10800000000000000
+      internalID: 1934944570999777194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_11
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 913
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1120f7849c512ac0800000000000000
+      internalID: -3881719610811080422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_12
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 913
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 007151a96168cf1d0800000000000000
+      internalID: -3315627794019051776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_13
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 918
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da93da27928488970800000000000000
+      internalID: 8757328818276743597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 677
+        width: 139
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b09b4ee73b233c90800000000000000
+      internalID: -7191356660759424845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 423
+        width: 145
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0fee78a0229acd40800000000000000
+      internalID: 5605453355179503374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_16
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 367
+        width: 47
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3703a2197b050430800000000000000
+      internalID: 3748414879487428412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_17
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 223
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb09e60ccc3913870800000000000000
+      internalID: 8660866066021257404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_18
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 193
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecbf856ff37f6e50800000000000000
+      internalID: 6804785102737882336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_19
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 61
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad24278f913a8f920800000000000000
+      internalID: 3024346481717035738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_20
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 61
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e491dfae25ce03a10800000000000000
+      internalID: 1887268084742166862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_21
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 33
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f5735355411cc70800000000000000
+      internalID: 8989488687405817621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_22
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959b6fab96ab73950800000000000000
+      internalID: 6428811956365736281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_23
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0188e4e65a4f46920800000000000000
+      internalID: 2982777844583532560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_24
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4ffa74a716060e0800000000000000
+      internalID: -2278714233632852784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_25
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 28
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e61c826ed57af90800000000000000
+      internalID: -6942477057460703640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallet_26
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 17
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff62658713b313da0800000000000000
+      internalID: -5966922947630848257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      wallet_0: 3288183018727488999
+      wallet_1: -3926925461984573144
+      wallet_10: 1934944570999777194
+      wallet_11: -3881719610811080422
+      wallet_12: -3315627794019051776
+      wallet_13: 8757328818276743597
+      wallet_14: -7191356660759424845
+      wallet_15: 5605453355179503374
+      wallet_16: 3748414879487428412
+      wallet_17: 8660866066021257404
+      wallet_18: 6804785102737882336
+      wallet_19: 3024346481717035738
+      wallet_2: 2588552455670755739
+      wallet_20: 1887268084742166862
+      wallet_21: 8989488687405817621
+      wallet_22: 6428811956365736281
+      wallet_23: 2982777844583532560
+      wallet_24: -2278714233632852784
+      wallet_25: -6942477057460703640
+      wallet_26: -5966922947630848257
+      wallet_3: 7591464965049233435
+      wallet_4: -4015201559586016689
+      wallet_5: 3059712160774223214
+      wallet_6: -1119399686415610592
+      wallet_7: 4340202452784608775
+      wallet_8: -6709515782424243723
+      wallet_9: 8823909520160855802
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

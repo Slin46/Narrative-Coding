@@ -16,6 +16,7 @@ public class EntityEndingController : MonoBehaviour
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private Image fadeImage;
     [SerializeField] private float fadeDuration = 1f;
+    [SerializeField] private bool playOnStart = true;
 
     private bool isRunning;
     private string endingScene;
@@ -28,16 +29,19 @@ public class EntityEndingController : MonoBehaviour
 
     private void Start()
     {
-        if (endingVersion == EndingVersion.StoryChoices)
-        {
-            endingVersion = EndingScores.GetEnding() == 1 ? EndingVersion.EndingOne : EndingVersion.EndingTwo;
-        }
+        if (playOnStart) BeginEncounter();
+    }
 
-        if (endingVersion == EndingVersion.EndingOne)
+    public void BeginEncounter()
+    {
+        var version = endingVersion == EndingVersion.StoryChoices
+            ? (EndingScores.GetEnding() == 1 ? EndingVersion.EndingOne : EndingVersion.EndingTwo)
+            : endingVersion;
+        if (version == EndingVersion.EndingOne)
         {
             BeginEndingOne();
         }
-        else if (endingVersion == EndingVersion.EndingTwo)
+        else if (version == EndingVersion.EndingTwo)
         {
             BeginEndingTwo();
         }

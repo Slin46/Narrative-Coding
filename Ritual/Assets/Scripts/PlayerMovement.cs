@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
 
     //0=Back, 1=Left, 2=Right
     [SerializeField] private float idleDirection = 0f;
+    public bool FacesLeft => idleDirection == 1f;
 
     void Start()
     {

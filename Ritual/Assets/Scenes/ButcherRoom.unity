@@ -6725,7 +6725,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8bbab68c0b74f7b43bbf701f1e46e8ae, type: 3}
+  m_Sprite: {fileID: -5698419674126617942, guid: 8a425e2232ae9db4cbfefffde43faf9c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -8438,6 +8438,20 @@ MonoBehaviour:
   photoGroup: {fileID: 2049463855}
   photoPrompt: {fileID: 1755039055}
   photoDisplayTime: 1.2
+  puzzleBackground: {fileID: -5698419674126617942, guid: 8a425e2232ae9db4cbfefffde43faf9c, type: 3}
+  bucket: {fileID: 4147800968621480737, guid: 262494adc5323d24ba94af2900d51790, type: 3}
+  wallet: {fileID: 3288183018727488999, guid: 11d668ae0ffa6f94e8b78eccacedd4ff, type: 3}
+  bodyParts:
+  - {fileID: 3047419411647114149, guid: a134677dc63b4604d9c35cc082786b5c, type: 3}
+  - {fileID: -4002964325439100388, guid: 15c9d25652cac854984619c6ccd3a14b, type: 3}
+  - {fileID: -2941063534408878681, guid: c89d0f9a41875884c83076954994f8cf, type: 3}
+  - {fileID: 4917033842859003507, guid: 5ec4c851d1ff5b24c8f28210be1c327e, type: 3}
+  - {fileID: 1924272216576744263, guid: 7085ee4ebef310340829c5cc830649c5, type: 3}
+  - {fileID: 29492537552341745, guid: 69eb558d09e49e94183c081698bc4549, type: 3}
+  - {fileID: 147554852314788485, guid: 64b83ad898421cb42b319c8fe49c7f06, type: 3}
+  - {fileID: 4320553401360405501, guid: 113a07d0fd9ab784380239064f1f80eb, type: 3}
+  - {fileID: -429469054865201345, guid: 5c9a640443349594ca3890380287de5a, type: 3}
+  - {fileID: -3149005499934870980, guid: 056cf017a2f450442b739656defb36b1, type: 3}
 --- !u!61 &2057060106
 BoxCollider2D:
   m_ObjectHideFlags: 0

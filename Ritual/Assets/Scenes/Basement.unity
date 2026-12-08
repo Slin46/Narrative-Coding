@@ -465,7 +465,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 309f799dc0b9475cb70b6850dfc3e856, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -963,6 +963,43 @@ MonoBehaviour:
   photoGroup: {fileID: 1740346513}
   photoPrompt: {fileID: 1216624520}
   photoDisplayTime: 1.2
+  follower: {fileID: 650891053}
+--- !u!1001 &650891054
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 650891051, guid: a27ed95c5df1473bb0fd700e40583ad1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 650891051, guid: a27ed95c5df1473bb0fd700e40583ad1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 650891051, guid: a27ed95c5df1473bb0fd700e40583ad1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.9
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a27ed95c5df1473bb0fd700e40583ad1, type: 3}
+--- !u!114 &650891053 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 650891053, guid: a27ed95c5df1473bb0fd700e40583ad1, type: 3}
+  m_PrefabInstance: {fileID: 650891054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d806f3bd20c047b1a23160b21392e966, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BasementGirlFollower
 --- !u!1 &498136614
 GameObject:
   m_ObjectHideFlags: 0
@@ -5902,6 +5939,7 @@ SceneRoots:
   - {fileID: 1942561776}
   - {fileID: 1011025437}
   - {fileID: 492516590}
+  - {fileID: 650891054}
   - {fileID: 1225508549}
   - {fileID: 1052444136}
   - {fileID: 498136615}

@@ -69,7 +69,7 @@ public class NPCDialogueTrigger : MonoBehaviour
 
             if (girlPhoto != null && girlPhoto.PhotoFinished)
             {
-                girlPhoto.pipesPhoto.clueBoard.UnlockEleventhClue();
+                girlPhoto.CompleteConversation();
             }
         }
         finally

@@ -10,6 +10,7 @@ public class GirlPhotoTrigger : MonoBehaviour
     public CanvasGroup photoGroup;
     public GameObject photoPrompt;
     public float photoDisplayTime = 1.2f;
+    [SerializeField] private BasementGirlFollower follower;
 
     private bool hasStarted;
     private bool waitingForPhoto;
@@ -23,6 +24,23 @@ public class GirlPhotoTrigger : MonoBehaviour
         pipesPhoto.photoFlash.onPhotoTaken.AddListener(TakePhoto);
         photoImage.gameObject.SetActive(false);
         photoPrompt.SetActive(false);
+    }
+
+    void Start()
+    {
+        if (follower != null && ClueBoardUI.eleventhClueUnlocked)
+        {
+            follower.RestoreFollowing(pipesPhoto.playerMovement);
+        }
+    }
+
+    public void CompleteConversation()
+    {
+        pipesPhoto.clueBoard.UnlockEleventhClue();
+        if (follower != null)
+        {
+            follower.BeginFollowing(pipesPhoto.playerMovement);
+        }
     }
 
     void Update()

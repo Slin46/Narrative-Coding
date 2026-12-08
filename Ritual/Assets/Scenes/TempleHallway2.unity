@@ -709,7 +709,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5811403763000762975, guid: 67df928bfc9edc1428f33980c76d821b, type: 3}
+  m_Sprite: {fileID: -855298285791758126, guid: 69fba94fafec6c34989f88e948df0cd7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3547,7 +3547,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5, y: 12}
+  m_Size: {x: 0.7, y: 12}
   m_EdgeRadius: 0
 --- !u!4 &1942561776
 Transform:
@@ -3558,7 +3558,7 @@ Transform:
   m_GameObject: {fileID: 1942561774}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 21, y: 0, z: 0}
+  m_LocalPosition: {x: 21.75, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4307,7 +4307,7 @@ MonoBehaviour:
   spawnPoint: {fileID: 0}
   interactionPrompt: {fileID: 210497285}
   canEnter: 1
-  enterOnContact: 0
+  enterOnContact: 1
 --- !u!1 &2096501638
 GameObject:
   m_ObjectHideFlags: 0

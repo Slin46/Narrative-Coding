@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 092a80fbc5419d34f961bb585794c629
+guid: 5c9a640443349594ca3890380287de5a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5794045672839820630
-    second: Note1_0
+      213: -429469054865201345
+    second: UpperArm_Left_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -99,7 +99,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: WebGL
+    buildTarget: WindowsStoreApps
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Note1_0
+      name: UpperArm_Left_0
       rect:
         serializedVersion: 2
-        x: 424
-        y: 225
-        width: 1137
-        height: 704
+        x: 0
+        y: 0
+        width: 170
+        height: 307
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 655b10e57d5986050800000000000000
-      internalID: 5794045672839820630
+      spriteID: f37acb68b283a0af0800000000000000
+      internalID: -429469054865201345
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Note1_0: 5794045672839820630
+      UpperArm_Left_0: -429469054865201345
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

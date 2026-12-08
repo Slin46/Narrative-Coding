@@ -52,8 +52,8 @@ public class GuestHouseEnter : MonoBehaviour
     {
         bool available = nearbyPlayer != null && nearbyPlayer.canMove &&
             Time.timeScale > 0f && canEnter && !isEntering;
-        if (interactionPrompt != null) interactionPrompt.SetActive(available);
-        if (available && Input.GetKeyDown(KeyCode.W))
+        if (interactionPrompt != null) interactionPrompt.SetActive(available && !enterOnContact);
+        if (available && (enterOnContact || Input.GetKeyDown(KeyCode.W)))
         {
             isEntering = true;
             if (interactionPrompt != null) interactionPrompt.SetActive(false);
