@@ -16,8 +16,16 @@ public class GirlPhotoTrigger : MonoBehaviour
     private bool waitingForPhoto;
     private bool photoCaptured;
 
-    public bool PhotoFinished { get; private set; }
-    public bool PhotoFailed { get; private set; }
+    public bool PhotoFinished
+    {
+        get;
+        private set;
+    }
+    public bool PhotoFailed
+    {
+        get;
+        private set;
+    }
 
     void Awake()
     {

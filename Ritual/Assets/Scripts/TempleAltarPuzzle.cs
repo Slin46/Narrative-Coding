@@ -13,7 +13,10 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
     [SerializeField] private float blackoutDuration = 3f;
     [SerializeField] private float solvedDisplayTime = 2.2f;
 
-    private enum Phase { Idle, Retry, Blackout, Turning, Reveal, Complete }
+    private enum Phase
+    {
+        Idle, Retry, Blackout, Turning, Reveal, Complete
+    }
 
     private static readonly int SceneMode = Shader.PropertyToID("_SceneMode");
     private static readonly int Amount = Shader.PropertyToID("_Amount");
@@ -67,7 +70,11 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
 
     public void BeginAtEntry(System.Action completed)
     {
-        if (phase != Phase.Idle) return;
+        if (phase != Phase.Idle)
+        {
+            return;
+        }
+
         onSolved = completed;
         BeginVision();
     }
@@ -78,7 +85,11 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         {
             bool ready = player.canMove && Time.timeScale > 0f;
             prompt.gameObject.SetActive(ready);
-            if (ready && Input.GetKeyDown(KeyCode.W)) BeginVision();
+            if (ready && Input.GetKeyDown(KeyCode.W))
+            {
+                BeginVision();
+            }
+
             return;
         }
 
@@ -94,7 +105,10 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
             }
         }
 
-        if (phase == Phase.Turning) TrackPointer();
+        if (phase == Phase.Turning)
+        {
+            TrackPointer();
+        }
     }
 
     private void BeginVision()
@@ -102,7 +116,11 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         phase = Phase.Blackout;
         prompt.gameObject.SetActive(false);
         player.canMove = false;
-        if (player.TryGetComponent(out Rigidbody2D body)) body.linearVelocity = Vector2.zero;
+        if (player.TryGetComponent(out Rigidbody2D body))
+        {
+            body.linearVelocity = Vector2.zero;
+        }
+
         controlsLocked = true;
 
         var pauseMenus = FindObjectsByType<PauseMenuController>(FindObjectsInactive.Exclude);
@@ -193,7 +211,10 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         var angles = Vector4.zero;
         float progress = Mathf.Clamp01(turn / FullTurn);
         for (int i = activeRing; i < StartingAngles.Length; i++)
+        {
             angles[i] = StartingAngles[i] * (i == activeRing ? 1f - progress : 1f);
+        }
+
         photoVision.SetVector(RingAngles, angles);
         photoVision.SetFloat(ActiveRing, activeRing);
         photoVision.SetFloat(RingProgress, progress);
@@ -265,7 +286,11 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         {
             float opacity = 1f - time / returnDuration;
             screen.color = new Color(0f, 0f, 0f, opacity);
-            foreach (var stick in plantedIncense) stick.color = new Color(1f, 1f, 1f, opacity);
+            foreach (var stick in plantedIncense)
+            {
+                stick.color = new Color(1f, 1f, 1f, opacity);
+            }
+
             yield return null;
         }
 
@@ -312,7 +337,7 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
         }
         incenseCursor = AddGraphic<Image>("Incense Cursor", new Vector2(.5f, .5f));
         incenseCursor.sprite = incense;
-        // The ember in the incense sprite is the pointer tip.
+
         incenseCursor.rectTransform.pivot = new Vector2(.81f, .92f);
         incenseCursor.rectTransform.sizeDelta = new Vector2(130f, 130f * incense.rect.height / incense.rect.width);
 
@@ -349,15 +374,27 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
 
     private void RestoreCursor()
     {
-        if (!ownsCursor) return;
+        if (!ownsCursor)
+        {
+            return;
+        }
+
         Cursor.visible = previousCursorVisibility;
         ownsCursor = false;
     }
 
     private void ReleaseCapture()
     {
-        if (capture == null) return;
-        if (sceneCamera != null && sceneCamera.targetTexture == capture) sceneCamera.targetTexture = priorTarget;
+        if (capture == null)
+        {
+            return;
+        }
+
+        if (sceneCamera != null && sceneCamera.targetTexture == capture)
+        {
+            sceneCamera.targetTexture = priorTarget;
+        }
+
         capture.Release();
         Destroy(capture);
         capture = null;
@@ -381,19 +418,34 @@ public sealed class TempleAltarPuzzle : MonoBehaviour
 
     private void UnlockControls()
     {
-        if (!controlsLocked) return;
+        if (!controlsLocked)
+        {
+            return;
+        }
+
         controlsLocked = false;
-        if (player != null) player.canMove = true;
+        if (player != null)
+        {
+            player.canMove = true;
+        }
+
         for (int i = 0; i < menus.Length; i++)
         {
-            if (menus[i] != null) menus[i].enabled = uiStates[i];
+            if (menus[i] != null)
+            {
+                menus[i].enabled = uiStates[i];
+            }
         }
     }
 
     private void OnDisable()
     {
         StopAllCoroutines();
-        if (screen != null) ClearPresentation();
+        if (screen != null)
+        {
+            ClearPresentation();
+        }
+
         UnlockControls();
         phase = Phase.Idle;
         onSolved = null;

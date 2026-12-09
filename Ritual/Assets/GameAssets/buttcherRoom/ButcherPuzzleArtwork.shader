@@ -8,7 +8,12 @@ Shader "UI/Ritual/Butcher Puzzle Artwork"
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" }
+        Tags
+        {
+            "Queue" = "Transparent"
+            "RenderType" = "Transparent"
+            "IgnoreProjector" = "True"
+        }
         Cull Off
         ZWrite Off
         ZTest [unity_GUIZTestMode]
@@ -25,7 +30,7 @@ Shader "UI/Ritual/Butcher Puzzle Artwork"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
-                float _PaintedParts;
+            float _PaintedParts;
             CBUFFER_END
 
             struct VertexInput
@@ -81,7 +86,7 @@ Shader "UI/Ritual/Butcher Puzzle Artwork"
                     float stain = smoothstep(.57, .84, mottling * .67 + pigment * .33);
                     float flecks = smoothstep(.69, .89, grain + mottling * .16) * smoothstep(.34, .69, mottling);
                     float cut = (1.0 - smoothstep(.14, .34, tone)) *
-                        smoothstep(.025, .14, art.r - max(art.g, art.b));
+                    smoothstep(.025, .14, art.r - max(art.g, art.b));
 
                     half3 skin = lerp(art.rgb, tone * half3(1.04, .98, .96), .46);
                     skin *= .81 + mottling * .22 + grain * .13;

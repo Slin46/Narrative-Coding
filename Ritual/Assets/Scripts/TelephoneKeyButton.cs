@@ -27,7 +27,9 @@ public sealed class TelephoneKeyButton : Button
     protected override void DoStateTransition(SelectionState state, bool instant)
     {
         if (face == null)
+        {
             return;
+        }
 
         bool pressed = state == SelectionState.Pressed;
         bool highlighted = state == SelectionState.Highlighted || state == SelectionState.Selected;
@@ -44,13 +46,17 @@ public sealed class TelephoneKeyButton : Button
         duration = instant ? 0f : pressed ? .045f : springBack ? .13f : .08f;
         elapsed = 0f;
         if (instant)
+        {
             ApplyPose(1f, 1f);
+        }
     }
 
     private void Update()
     {
         if (elapsed >= duration)
+        {
             return;
+        }
 
         elapsed = Mathf.Min(elapsed + Time.unscaledDeltaTime, duration);
         float t = elapsed / duration;

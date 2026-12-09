@@ -31,7 +31,10 @@ public static class GameSave
 
     private static Vector3 savedPosition;
     private static bool shouldRestorePosition;
-    public static bool TempleAltarPuzzleSolved { get; set; }
+    public static bool TempleAltarPuzzleSolved
+    {
+        get; set;
+    }
 
     public static bool IsRestoring
     {

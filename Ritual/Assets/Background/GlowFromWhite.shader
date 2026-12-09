@@ -6,7 +6,13 @@ Shader "Ritual/GlowFromWhite"
     }
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" "CanUseSpriteAtlas"="False" }
+        Tags
+        {
+            "Queue" = "Transparent"
+            "RenderType" = "Transparent"
+            "RenderPipeline" = "UniversalPipeline"
+            "CanUseSpriteAtlas" = "False"
+        }
         Cull Off
         ZWrite Off
         Blend SrcAlpha OneMinusSrcAlpha

@@ -7,7 +7,13 @@ Shader "Ritual/BasementWallCover"
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" "CanUseSpriteAtlas"="False" }
+        Tags
+        {
+            "Queue" = "Transparent"
+            "RenderType" = "Transparent"
+            "RenderPipeline" = "UniversalPipeline"
+            "CanUseSpriteAtlas" = "False"
+        }
         Cull Off
         ZWrite Off
         Blend SrcAlpha OneMinusSrcAlpha
@@ -55,7 +61,7 @@ Shader "Ritual/BasementWallCover"
             {
                 float2 uv = input.uv;
                 half4 background = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
-                // Cover the painted girl using a clear stretch of the same wall and floor.
+
                 float2 enter = smoothstep(float2(.098, .036), float2(.104, .086), uv);
                 float2 leave = 1.0 - smoothstep(float2(.177, .421), float2(.204, .472), uv);
                 float opacity = enter.x * enter.y * leave.x * leave.y;

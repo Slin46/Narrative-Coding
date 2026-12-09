@@ -36,7 +36,11 @@ public class VillageOpening : MonoBehaviour
 
         guestHouseDoor.canEnter = false;
         radioRoomDoor.canEnter = false;
-        if (templeDoor != null) templeDoor.canEnter = false;
+        if (templeDoor != null)
+        {
+            templeDoor.canEnter = false;
+        }
+
         sceneManager.exitDoor = guestHouseDoor;
         openingBackground.SetActive(!hasVisited && farmDoor == null);
 
@@ -85,7 +89,10 @@ public class VillageOpening : MonoBehaviour
 
     public void DismissControls()
     {
-        if (!waitingForControls || controlsPanel == null || !controlsPanel.activeSelf || Time.timeScale == 0f) return;
+        if (!waitingForControls || controlsPanel == null || !controlsPanel.activeSelf || Time.timeScale == 0f)
+        {
+            return;
+        }
 
         waitingForControls = false;
         controlsPanel.SetActive(false);

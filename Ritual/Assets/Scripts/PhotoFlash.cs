@@ -15,14 +15,22 @@ public class PhotoFlash : MonoBehaviour
     private Coroutine flashRoutine;
     private CanvasGroup cameraGroup;
     private ButtonGlow cameraGlow;
-    public bool PhotoRequired { get; private set; }
+    public bool PhotoRequired
+    {
+        get;
+        private set;
+    }
 
     private void Awake()
     {
         SetFlashAlpha(0f);
         cameraButton.onClick.AddListener(TakePhoto);
         cameraGroup = cameraButton.GetComponent<CanvasGroup>();
-        if (cameraGroup == null) cameraGroup = cameraButton.gameObject.AddComponent<CanvasGroup>();
+        if (cameraGroup == null)
+        {
+            cameraGroup = cameraButton.gameObject.AddComponent<CanvasGroup>();
+        }
+
         cameraGlow = cameraButton.GetComponent<ButtonGlow>();
         SetAvailable(false);
     }
@@ -31,7 +39,10 @@ public class PhotoFlash : MonoBehaviour
     {
         PhotoRequired = available;
         cameraButton.interactable = available;
-        if (cameraGlow != null) cameraGlow.glowEnabled = available;
+        if (cameraGlow != null)
+        {
+            cameraGlow.glowEnabled = available;
+        }
     }
 
     private void LateUpdate()
@@ -40,7 +51,10 @@ public class PhotoFlash : MonoBehaviour
         cameraGroup.alpha = available ? 1f : 0.5f;
         cameraGroup.interactable = available;
         cameraGroup.blocksRaycasts = available;
-        if (cameraGlow != null) cameraGlow.glowEnabled = available;
+        if (cameraGlow != null)
+        {
+            cameraGlow.glowEnabled = available;
+        }
     }
 
     private void Update()

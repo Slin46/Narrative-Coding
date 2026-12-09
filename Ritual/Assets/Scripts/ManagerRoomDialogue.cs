@@ -22,7 +22,11 @@ public class ManagerRoomDialogue : MonoBehaviour
     public Transform npcExit;
     public float npcWalkSpeed = 3f;
     public ButcherHiding butcherHiding;
-    public bool Finished { get; private set; }
+    public bool Finished
+    {
+        get;
+        private set;
+    }
     public Slider crouchTimer;
     public CanvasGroup caughtPanel;
     public float crouchTime = 5f;
@@ -40,8 +44,16 @@ public class ManagerRoomDialogue : MonoBehaviour
     IEnumerator Start()
     {
         hidePrompt.SetActive(false);
-        if (crouchTimer != null) crouchTimer.gameObject.SetActive(false);
-        if (caughtPanel != null) caughtPanel.gameObject.SetActive(false);
+        if (crouchTimer != null)
+        {
+            crouchTimer.gameObject.SetActive(false);
+        }
+
+        if (caughtPanel != null)
+        {
+            caughtPanel.gameObject.SetActive(false);
+        }
+
         SetApproachProgress(0f);
         if ((conversation == "ManagerRoomConversation" && ClueBoardUI.fifthClueUnlocked) ||
             (conversation == "RadioRoomConversation" && ClueBoardUI.sixthClueUnlocked))
@@ -95,7 +107,10 @@ public class ManagerRoomDialogue : MonoBehaviour
             remaining -= Time.deltaTime;
             yield return null;
         }
-        if (!running) FailEncounter();
+        if (!running)
+        {
+            FailEncounter();
+        }
     }
 
     IEnumerator PlayApproach()
@@ -139,7 +154,10 @@ public class ManagerRoomDialogue : MonoBehaviour
 
     void OnDisable()
     {
-        if (approachAudio != null) approachAudio.Stop();
+        if (approachAudio != null)
+        {
+            approachAudio.Stop();
+        }
     }
 
     void Update()
@@ -153,12 +171,24 @@ public class ManagerRoomDialogue : MonoBehaviour
 
     void FailEncounter()
     {
-        if (failed) return;
+        if (failed)
+        {
+            return;
+        }
+
         failed = true;
-        if (approachAudio != null) approachAudio.Stop();
+        if (approachAudio != null)
+        {
+            approachAudio.Stop();
+        }
+
         hidePrompt.SetActive(false);
         crouchTimer.gameObject.SetActive(false);
-        if (dialogueRunner.IsDialogueRunning) dialogueRunner.Stop();
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            dialogueRunner.Stop();
+        }
+
         StartCoroutine(RestartEncounter());
     }
 
@@ -170,8 +200,16 @@ public class ManagerRoomDialogue : MonoBehaviour
         playerMovement.GetComponent<Animator>().SetBool("IsWalking", false);
         ClueBoardUI board = FindFirstObjectByType<ClueBoardUI>();
         PauseMenuController pause = FindFirstObjectByType<PauseMenuController>();
-        if (board != null) board.enabled = false;
-        if (pause != null) pause.enabled = false;
+        if (board != null)
+        {
+            board.enabled = false;
+        }
+
+        if (pause != null)
+        {
+            pause.enabled = false;
+        }
+
         caughtPanel.gameObject.SetActive(true);
         caughtPanel.transform.SetAsLastSibling();
         float timer = 0f;
@@ -189,11 +227,23 @@ public class ManagerRoomDialogue : MonoBehaviour
 
     public void BeginConversation()
     {
-        if (running || Finished || Failed) return;
+        if (running || Finished || Failed)
+        {
+            return;
+        }
+
         running = true;
-        if (approachAudio != null) approachAudio.Stop();
+        if (approachAudio != null)
+        {
+            approachAudio.Stop();
+        }
+
         hidePrompt.SetActive(false);
-        if (crouchTimer != null) crouchTimer.gameObject.SetActive(false);
+        if (crouchTimer != null)
+        {
+            crouchTimer.gameObject.SetActive(false);
+        }
+
         RunConversation().Forget();
     }
 
@@ -220,7 +270,11 @@ public class ManagerRoomDialogue : MonoBehaviour
 
             await dialogueRunner.StartDialogue(conversation);
             await dialogueRunner.DialogueTask;
-            if (this == null || Failed) return;
+            if (this == null || Failed)
+            {
+                return;
+            }
+
             running = false;
 
             if (conversation == "ManagerRoomConversation")
@@ -250,7 +304,11 @@ public class ManagerRoomDialogue : MonoBehaviour
 
                 while (leavingNPC != null && Vector3.Distance(leavingNPC.position, npcExit.position) > 0.01f)
                 {
-                    if (this == null || Failed) return;
+                    if (this == null || Failed)
+                    {
+                        return;
+                    }
+
                     leavingNPC.position = Vector3.MoveTowards(leavingNPC.position, npcExit.position, npcWalkSpeed * Time.deltaTime);
                     await YarnTask.Yield();
                 }
@@ -299,7 +357,11 @@ public class ManagerRoomDialogue : MonoBehaviour
             }
         }
 
-        if (this == null || Failed) return;
+        if (this == null || Failed)
+        {
+            return;
+        }
+
         SetApproachProgress(0f);
         Finished = true;
         running = false;

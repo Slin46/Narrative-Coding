@@ -65,7 +65,10 @@ namespace Ritual.Tests
         {
             Vector2 delta = point - cut;
             float distance = delta.magnitude;
-            if (distance < .01f) return;
+            if (distance < .01f)
+            {
+                return;
+            }
 
             Vector2 direction = delta / distance;
             while (distanceToNextDrop <= distance)
@@ -84,7 +87,10 @@ namespace Ritual.Tests
 
         private void Update()
         {
-            if (dropLayer == null || (!held && dropCount == 0)) return;
+            if (dropLayer == null || (!held && dropCount == 0))
+            {
+                return;
+            }
 
             float dt = Time.unscaledDeltaTime;
             if (held)
@@ -100,7 +106,11 @@ namespace Ritual.Tests
             for (int i = dropCount - 1; i >= 0; i--)
             {
                 drops[i].age += dt;
-                if (drops[i].age < DropDuration) continue;
+                if (drops[i].age < DropDuration)
+                {
+                    continue;
+                }
+
                 Land(drops[i]);
                 dropCount--;
                 drops[i] = drops[dropCount];
@@ -124,7 +134,10 @@ namespace Ritual.Tests
                 travel = new Vector2(sway + direction.x * 17f, -34f - (stroke % 5) * 7f)
             };
             stroke++;
-            if (dropLayer != null) dropLayer.SetVerticesDirty();
+            if (dropLayer != null)
+            {
+                dropLayer.SetVerticesDirty();
+            }
         }
 
         private void Land(Drop drop)
@@ -145,7 +158,10 @@ namespace Ritual.Tests
             dropCount = 0;
             held = false;
             SetVerticesDirty();
-            if (dropLayer != null) dropLayer.SetVerticesDirty();
+            if (dropLayer != null)
+            {
+                dropLayer.SetVerticesDirty();
+            }
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)
@@ -167,7 +183,11 @@ namespace Ritual.Tests
                 AddOval(mesh, mark.point - mark.direction * (spread * .35f) + side * 1.5f,
                     mark.direction, spread * .34f, 1f, Glint);
 
-                if (mark.variant % 3 != 0) continue;
+                if (mark.variant % 3 != 0)
+                {
+                    continue;
+                }
+
                 Vector2 fleck = mark.point + side * 12f - mark.direction * 3f;
                 AddOval(mesh, fleck, mark.direction, spread * .58f, spread * .35f, Fresh);
             }

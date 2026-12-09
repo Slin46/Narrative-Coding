@@ -8,7 +8,12 @@ Shader "Ritual/UI/Notebook Reveal"
 
     SubShader
     {
-        Tags { "Queue" = "Transparent" "RenderType" = "Transparent" "IgnoreProjector" = "True" }
+        Tags
+        {
+            "Queue" = "Transparent"
+            "RenderType" = "Transparent"
+            "IgnoreProjector" = "True"
+        }
         Cull Off
         Lighting Off
         ZWrite Off

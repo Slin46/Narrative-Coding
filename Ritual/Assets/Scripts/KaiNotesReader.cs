@@ -9,7 +9,11 @@ public class KaiNotesReader : MonoBehaviour
     [SerializeField] private Button nextButton;
     [SerializeField] private TMP_Text pageNumber;
 
-    public int CurrentPage { get; private set; }
+    public int CurrentPage
+    {
+        get;
+        private set;
+    }
 
     void Awake()
     {
@@ -38,9 +42,13 @@ public class KaiNotesReader : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.LeftArrow))
+        {
             SelectPage(CurrentPage - 1);
+        }
         else if (Input.GetKeyDown(KeyCode.RightArrow))
+        {
             SelectPage(CurrentPage + 1);
+        }
 
         float step = 1f - Mathf.Exp(-Time.unscaledDeltaTime * 14f);
         for (int i = 0; i < pages.Length; i++)
@@ -66,7 +74,10 @@ public class KaiNotesReader : MonoBehaviour
     private void BringPageForward()
     {
         foreach (RectTransform page in pages)
+        {
             page.SetAsLastSibling();
+        }
+
         pages[CurrentPage].SetAsLastSibling();
         pageNumber.text = (CurrentPage + 1) + " / " + pages.Length;
     }

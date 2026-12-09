@@ -56,21 +56,34 @@ public class EntityEndingController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (player != null && other.gameObject == player.gameObject) playerNearby = true;
+        if (player != null && other.gameObject == player.gameObject)
+        {
+            playerNearby = true;
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (player != null && other.gameObject == player.gameObject) playerNearby = false;
+        if (player != null && other.gameObject == player.gameObject)
+        {
+            playerNearby = false;
+        }
     }
 
     private void Update()
     {
-        if (interactionPrompt == null) return;
+        if (interactionPrompt == null)
+        {
+            return;
+        }
+
         bool ready = playerNearby && player.canMove && !isRunning && !dialogueRunner.IsDialogueRunning &&
-            Time.timeScale > 0f;
+                    Time.timeScale > 0f;
         interactionPrompt.SetActive(ready);
-        if (ready && Input.GetKeyDown(KeyCode.W)) BeginEncounter();
+        if (ready && Input.GetKeyDown(KeyCode.W))
+        {
+            BeginEncounter();
+        }
     }
 
     public void BeginEncounter()
@@ -177,35 +190,77 @@ public class EntityEndingController : MonoBehaviour
 
     private void LockControls()
     {
-        if (player == null) return;
+        if (player == null)
+        {
+            return;
+        }
 
         playerWasMovable = player.canMove;
         player.canMove = false;
-        if (player.TryGetComponent(out Rigidbody2D body)) body.linearVelocity = Vector2.zero;
-        if (interactionPrompt != null) interactionPrompt.SetActive(false);
+        if (player.TryGetComponent(out Rigidbody2D body))
+        {
+            body.linearVelocity = Vector2.zero;
+        }
+
+        if (interactionPrompt != null)
+        {
+            interactionPrompt.SetActive(false);
+        }
 
         var menus = new System.Collections.Generic.List<Behaviour>();
         foreach (var menu in FindObjectsByType<PauseMenuController>(FindObjectsInactive.Exclude))
-            if (menu.isActiveAndEnabled) menus.Add(menu);
+        {
+            if (menu.isActiveAndEnabled)
+            {
+                menus.Add(menu);
+            }
+        }
+
         foreach (var board in FindObjectsByType<ClueBoardUI>(FindObjectsInactive.Exclude))
-            if (board.isActiveAndEnabled) menus.Add(board);
+        {
+            if (board.isActiveAndEnabled)
+            {
+                menus.Add(board);
+            }
+        }
+
         lockedMenus = menus.ToArray();
-        foreach (var menu in lockedMenus) menu.enabled = false;
+        foreach (var menu in lockedMenus)
+        {
+            menu.enabled = false;
+        }
     }
 
     private void UnlockControls()
     {
-        if (lockedMenus == null) return;
-        if (player != null) player.canMove = playerWasMovable;
+        if (lockedMenus == null)
+        {
+            return;
+        }
+
+        if (player != null)
+        {
+            player.canMove = playerWasMovable;
+        }
+
         foreach (var menu in lockedMenus)
-            if (menu != null) menu.enabled = true;
+        {
+            if (menu != null)
+            {
+                menu.enabled = true;
+            }
+        }
+
         lockedMenus = null;
     }
 
     private void OnDisable()
     {
         UnlockControls();
-        if (interactionPrompt != null) interactionPrompt.SetActive(false);
+        if (interactionPrompt != null)
+        {
+            interactionPrompt.SetActive(false);
+        }
     }
 
     private void OnDestroy()

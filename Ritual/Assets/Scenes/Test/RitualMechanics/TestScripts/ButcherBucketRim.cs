@@ -6,7 +6,6 @@ namespace Ritual.Tests
 {
     public sealed class ButcherBucketRim : Image
     {
-        // The inner lip of bucket_1, measured in a 544 × 557 reference view.
         private static readonly Vector2[] InnerLip =
         {
             new Vector2(0, 292), new Vector2(62, 297), new Vector2(84, 300),
@@ -20,7 +19,10 @@ namespace Ritual.Tests
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
-            if (sprite == null) return;
+            if (sprite == null)
+            {
+                return;
+            }
 
             Rect rect = GetPixelAdjustedRect();
             Vector4 uv = DataUtility.GetOuterUV(sprite);
@@ -33,7 +35,10 @@ namespace Ritual.Tests
                 mesh.AddVert(new Vector3(px, rect.yMin), color, new Vector2(u, uv.y));
                 mesh.AddVert(new Vector3(px, rect.yMin + rect.height * y), color,
                     new Vector2(u, Mathf.Lerp(uv.y, uv.w, y)));
-                if (i == 0) continue;
+                if (i == 0)
+                {
+                    continue;
+                }
 
                 int index = i * 2;
                 mesh.AddTriangle(index - 2, index - 1, index);

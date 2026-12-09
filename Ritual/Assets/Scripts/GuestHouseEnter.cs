@@ -17,11 +17,10 @@ public class GuestHouseEnter : MonoBehaviour
 
     private bool isEntering = false;
     public GameObject interactionPrompt;
-    //set can enter to false to prevent player from advcancing to the next scene prior to finishing dialogue and puzzles
+
     public bool canEnter = true;
     [SerializeField] private bool enterOnContact;
 
-    //call this function when dialogue or puzzle is finished
     public void CanEnter()
     {
         canEnter = true;
@@ -52,11 +51,18 @@ public class GuestHouseEnter : MonoBehaviour
     {
         bool available = nearbyPlayer != null && nearbyPlayer.canMove &&
             Time.timeScale > 0f && canEnter && !isEntering;
-        if (interactionPrompt != null) interactionPrompt.SetActive(available && !enterOnContact);
+        if (interactionPrompt != null)
+        {
+            interactionPrompt.SetActive(available && !enterOnContact);
+        }
+
         if (available && (enterOnContact || Input.GetKeyDown(KeyCode.W)))
         {
             isEntering = true;
-            if (interactionPrompt != null) interactionPrompt.SetActive(false);
+            if (interactionPrompt != null)
+            {
+                interactionPrompt.SetActive(false);
+            }
 
             string currentScene = gameObject.scene.name;
             bool templePassage = (currentScene == "Temple" && destinationSceneName == "TempleHallway2") ||
@@ -72,7 +78,6 @@ public class GuestHouseEnter : MonoBehaviour
 
             StartCoroutine(EnterGuestHouse());
 
-            //disable player movement when entering the next scene
             playerMovement = nearbyPlayer;
 
             if (playerMovement != null)
@@ -107,7 +112,4 @@ public class GuestHouseEnter : MonoBehaviour
         fadeImage.color = color;
         SceneManager.LoadScene(destinationSceneName);
     }
-
 }
-
-

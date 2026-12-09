@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -14,7 +13,6 @@ public class PlayerMovement : MonoBehaviour
 
     private float horizontal;
 
-    //0=Back, 1=Left, 2=Right
     [SerializeField] private float idleDirection = 0f;
     public bool FacesLeft => idleDirection == 1f;
 
@@ -44,7 +42,11 @@ public class PlayerMovement : MonoBehaviour
     {
         if (Time.timeScale == 0f)
         {
-            if (footsteps != null && footsteps.isPlaying) footsteps.Stop();
+            if (footsteps != null && footsteps.isPlaying)
+            {
+                footsteps.Stop();
+            }
+
             horizontal = 0f;
             animator.SetBool("IsWalking", false);
             return;
@@ -52,7 +54,6 @@ public class PlayerMovement : MonoBehaviour
 
         horizontal = 0f;
 
-        //W, player faces forward, but shows back view
         if (Input.GetKey(KeyCode.W))
         {
             idleDirection = 2f;
@@ -61,17 +62,19 @@ public class PlayerMovement : MonoBehaviour
             animator.SetFloat("IdleDirection", idleDirection);
         }
 
-        //stop player movement when player presses W on triggerzone
         if (!canMove)
         {
-            if (footsteps != null && footsteps.isPlaying) footsteps.Stop();
+            if (footsteps != null && footsteps.isPlaying)
+            {
+                footsteps.Stop();
+            }
+
             horizontal = 0f;
             animator.SetBool("IsWalking", false);
             rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        //A, walk left
         else if (Input.GetKey(KeyCode.A))
         {
             horizontal = -1f;
@@ -82,7 +85,6 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("IsWalking", true);
         }
 
-        //D, walk right
         else if (Input.GetKey(KeyCode.D))
         {
             horizontal = 1f;
@@ -100,7 +102,6 @@ public class PlayerMovement : MonoBehaviour
             animator.SetFloat("IdleDirection", idleDirection);
         }
 
-        //if no keys are pressed, set idle direction and no movement
         else
         {
             animator.SetBool("IsWalking", false);
@@ -109,8 +110,14 @@ public class PlayerMovement : MonoBehaviour
 
         if (footsteps != null)
         {
-            if (horizontal != 0f && !footsteps.isPlaying) footsteps.Play();
-            else if (horizontal == 0f && footsteps.isPlaying) footsteps.Stop();
+            if (horizontal != 0f && !footsteps.isPlaying)
+            {
+                footsteps.Play();
+            }
+            else if (horizontal == 0f && footsteps.isPlaying)
+            {
+                footsteps.Stop();
+            }
         }
     }
 

@@ -42,7 +42,6 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Let Lin walk into the room before noticing the photograph.
         if (!GameSave.TempleAltarPuzzleSolved && !puzzleIntroStarted && !controlsLocked &&
             playerMovement.canMove && Time.timeScale > 0f && !dialogueRunner.IsDialogueRunning &&
             playerMovement.transform.position.x >= altarPuzzle.transform.position.x + entryWalkDistance)
@@ -75,13 +74,17 @@ public class FinalPuzzlePanel : MonoBehaviour
             if (this != null)
             {
                 RestoreControls();
-                if (!completed) puzzleIntroStarted = false;
+                if (!completed)
+                {
+                    puzzleIntroStarted = false;
+                }
             }
         }
 
-        // Hand control to the puzzle only after Yarn's presenters have closed.
         if (this != null && isActiveAndEnabled)
+        {
             altarPuzzle.BeginAtEntry(FinishAltarPuzzle);
+        }
     }
 
     private void FinishAltarPuzzle()
@@ -131,7 +134,10 @@ public class FinalPuzzlePanel : MonoBehaviour
         }
         finally
         {
-            if (this != null) RestoreControls();
+            if (this != null)
+            {
+                RestoreControls();
+            }
         }
     }
 
@@ -141,11 +147,17 @@ public class FinalPuzzlePanel : MonoBehaviour
         {
             await dialogueRunner.StartDialogue("MovingStatues");
             await dialogueRunner.DialogueTask;
-            if (this != null) exitDoor.CanEnter();
+            if (this != null)
+            {
+                exitDoor.CanEnter();
+            }
         }
         finally
         {
-            if (this != null) RestoreControls();
+            if (this != null)
+            {
+                RestoreControls();
+            }
         }
     }
 
@@ -157,12 +169,27 @@ public class FinalPuzzlePanel : MonoBehaviour
         }
 
         controlsLocked = false;
-        if (playerMovement != null) playerMovement.canMove = movementWasEnabled;
-        if (clueBoard != null) clueBoard.enabled = boardWasEnabled;
-        if (pauseMenu != null) pauseMenu.enabled = pauseWasEnabled;
+        if (playerMovement != null)
+        {
+            playerMovement.canMove = movementWasEnabled;
+        }
+
+        if (clueBoard != null)
+        {
+            clueBoard.enabled = boardWasEnabled;
+        }
+
+        if (pauseMenu != null)
+        {
+            pauseMenu.enabled = pauseWasEnabled;
+        }
+
         for (int i = 0; i < hudButtons.Length; i++)
         {
-            if (hudButtons[i] != null) hudButtons[i].interactable = buttonStates[i];
+            if (hudButtons[i] != null)
+            {
+                hudButtons[i].interactable = buttonStates[i];
+            }
         }
     }
 

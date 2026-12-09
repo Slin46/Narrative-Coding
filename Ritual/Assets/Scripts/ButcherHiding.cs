@@ -18,9 +18,21 @@ public class ButcherHiding : MonoBehaviour
     public int hidingOrder = 5;
     public float fadeDuration = 0.6f;
     public float gameOverDuration = 3.5f;
-    public bool Hidden { get; private set; }
-    public bool Safe { get; private set; }
-    public bool Failed { get; private set; }
+    public bool Hidden
+    {
+        get;
+        private set;
+    }
+    public bool Safe
+    {
+        get;
+        private set;
+    }
+    public bool Failed
+    {
+        get;
+        private set;
+    }
 
     private int standingOrder;
     private Animator playerAnimator;
@@ -119,12 +131,20 @@ public class ButcherHiding : MonoBehaviour
 
     public void GetCaught()
     {
-        if (Failed || Safe) return;
+        if (Failed || Safe)
+        {
+            return;
+        }
+
         Failed = true;
         Hidden = false;
         playerSprite.sortingOrder = standingOrder;
         playerAnimator.SetBool("IsCrouching", false);
-        if (conversation.dialogueRunner.IsDialogueRunning) conversation.dialogueRunner.Stop();
+        if (conversation.dialogueRunner.IsDialogueRunning)
+        {
+            conversation.dialogueRunner.Stop();
+        }
+
         StartCoroutine(RestartScene());
     }
 
@@ -150,15 +170,27 @@ public class ButcherHiding : MonoBehaviour
                     }
                 }
             }
-            if (first) bounds = sprite.bounds;
+            if (first)
+            {
+                bounds = sprite.bounds;
+            }
+
             spriteBounds.Add(sprite, bounds);
         }
 
         Vector3 center = bounds.center;
-        if (butcherSprite.flipX) center.x = -center.x;
-        if (butcherSprite.flipY) center.y = -center.y;
+        if (butcherSprite.flipX)
+        {
+            center.x = -center.x;
+        }
+
+        if (butcherSprite.flipY)
+        {
+            center.y = -center.y;
+        }
+
         bounds = new Bounds(butcherSprite.transform.TransformPoint(center),
-            Vector3.Scale(bounds.size, butcherSprite.transform.lossyScale));
+                    Vector3.Scale(bounds.size, butcherSprite.transform.lossyScale));
         GeometryUtility.CalculateFrustumPlanes(playerCamera, viewPlanes);
         return GeometryUtility.TestPlanesAABB(viewPlanes, bounds);
     }
@@ -172,7 +204,11 @@ public class ButcherHiding : MonoBehaviour
         playerAnimator.SetBool("IsWalking", false);
         pauseMenu.enabled = false;
         clueBoard.enabled = false;
-        foreach (Button button in hudButtons) button.interactable = false;
+        foreach (Button button in hudButtons)
+        {
+            button.interactable = false;
+        }
+
         gameOverPanel.gameObject.SetActive(true);
         float timer = 0f;
         while (timer < fadeDuration)

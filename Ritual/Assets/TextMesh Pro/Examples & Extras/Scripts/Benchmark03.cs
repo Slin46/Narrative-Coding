@@ -1,32 +1,29 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using UnityEngine.TextCore.LowLevel;
 
-
 namespace TMPro.Examples
 {
-
     public class Benchmark03 : MonoBehaviour
     {
-        public enum BenchmarkType { TMP_SDF_MOBILE = 0, TMP_SDF__MOBILE_SSD = 1, TMP_SDF = 2, TMP_BITMAP_MOBILE = 3, TEXTMESH_BITMAP = 4 }
+        public enum BenchmarkType
+        {
+            TMP_SDF_MOBILE = 0, TMP_SDF__MOBILE_SSD = 1, TMP_SDF = 2, TMP_BITMAP_MOBILE = 3, TEXTMESH_BITMAP = 4
+        }
 
         public int NumberOfSamples = 100;
         public BenchmarkType Benchmark;
 
         public Font SourceFont;
 
-
         void Awake()
         {
-
         }
-
 
         void Start()
         {
             TMP_FontAsset fontAsset = null;
 
-            // Create Dynamic Font Asset for the given font file.
             switch (Benchmark)
             {
                 case BenchmarkType.TMP_SDF_MOBILE:
@@ -66,7 +63,6 @@ namespace TMPro.Examples
 
                             if (Benchmark == BenchmarkType.TMP_BITMAP_MOBILE)
                                 textComponent.fontSize = 132;
-
                         }
                         break;
                     case BenchmarkType.TEXTMESH_BITMAP:
@@ -87,6 +83,5 @@ namespace TMPro.Examples
                 }
             }
         }
-
     }
 }

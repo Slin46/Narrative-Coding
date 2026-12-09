@@ -1,26 +1,26 @@
-﻿struct vertex_t
+struct vertex_t
 {
     UNITY_VERTEX_INPUT_INSTANCE_ID
-    float4	position		: POSITION;
-    float3	normal			: NORMAL;
-    float4	color			: COLOR;
-    float4	texcoord0		: TEXCOORD0;
-    float2	texcoord1		: TEXCOORD1;
+    float4 position : POSITION;
+    float3 normal : NORMAL;
+    float4 color : COLOR;
+    float4 texcoord0 : TEXCOORD0;
+    float2 texcoord1 : TEXCOORD1;
 };
 
 struct pixel_t
 {
     UNITY_VERTEX_INPUT_INSTANCE_ID
     UNITY_VERTEX_OUTPUT_STEREO
-    float4	position		: SV_POSITION;
-    float4	faceColor		: COLOR;
-    float4	outlineColor	: COLOR1;
-    float4	texcoord0		: TEXCOORD0;
-    float4	param			: TEXCOORD1;		// x = weight, y = no longer used
-    float2	mask			: TEXCOORD2;
+    float4 position : SV_POSITION;
+    float4 faceColor : COLOR;
+    float4 outlineColor : COLOR1;
+    float4 texcoord0 : TEXCOORD0;
+    float4 param : TEXCOORD1;
+    float2 mask : TEXCOORD2;
     #if (UNDERLAY_ON || UNDERLAY_INNER)
-    float4	texcoord2		: TEXCOORD3;
-    float4	underlayColor	: COLOR2;
+    float4 texcoord2 : TEXCOORD3;
+    float4 underlayColor : COLOR2;
     #endif
 };
 
@@ -52,7 +52,6 @@ pixel_t VertShader(vertex_t input)
     float weight = lerp(_WeightNormal, _WeightBold, bold) / 4.0;
     weight = (weight + _FaceDilate) * _ScaleRatioA * 0.5;
 
-    // Generate UV for the Masking Texture
     float4 clampedRect = clamp(_ClipRect, -2e10, 2e10);
     float2 maskUV = (vert.xy - clampedRect.xy) / (clampedRect.zw - clampedRect.xy);
 
@@ -145,7 +144,6 @@ float4 PixShader(pixel_t input) : SV_Target
     faceColor *= a;
     #endif
 
-    // Alternative implementation to UnityGet2DClipping with support for softness
     #if UNITY_UI_CLIP_RECT
     half2 maskSoftness = half2(max(_UIMaskSoftnessX, _MaskSoftnessX), max(_UIMaskSoftnessY, _MaskSoftnessY));
     float2 maskZW = 0.25 / (0.25 * maskSoftness + 1 / scale);

@@ -24,7 +24,10 @@ public sealed class BasementGirlFollower : MonoBehaviour
     private float riseTime;
     private float strideProgress;
 
-    public static bool HasStayedBehind { get; set; }
+    public static bool HasStayedBehind
+    {
+        get; set;
+    }
 
     [YarnCommand("girl_stay_behind")]
     public static void StayBehind()
@@ -49,7 +52,6 @@ public sealed class BasementGirlFollower : MonoBehaviour
 
     private static void AddCompanionToScene(Scene scene, LoadSceneMode mode)
     {
-        // Basement owns the girl before her conversation. Other rooms only need her after she joins.
         if (!ClueBoardUI.eleventhClueUnlocked || HasStayedBehind || scene.name == "Basement")
         {
             return;
@@ -79,7 +81,6 @@ public sealed class BasementGirlFollower : MonoBehaviour
 
     private void Start()
     {
-        // The save system applies the player's position in sceneLoaded before Start runs.
         if (arrivingPlayer != null)
         {
             RestoreFollowing(arrivingPlayer);
@@ -250,7 +251,6 @@ public sealed class BasementGirlFollower : MonoBehaviour
 
     private float AdvanceAlongTrail(float currentX, float maxDistance)
     {
-        // Follow the recorded turns while leaving the final stretch of the route between the two characters.
         float remaining = Mathf.Min(maxDistance, trailLength - followDistance);
         while (remaining > PositionTolerance && trail.Count > 0)
         {

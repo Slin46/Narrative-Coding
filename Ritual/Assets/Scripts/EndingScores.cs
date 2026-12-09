@@ -22,8 +22,16 @@ public static class EndingScores
     private static SaveData data = new SaveData();
     private static int lastDecisiveEnding = 1;
 
-    public static int EndingOnePoints { get; private set; }
-    public static int EndingTwoPoints { get; private set; }
+    public static int EndingOnePoints
+    {
+        get;
+        private set;
+    }
+    public static int EndingTwoPoints
+    {
+        get;
+        private set;
+    }
 
     [YarnCommand("ending_choice")]
     public static void RecordChoice(string id, int endingOne, int endingTwo)

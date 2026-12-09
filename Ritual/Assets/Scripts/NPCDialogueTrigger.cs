@@ -91,7 +91,10 @@ public class NPCDialogueTrigger : MonoBehaviour
                 }
             }
 
-            if (girlPhoto != null) girlPhoto.pipesPhoto.SetControls(true);
+            if (girlPhoto != null)
+            {
+                girlPhoto.pipesPhoto.SetControls(true);
+            }
 
             if (playerMovement != null)
             {

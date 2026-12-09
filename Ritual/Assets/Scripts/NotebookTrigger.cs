@@ -51,7 +51,10 @@ public class NotebookTrigger : MonoBehaviour
         if (notebookPanel.activeSelf)
         {
             if (Input.GetKeyDown(KeyCode.Escape))
+            {
                 CloseNotebook();
+            }
+
             return;
         }
 
@@ -64,7 +67,9 @@ public class NotebookTrigger : MonoBehaviour
         }
 
         if (interactionPrompt.activeSelf != canOpen)
+        {
             interactionPrompt.SetActive(canOpen);
+        }
     }
 
     private async void OpenNotebook()
@@ -138,11 +143,19 @@ public class NotebookTrigger : MonoBehaviour
         finally
         {
             if (playerMovement != null)
+            {
                 playerMovement.canMove = true;
+            }
+
             if (pauseMenu != null)
+            {
                 pauseMenu.enabled = pauseWasEnabled;
+            }
+
             if (clueBoard != null)
+            {
                 clueBoard.enabled = clueBoardWasEnabled;
+            }
         }
     }
 
@@ -173,6 +186,8 @@ public class NotebookTrigger : MonoBehaviour
     void OnDestroy()
     {
         if (rubbing != null)
+        {
             rubbing.Revealed -= ReadRevealedWriting;
+        }
     }
 }

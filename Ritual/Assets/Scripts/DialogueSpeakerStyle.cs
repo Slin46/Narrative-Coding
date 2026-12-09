@@ -6,10 +6,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-/// <summary>
-/// Adds Ritual's speaker styling to the existing Yarn presenters in every scene.
-/// Yarn still owns text, typewriting, input, choices and dialogue cancellation.
-/// </summary>
 [DisallowMultipleComponent]
 public sealed class DialogueSpeakerStyle : DialoguePresenterBase
 {
@@ -35,14 +31,20 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
     private static void StyleInitialScene()
     {
         for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
             StyleScene(SceneManager.GetSceneAt(i), LoadSceneMode.Additive);
+        }
     }
 
     private static void StyleScene(Scene scene, LoadSceneMode mode)
     {
         foreach (GameObject root in scene.GetRootGameObjects())
+        {
             foreach (DialogueRunner runner in root.GetComponentsInChildren<DialogueRunner>(true))
+            {
                 Install(runner);
+            }
+        }
     }
 
     public static void Install(DialogueRunner runner)
@@ -54,39 +56,72 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
             if (presenter is LinePresenter line && line.lineText != null && line.canvasGroup != null)
             {
                 var style = line.GetComponent<DialogueSpeakerStyle>();
-                if (style == null) style = line.gameObject.AddComponent<DialogueSpeakerStyle>();
+                if (style == null)
+                {
+                    style = line.gameObject.AddComponent<DialogueSpeakerStyle>();
+                }
+
                 style.Configure(line);
-                if (!presenters.Contains(style)) styles.Add(style);
+                if (!presenters.Contains(style))
+                {
+                    styles.Add(style);
+                }
             }
             else if (presenter is OptionsPresenter options)
             {
                 var style = options.GetComponent<DialogueOptionsStyle>();
-                if (style == null) style = options.gameObject.AddComponent<DialogueOptionsStyle>();
+                if (style == null)
+                {
+                    style = options.gameObject.AddComponent<DialogueOptionsStyle>();
+                }
+
                 style.Configure(options);
-                if (!presenters.Contains(style)) styles.Add(style);
+                if (!presenters.Contains(style))
+                {
+                    styles.Add(style);
+                }
             }
         }
 
-        // Set color and side before Yarn starts fading in the corresponding line.
         styles.AddRange(presenters);
         runner.DialoguePresenters = styles;
     }
 
     private void Configure(LinePresenter presenter)
     {
-        if (linePresenter != null) return;
+        if (linePresenter != null)
+        {
+            return;
+        }
+
         linePresenter = presenter;
         panel = (RectTransform)presenter.canvasGroup.transform;
         Canvas canvas = panel.GetComponentInParent<Canvas>();
-        // Above the camera HUD (0), below the pause/clue overlay (10).
-        if (canvas != null) canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, 5);
-        foreach (LayoutGroup layout in panel.GetComponents<LayoutGroup>()) layout.enabled = false;
-        foreach (ContentSizeFitter fitter in panel.GetComponents<ContentSizeFitter>()) fitter.enabled = false;
+
+        if (canvas != null)
+        {
+            canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, 5);
+        }
+
+        foreach (LayoutGroup layout in panel.GetComponents<LayoutGroup>())
+        {
+            layout.enabled = false;
+        }
+
+        foreach (ContentSizeFitter fitter in panel.GetComponents<ContentSizeFitter>())
+        {
+            fitter.enabled = false;
+        }
+
         PositionPanel(panel);
 
         background = StyleBackground(panel);
         nameBox = CreateNameBox(panel, presenter.lineText.font, out nameText);
-        if (presenter.characterNameText != null) presenter.characterNameText.gameObject.SetActive(false);
+        if (presenter.characterNameText != null)
+        {
+            presenter.characterNameText.gameObject.SetActive(false);
+        }
+
         presenter.characterNameText = nameText;
         presenter.characterNameContainer = nameBox.gameObject;
         presenter.showCharacterNameInLine = false;
@@ -98,13 +133,15 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
         Stretch(body.rectTransform, Vector2.zero, Vector2.one,
             new Vector2(38, 52), new Vector2(-38, -30));
 
-        // Restyle Yarn's existing button; its handler and onClick listeners stay untouched.
         Button next = panel.GetComponentInChildren<Button>(true);
         if (next != null)
         {
             var holder = next.transform.parent as RectTransform;
             if (holder != null && holder != panel)
+            {
                 Stretch(holder, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            }
+
             var rect = (RectTransform)next.transform;
             rect.anchorMin = rect.anchorMax = new Vector2(1, 0);
             rect.pivot = new Vector2(1, 0);
@@ -123,7 +160,7 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
 
         ApplySpeaker("Lin");
         presenter.canvasGroup.alpha = 0;
-        // The transparent line panel must not intercept clicks on other game UI.
+
         presenter.canvasGroup.blocksRaycasts = false;
     }
 
@@ -146,8 +183,16 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
 
     private void LateUpdate()
     {
-        if (panel == null) return;
-        if (!Mathf.Approximately(measuredWidth, panel.rect.width)) ResizeForText();
+        if (panel == null)
+        {
+            return;
+        }
+
+        if (!Mathf.Approximately(measuredWidth, panel.rect.width))
+        {
+            ResizeForText();
+        }
+
         linePresenter.canvasGroup.blocksRaycasts = linePresenter.canvasGroup.alpha > 0.01f;
     }
 
@@ -167,8 +212,6 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
 
     public static Color PanelColorFor(string speaker)
     {
-        // Tint toward white to keep the speaker's hue while separating the
-        // lighter dialogue surface from the darker, solid name box.
         Color color = Color.Lerp(AccentFor(speaker), Color.white, 0.62f);
         color.a = 0.5f;
         return color;
@@ -181,28 +224,44 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
     {
         switch (speaker?.Trim().ToLowerInvariant())
         {
-            case "lin": return Hex("83704F");
-            case "kai": return Hex("637777");
-            case "girl": return Hex("707B65");
+            case "lin":
+                return Hex("83704F");
+            case "kai":
+                return Hex("637777");
+            case "girl":
+                return Hex("707B65");
             case "lady":
             case "old lady":
-            case "host": return Hex("8B705E");
-            case "butcher": return Hex("88645D");
-            case "entity": return Hex("796A80");
+            case "host":
+                return Hex("8B705E");
+            case "butcher":
+                return Hex("88645D");
+            case "entity":
+                return Hex("796A80");
             case "villager":
             case "villager 1":
-            case "villager, above": return Hex("7F785F");
-            case "villager 2": return Hex("807268");
-            case "caller": return Hex("6D7771");
-            case "loudspeaker": return Hex("777A6A");
-            case "another voice": return Hex("7A6F68");
+            case "villager, above":
+                return Hex("7F785F");
+            case "villager 2":
+                return Hex("807268");
+            case "caller":
+                return Hex("6D7771");
+            case "loudspeaker":
+                return Hex("777A6A");
+            case "another voice":
+                return Hex("7A6F68");
             case "narrator":
             case null:
-            case "": return Hex("787269");
+            case "":
+                return Hex("787269");
             default:
-                // Stable, restrained hues for any new Yarn speaker names.
+
                 uint hash = 2166136261;
-                foreach (char c in speaker.Trim().ToLowerInvariant()) hash = (hash ^ c) * 16777619;
+                foreach (char c in speaker.Trim().ToLowerInvariant())
+                {
+                    hash = (hash ^ c) * 16777619;
+                }
+
                 return Color.HSVToRGB((hash % 360) / 360f, 0.18f, 0.49f);
         }
     }
@@ -220,16 +279,23 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
     {
         Transform existing = root.Find("Background");
         Image image = existing != null ? existing.GetComponent<Image>() : null;
-        if (image == null) image = CreateImage("Background", root, PanelColorFor("Lin"));
+        if (image == null)
+        {
+            image = CreateImage("Background", root, PanelColorFor("Lin"));
+        }
+
         image.sprite = null;
         image.type = Image.Type.Simple;
         image.color = PanelColorFor("Lin");
         image.raycastTarget = false;
         image.transform.SetAsFirstSibling();
         Stretch(image.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        // Shadow/outline meshes duplicate the filled rectangle underneath it,
-        // making a nominal 50% alpha background much more opaque.
-        foreach (Shadow effect in image.GetComponents<Shadow>()) effect.enabled = false;
+
+        foreach (Shadow effect in image.GetComponents<Shadow>())
+        {
+            effect.enabled = false;
+        }
+
         return image;
     }
 
@@ -250,16 +316,20 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
     {
         bool hasName = !string.IsNullOrWhiteSpace(speaker);
         box.gameObject.SetActive(hasName);
-        if (!hasName) return;
+        if (!hasName)
+        {
+            return;
+        }
+
         label.text = speaker;
-        // The small name box is opaque; only the separate dialogue background is translucent.
+
         box.color = AccentFor(speaker);
         bool narrator = string.Equals(speaker.Trim(), "Narrator", StringComparison.OrdinalIgnoreCase);
         float side = narrator ? 0.5f : IsPlayer(speaker) ? 0 : 1;
         RectTransform rect = box.rectTransform;
         rect.anchorMin = rect.anchorMax = new Vector2(side, 1);
         rect.pivot = new Vector2(side, 0);
-        // Sit across the top edge like a tab, rather than entirely above the panel.
+
         rect.anchoredPosition = new Vector2(side == 0 ? 24 : side == 1 ? -24 : 0, -18);
         rect.sizeDelta = new Vector2(Mathf.Max(174, label.GetPreferredValues(speaker).x + 52), 44);
     }

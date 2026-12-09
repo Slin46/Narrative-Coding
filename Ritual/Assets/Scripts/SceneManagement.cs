@@ -66,14 +66,13 @@ public class SceneManagerScript : MonoBehaviour
     public void NewGame()
     {
         ResetProgress();
-        //press new game button will load build index 1
+
         int currentScene = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene("ContentWarning");
     }
 
     public void QuitGame()
     {
-        //press quit button will close game 
         Application.Quit();
         Debug.Log("Application Closing...");
     }
@@ -81,9 +80,16 @@ public class SceneManagerScript : MonoBehaviour
     {
         if (exitDoor != null)
         {
-            if (!exitDoor.canEnter) return;
+            if (!exitDoor.canEnter)
+            {
+                return;
+            }
+
             if (SceneManager.GetActiveScene().name != "Office")
+            {
                 GameAudio.PlayEffect(SceneManager.GetActiveScene().name == "GuestHouse" && exitDoor.destinationSceneName == "GuestRoom" ? "Stairs" : "Door");
+            }
+
             SceneManager.LoadScene(exitDoor.destinationSceneName);
             return;
         }
@@ -100,7 +106,6 @@ public class SceneManagerScript : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
-        //press return to main menu button will load main menu scene and pause audio and set time scale to 1
         Time.timeScale = 1f;
         AudioListener.pause = false;
         SceneManager.LoadScene(0);

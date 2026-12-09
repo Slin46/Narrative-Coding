@@ -75,12 +75,19 @@ public class AltarPhotoTrigger : MonoBehaviour
             playerFollow.enabled = false;
             cameraBrain.enabled = true;
             await YarnTask.WaitUntil(() => cameraBrain == null || cameraBrain.ActiveVirtualCamera == playerCamera);
-            if (this == null) return;
+            if (this == null)
+            {
+                return;
+            }
+
             playerSprite.enabled = false;
             cameraRig.cam_move("item");
             await YarnTask.WaitUntil(() => cameraBrain == null ||
                 (cameraBrain.ActiveVirtualCamera == cameraRig.item_cCam && !cameraBrain.IsBlending));
-            if (this == null) return;
+            if (this == null)
+            {
+                return;
+            }
 
             await dialogueRunner.StartDialogue("ManagerAltar");
             await dialogueRunner.DialogueTask;

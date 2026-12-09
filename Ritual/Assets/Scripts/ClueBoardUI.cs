@@ -84,7 +84,10 @@ public class ClueBoardUI : MonoBehaviour
 
     private void ToggleBoard()
     {
-        if (!enabled) return;
+        if (!enabled)
+        {
+            return;
+        }
 
         if (boardPanel.activeSelf)
         {

@@ -15,7 +15,12 @@ Shader "Ritual/Temple Altar Vision"
     }
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
+        Tags
+        {
+            "Queue" = "Transparent"
+            "RenderType" = "Transparent"
+            "RenderPipeline" = "UniversalPipeline"
+        }
         Cull Off
         ZWrite Off
         ZTest [unity_GUIZTestMode]
@@ -31,15 +36,15 @@ Shader "Ritual/Temple Altar Vision"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
-                float _SceneMode;
-                float _Amount;
-                float _Blackout;
-                float _Elapsed;
-                float _PhotoAspect;
-                float4 _RingAngles;
-                float4 _RingRadii;
-                float _ActiveRing;
-                float _RingProgress;
+            float _SceneMode;
+            float _Amount;
+            float _Blackout;
+            float _Elapsed;
+            float _PhotoAspect;
+            float4 _RingAngles;
+            float4 _RingRadii;
+            float _ActiveRing;
+            float _RingProgress;
             CBUFFER_END
 
             struct VertexInput
@@ -70,7 +75,7 @@ Shader "Ritual/Temple Altar Vision"
                 if (_SceneMode > 0.5)
                 {
                     float2 ripple = float2(sin(offset.y * 29.0 + _Elapsed * 6.0),
-                                          cos(offset.x * 22.0 - _Elapsed * 4.0));
+                    cos(offset.x * 22.0 - _Elapsed * 4.0));
                     float2 sampleUv = saturate(input.uv + _Amount * (offset * radius * 0.22 + ripple * 0.033));
                     half3 scene = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, sampleUv).rgb;
                     float vignette = 1.0 - _Amount * smoothstep(0.20, 0.68, radius) * 0.65;
@@ -82,7 +87,7 @@ Shader "Ritual/Temple Altar Vision"
                 float sine, cosine;
                 sincos(angle, sine, cosine);
                 float2 untwisted = float2(cosine * offset.x - sine * offset.y,
-                                          sine * offset.x + cosine * offset.y);
+                sine * offset.x + cosine * offset.y);
                 float2 imageUv = 0.5 + untwisted / float2(_PhotoAspect, 1.0);
                 half3 photo = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, imageUv).rgb;
                 float flicker = 1.0 + abs(angle) * 0.035 * sin(_Elapsed * 9.0);

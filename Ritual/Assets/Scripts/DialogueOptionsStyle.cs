@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-/// <summary>Styles Yarn's existing choice pool without changing choice selection.</summary>
 [DisallowMultipleComponent]
 public sealed class DialogueOptionsStyle : DialoguePresenterBase
 {
@@ -26,7 +25,11 @@ public sealed class DialogueOptionsStyle : DialoguePresenterBase
 
     public void Configure(OptionsPresenter presenter)
     {
-        if (optionsPresenter != null) return;
+        if (optionsPresenter != null)
+        {
+            return;
+        }
+
         optionsPresenter = presenter;
         group = presenter.GetComponent<CanvasGroup>();
         var panel = (RectTransform)presenter.transform;
@@ -44,7 +47,11 @@ public sealed class DialogueOptionsStyle : DialoguePresenterBase
         }
 
         Transform last = presenter.transform.Find("Last Line");
-        if (last != null) lastLine = last.GetComponent<TMP_Text>();
+        if (last != null)
+        {
+            lastLine = last.GetComponent<TMP_Text>();
+        }
+
         TMP_FontAsset font = lastLine != null ? lastLine.font : TMP_Settings.defaultFontAsset;
         speakerBox = DialogueSpeakerStyle.CreateNameBox(panel, font, out speakerLabel);
         if (lastLine != null)
@@ -75,16 +82,18 @@ public sealed class DialogueOptionsStyle : DialoguePresenterBase
 
     private void ShowChoiceSpeaker()
     {
-        // Choices always belong to the player. Keep any preceding NPC line attributed.
         DialogueSpeakerStyle.SetNameBox(speakerBox, speakerLabel, "Lin");
     }
 
     private void LateUpdate()
     {
-        if (group == null || group.alpha <= 0) return;
+        if (group == null || group.alpha <= 0)
+        {
+            return;
+        }
+
         if (lastLine != null && lastLine.gameObject.activeSelf && choicePrompt != null && lastLine.text != choicePrompt)
         {
-            // Yarn's stock last-line view omits the name, which would misattribute an NPC prompt to Lin.
             lastLine.text = choicePrompt;
         }
 
@@ -95,14 +104,21 @@ public sealed class DialogueOptionsStyle : DialoguePresenterBase
             if (!appearances.TryGetValue(item, out ChoiceAppearance appearance))
             {
                 TMP_Text text = item.GetComponentInChildren<TMP_Text>(true);
-                if (text == null) continue;
+                if (text == null)
+                {
+                    continue;
+                }
+
                 DialogueSpeakerStyle.StyleText(text, 32);
                 text.margin = new Vector4(42, 10, 18, 10);
                 var layout = item.GetComponent<LayoutElement>();
-                if (layout == null) layout = item.gameObject.AddComponent<LayoutElement>();
+                if (layout == null)
+                {
+                    layout = item.gameObject.AddComponent<LayoutElement>();
+                }
+
                 layout.minHeight = 62;
-                // The stock OptionItem puts TMP on its root. A child image would
-                // paint OVER that text; an ignored layout sibling goes behind it.
+
                 Image background = DialogueSpeakerStyle.CreateImage("Choice highlight", item.transform.parent, Color.clear);
                 background.transform.SetSiblingIndex(item.transform.GetSiblingIndex());
                 Transform indicator = item.transform.Find("Selection Indicator");
@@ -126,7 +142,11 @@ public sealed class DialogueOptionsStyle : DialoguePresenterBase
             highlight.sizeDelta = source.sizeDelta;
             appearance.background.gameObject.SetActive(true);
             Color textColor = DialogueSpeakerStyle.TextColor;
-            if (!available) textColor.a = 0.5f;
+            if (!available)
+            {
+                textColor.a = 0.5f;
+            }
+
             appearance.text.color = textColor;
             if (appearance.indicator != null)
             {
@@ -139,7 +159,11 @@ public sealed class DialogueOptionsStyle : DialoguePresenterBase
         }
 
         foreach (var pair in appearances)
+        {
             if (pair.Key == null || !pair.Key.gameObject.activeInHierarchy)
+            {
                 pair.Value.background.gameObject.SetActive(false);
+            }
+        }
     }
 }

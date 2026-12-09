@@ -102,7 +102,10 @@ public class FridgePhotoInteraction : MonoBehaviour
         {
             await dialogueRunner.StartDialogue(conversation);
             await dialogueRunner.DialogueTask;
-            if (this == null) return;
+            if (this == null)
+            {
+                return;
+            }
 
             waitingForPhoto = true;
             cameraButton.interactable = true;

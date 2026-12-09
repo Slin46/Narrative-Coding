@@ -65,11 +65,15 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
             (butcherConversation != null && !butcherConversation.Finished) ||
             (waitForFridgePhoto && !ClueBoardUI.thirteenthClueUnlocked) ||
             (puzzle != null && puzzle.Collected))
+        {
             return;
+        }
 
         if (!other.CompareTag("Player") || !other.TryGetComponent(out PlayerMovement movement) ||
             !movement.canMove)
+        {
             return;
+        }
 
         if (panel == null)
         {
@@ -85,13 +89,30 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         player = movement;
         player.canMove = false;
         if (other.attachedRigidbody != null)
+        {
             other.attachedRigidbody.linearVelocity = Vector2.zero;
+        }
+
         pauseMenu = FindFirstObjectByType<PauseMenuController>();
         clueBoard = FindFirstObjectByType<ClueBoardUI>();
-        if (pauseMenu != null && pauseMenu.enabled) pauseMenu.enabled = false;
-        else pauseMenu = null;
-        if (clueBoard != null && clueBoard.enabled) clueBoard.enabled = false;
-        else clueBoard = null;
+        if (pauseMenu != null && pauseMenu.enabled)
+        {
+            pauseMenu.enabled = false;
+        }
+        else
+        {
+            pauseMenu = null;
+        }
+
+        if (clueBoard != null && clueBoard.enabled)
+        {
+            clueBoard.enabled = false;
+        }
+        else
+        {
+            clueBoard = null;
+        }
+
         buttonStates = new bool[hudButtons.Length];
         for (int i = 0; i < hudButtons.Length; i++)
         {
@@ -141,7 +162,9 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other == openedFor)
+        {
             openedFor = null;
+        }
     }
 
     private void ClosePanel()
@@ -213,12 +236,27 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         }
 
         controlsLocked = false;
-        if (player != null) player.canMove = true;
-        if (pauseMenu != null) pauseMenu.enabled = true;
-        if (clueBoard != null) clueBoard.enabled = true;
+        if (player != null)
+        {
+            player.canMove = true;
+        }
+
+        if (pauseMenu != null)
+        {
+            pauseMenu.enabled = true;
+        }
+
+        if (clueBoard != null)
+        {
+            clueBoard.enabled = true;
+        }
+
         for (int i = 0; i < hudButtons.Length; i++)
         {
-            if (hudButtons[i] != null) hudButtons[i].interactable = buttonStates[i];
+            if (hudButtons[i] != null)
+            {
+                hudButtons[i].interactable = buttonStates[i];
+            }
         }
     }
 
@@ -255,10 +293,16 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         if (readingNotebook)
         {
             readingNotebook = false;
-            if (notebookPanel != null) notebookPanel.SetActive(false);
+            if (notebookPanel != null)
+            {
+                notebookPanel.SetActive(false);
+            }
         }
         if (panel != null && panel.gameObject.activeSelf)
+        {
             ClosePanel();
+        }
+
         RestoreControls();
         openedFor = null;
     }

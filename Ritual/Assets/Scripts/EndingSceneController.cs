@@ -23,7 +23,6 @@ public class EndingSceneController : MonoBehaviour
 
     private IEnumerator Start()
     {
-        // Hide the persistent prompt after any clue board has initialized in Awake.
         ClueNotification.Hide();
 
         if (secondEndingImage != null)
@@ -38,7 +37,9 @@ public class EndingSceneController : MonoBehaviour
         }
 
         if (kaiIntro != null)
+        {
             yield return kaiIntro.Play();
+        }
 
         PlayEndingDialogue();
     }

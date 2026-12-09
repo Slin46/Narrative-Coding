@@ -29,7 +29,9 @@ public sealed class BuddhaHeadFollow : MonoBehaviour
         previousOffset = offset;
 
         if (Time.time < followAfter)
+        {
             return;
+        }
 
         float distance = Mathf.Abs(offset);
         head.sprite = distance < .25f ? front : distance > 2.5f ? profile : offset < 0 ? left : right;

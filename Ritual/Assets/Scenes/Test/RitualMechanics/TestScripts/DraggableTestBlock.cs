@@ -17,7 +17,11 @@ namespace Ritual.Tests
         }
         public void OnBeginDrag(PointerEventData data)
         {
-            if (owner.Blocked || data.button != PointerEventData.InputButton.Left) return;
+            if (owner.Blocked || data.button != PointerEventData.InputButton.Left)
+            {
+                return;
+            }
+
             RectTransformUtility.ScreenPointToLocalPointInRectangle(board, data.position, data.pressEventCamera, out var local);
             offset = rect.anchoredPosition - local;
             dragging = true;
@@ -25,7 +29,11 @@ namespace Ritual.Tests
         }
         public void OnDrag(PointerEventData data)
         {
-            if (!dragging || owner.Blocked || data.button != PointerEventData.InputButton.Left) return;
+            if (!dragging || owner.Blocked || data.button != PointerEventData.InputButton.Left)
+            {
+                return;
+            }
+
             RectTransformUtility.ScreenPointToLocalPointInRectangle(board, data.position, data.pressEventCamera, out var local);
             var position = local + offset;
             Rect bounds = StackSearchTest.RotatedBounds(rect);
@@ -36,14 +44,22 @@ namespace Ritual.Tests
         }
         public void OnEndDrag(PointerEventData data)
         {
-            if (!dragging) return;
+            if (!dragging)
+            {
+                return;
+            }
+
             dragging = false;
             owner.EndDrag(rect);
         }
 
         private void OnDisable()
         {
-            if (!dragging) return;
+            if (!dragging)
+            {
+                return;
+            }
+
             dragging = false;
             owner.EndDrag(rect);
         }

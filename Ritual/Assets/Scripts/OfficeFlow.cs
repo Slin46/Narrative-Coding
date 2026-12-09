@@ -63,7 +63,10 @@ public sealed class OfficeFlow : MonoBehaviour
             await runner.DialogueTask;
         }
 
-        if (this == null) return;
+        if (this == null)
+        {
+            return;
+        }
 
         opening.gameObject.SetActive(false);
         emailLinkCollider = emailImageLink.GetComponent<Collider2D>();
@@ -71,7 +74,10 @@ public sealed class OfficeFlow : MonoBehaviour
         {
             var box = emailImageLink.gameObject.AddComponent<BoxCollider2D>();
             if (emailImageLink.sprite != null)
+            {
                 box.size = emailImageLink.sprite.bounds.size;
+            }
+
             emailLinkCollider = box;
         }
 
@@ -90,11 +96,15 @@ public sealed class OfficeFlow : MonoBehaviour
         }
 
         if (!mailUnlocked || puzzleOpened || transitioning || !Input.GetMouseButtonDown(0))
+        {
             return;
+        }
 
         Camera camera = Camera.main;
         if (camera == null || emailLinkCollider == null || !emailLinkCollider.enabled)
+        {
             return;
+        }
 
         Vector2 mouseWorld = camera.ScreenToWorldPoint(Input.mousePosition);
         if (emailLinkCollider.OverlapPoint(mouseWorld))
@@ -129,7 +139,6 @@ public sealed class OfficeFlow : MonoBehaviour
         var backing = CreateArtwork("officeP2", canvas.transform, puzzleBackingArt, Vector2.zero, ArtworkSize);
         var board = CreateArtwork("officeP1", backing.rectTransform, puzzleBoardArt, Vector2.zero, ArtworkSize);
 
-        // The light square in officeP1 is about 799 pixels wide in the 1920 x 1080 artwork.
         var boardCenter = new Vector2(-.5f, -3.5f);
         float imageScale = Mathf.Min(774f / villageImage.width, 704f / villageImage.height);
         var imageSize = new Vector2(villageImage.width, villageImage.height) * imageScale;
@@ -182,7 +191,11 @@ public sealed class OfficeFlow : MonoBehaviour
 
     private void ShuffleTiles()
     {
-        for (int i = 0; i < TileCount; i++) tileOrder[i] = i;
+        for (int i = 0; i < TileCount; i++)
+        {
+            tileOrder[i] = i;
+        }
+
         for (int i = 0; i < 32; i++)
         {
             int first = Random.Range(0, TileCount);
@@ -201,7 +214,10 @@ public sealed class OfficeFlow : MonoBehaviour
 
     private void SelectTile(int index)
     {
-        if (puzzleSolved || transitioning) return;
+        if (puzzleSolved || transitioning)
+        {
+            return;
+        }
 
         if (selectedTile < 0)
         {
@@ -230,7 +246,13 @@ public sealed class OfficeFlow : MonoBehaviour
     private bool IsSolved()
     {
         for (int i = 0; i < TileCount; i++)
-            if (tileOrder[i] != i) return false;
+        {
+            if (tileOrder[i] != i)
+            {
+                return false;
+            }
+        }
+
         return true;
     }
 
@@ -252,7 +274,6 @@ public sealed class OfficeFlow : MonoBehaviour
         puzzleHint.gameObject.SetActive(false);
         restoredPicture.gameObject.SetActive(true);
 
-        // The Office dialogue canvas is sorted at 10. Keep the restored photo behind it.
         canvas.sortingOrder = 5;
         var runner = employeeId.dialogueRunner;
         if (runner != null && runner.YarnProject != null && runner.Dialogue.NodeExists(PuzzleSolvedNode))
@@ -266,7 +287,9 @@ public sealed class OfficeFlow : MonoBehaviour
         }
 
         if (this != null)
+        {
             StartCoroutine(PlayLightningFlash());
+        }
     }
 
     private IEnumerator PlayLightningFlash()
@@ -335,4 +358,3 @@ public sealed class OfficeFlow : MonoBehaviour
         return rect;
     }
 }
-

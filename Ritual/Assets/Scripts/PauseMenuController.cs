@@ -3,9 +3,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
-/// Controls the pause controls authored beneath a scene Canvas.
-/// </summary>
 public sealed class PauseMenuController : MonoBehaviour
 {
     [Header("Canvas References")]
@@ -45,8 +42,14 @@ public sealed class PauseMenuController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (isPaused) ResumeGame();
-            else PauseGame();
+            if (isPaused)
+            {
+                ResumeGame();
+            }
+            else
+            {
+                PauseGame();
+            }
         }
     }
 
@@ -57,7 +60,10 @@ public sealed class PauseMenuController : MonoBehaviour
 
     public void PauseGame()
     {
-        if (isPaused) return;
+        if (isPaused)
+        {
+            return;
+        }
 
         ClueBoardUI clueBoard = FindFirstObjectByType<ClueBoardUI>();
         if (clueBoard != null && clueBoard.IsOpen)
@@ -76,7 +82,10 @@ public sealed class PauseMenuController : MonoBehaviour
 
     public void TogglePause()
     {
-        if (!enabled) return;
+        if (!enabled)
+        {
+            return;
+        }
 
         if (isPaused)
         {
@@ -90,12 +99,18 @@ public sealed class PauseMenuController : MonoBehaviour
 
     public void ResumeGame()
     {
-        if (!isPaused) return;
+        if (!isPaused)
+        {
+            return;
+        }
 
         isPaused = false;
         Time.timeScale = 1f;
         AudioListener.pause = audioWasPaused;
-        if (pausePanel != null) pausePanel.SetActive(false);
+        if (pausePanel != null)
+        {
+            pausePanel.SetActive(false);
+        }
     }
 
     public void SaveGame()
@@ -114,8 +129,14 @@ public sealed class PauseMenuController : MonoBehaviour
     public void ReturnToMainMenu()
     {
         ResumeGame();
-        if (sceneManager != null) sceneManager.ReturnToMainMenu();
-        else SceneManager.LoadScene("StartScene");
+        if (sceneManager != null)
+        {
+            sceneManager.ReturnToMainMenu();
+        }
+        else
+        {
+            SceneManager.LoadScene("StartScene");
+        }
     }
 
     public void QuitGame()
@@ -126,6 +147,9 @@ public sealed class PauseMenuController : MonoBehaviour
 
     private void SetSaveStatus(string message)
     {
-        if (saveStatusText != null) saveStatusText.text = message;
+        if (saveStatusText != null)
+        {
+            saveStatusText.text = message;
+        }
     }
 }

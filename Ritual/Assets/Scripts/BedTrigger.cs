@@ -41,13 +41,17 @@ public class BedTrigger : MonoBehaviour
     void OnTriggerStay2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
+        {
             nearbyPlayer = other.GetComponent<PlayerMovement>();
+        }
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.GetComponent<PlayerMovement>() == nearbyPlayer)
+        {
             nearbyPlayer = null;
+        }
     }
 
     void Update()
@@ -56,14 +60,18 @@ public class BedTrigger : MonoBehaviour
             Time.timeScale > 0f && !dialogueRunner.IsDialogueRunning;
         sleepPrompt.SetActive(available);
         if (available && Input.GetKeyDown(KeyCode.W))
+        {
             Sleep();
+        }
     }
 
     public async void Sleep()
     {
         if (!canSleep || sleeping || nearbyPlayer == null || !nearbyPlayer.canMove ||
             Time.timeScale == 0f || dialogueRunner.IsDialogueRunning)
+        {
             return;
+        }
 
         sleeping = true;
         sleepPrompt.SetActive(false);
@@ -88,11 +96,19 @@ public class BedTrigger : MonoBehaviour
             await dialogueRunner.StartDialogue("GuestRoomNight");
             await dialogueRunner.DialogueTask;
             await FadeNight(1f, 0f);
-            if (this == null) return;
+            if (this == null)
+            {
+                return;
+            }
+
             nextMorningPanel.SetActive(false);
             await dialogueRunner.StartDialogue("GuestRoomMorning");
             await dialogueRunner.DialogueTask;
-            if (this == null) return;
+            if (this == null)
+            {
+                return;
+            }
+
             canSleep = false;
             hasSlept = true;
             VillageOpening.hasVisited = true;
@@ -107,7 +123,10 @@ public class BedTrigger : MonoBehaviour
                 pauseMenu.enabled = pauseEnabled;
                 board.enabled = boardEnabled;
                 for (int i = 0; i < hudButtons.Length; i++)
+                {
                     hudButtons[i].interactable = buttonStates[i];
+                }
+
                 sleeping = false;
             }
         }

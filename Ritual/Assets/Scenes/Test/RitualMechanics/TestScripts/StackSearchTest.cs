@@ -18,8 +18,16 @@ namespace Ritual.Tests
         private RectTransform fallingBlood;
         private Material floorFinish;
         private Material bodyPartFinish;
-        public bool Collected { get; private set; }
-        public int CoveringCount { get; private set; }
+        public bool Collected
+        {
+            get;
+            private set;
+        }
+        public int CoveringCount
+        {
+            get;
+            private set;
+        }
         public RectTransform ItemAt(int index) => objects[index];
         public RectTransform KeyRect => key;
         public bool inputLocked;
@@ -36,7 +44,7 @@ namespace Ritual.Tests
             keyButton = ui.Button(board, "KEY", 540, 185, 120, 65, Collect);
             key = keyButton.GetComponent<RectTransform>();
             keyButton.image.color = new Color(1, .78f, .2f);
-            Color[] colors = { new Color(.35f,.42f,.53f), new Color(.64f,.38f,.28f), new Color(.32f,.52f,.43f), new Color(.55f,.4f,.61f), new Color(.4f,.54f,.64f) };
+            Color[] colors = { new Color(.35f, .42f, .53f), new Color(.64f, .38f, .28f), new Color(.32f, .52f, .43f), new Color(.55f, .4f, .61f), new Color(.4f, .54f, .64f) };
             objects = new RectTransform[colors.Length];
             originalPositions = new Vector2[objects.Length];
             for (int i = 0; i < objects.Length; i++)
@@ -45,9 +53,12 @@ namespace Ritual.Tests
                 ui.Label(rect, "BLOCK " + (i + 1) + " / DRAG", 16, 18, 300, 40, 22);
                 RegisterDraggable(i, rect);
             }
-            
+
             if (showReset)
+            {
                 ui.Button(ui.Root, "Reset stack", 1030, 77, 205, 44, ResetPuzzle);
+            }
+
             ResetPuzzle();
         }
 
@@ -77,7 +88,6 @@ namespace Ritual.Tests
             keyButton.transition = Selectable.Transition.None;
             keyButton.onClick.AddListener(Collect);
 
-            // Center, width and angle, in the order of the Body Parts array on the scene trigger.
             Vector4[] layout =
             {
                 new Vector4(878, 266, 113, -23), new Vector4(1000, 275, 119, 21),
@@ -97,7 +107,11 @@ namespace Ritual.Tests
                 rect.anchoredPosition = new Vector2(placement.x, -placement.y);
                 rect.localRotation = Quaternion.Euler(0f, 0f, placement.w);
                 var partImage = rect.GetComponent<Image>();
-                if (bodyPartFinish != null) partImage.material = bodyPartFinish;
+                if (bodyPartFinish != null)
+                {
+                    partImage.material = bodyPartFinish;
+                }
+
                 partImage.color = new Color(.89f, .85f, .83f);
                 var shadow = rect.gameObject.AddComponent<Shadow>();
                 shadow.effectColor = new Color(.13f, .035f, .025f, .78f);
@@ -130,15 +144,26 @@ namespace Ritual.Tests
 
         public void MoveDraggedPart(RectTransform part)
         {
-            if (bloodTrail != null) bloodTrail.ExtendStroke(CutPosition(part));
+            if (bloodTrail != null)
+            {
+                bloodTrail.ExtendStroke(CutPosition(part));
+            }
+
             Refresh();
         }
 
         public void EndDrag(RectTransform part)
         {
             if (bucketRim != null && part.GetSiblingIndex() > bucketRim.GetSiblingIndex())
+            {
                 part.SetSiblingIndex(bucketRim.GetSiblingIndex());
-            if (bloodTrail != null) bloodTrail.EndStroke();
+            }
+
+            if (bloodTrail != null)
+            {
+                bloodTrail.EndStroke();
+            }
+
             Refresh();
         }
 
@@ -164,7 +189,10 @@ namespace Ritual.Tests
         {
             Rect bounds = RotatedBounds(item);
             bounds.position += item.anchoredPosition;
-            if (!bounds.Overlaps(keyBounds)) return false;
+            if (!bounds.Overlaps(keyBounds))
+            {
+                return false;
+            }
 
             Vector2 horizontal = item.localRotation * Vector3.right;
             var vertical = new Vector2(-horizontal.y, horizontal.x);
@@ -202,25 +230,47 @@ namespace Ritual.Tests
                 objects[i].anchoredPosition = originalPositions[i];
                 objects[i].SetAsLastSibling();
             }
-            if (bucketRim != null) bucketRim.SetAsLastSibling();
-            if (bloodTrail != null) bloodTrail.Clear();
-            if (fallingBlood != null) fallingBlood.SetAsLastSibling();
+            if (bucketRim != null)
+            {
+                bucketRim.SetAsLastSibling();
+            }
+
+            if (bloodTrail != null)
+            {
+                bloodTrail.Clear();
+            }
+
+            if (fallingBlood != null)
+            {
+                fallingBlood.SetAsLastSibling();
+            }
+
             Refresh();
         }
         public void Refresh()
         {
-            if (Collected) return;
+            if (Collected)
+            {
+                return;
+            }
+
             var keyBounds = new Rect(key.anchoredPosition.x, key.anchoredPosition.y - key.sizeDelta.y, key.sizeDelta.x, key.sizeDelta.y);
             CoveringCount = 0;
             foreach (var item in objects)
             {
-                if (CoversKey(item, keyBounds)) CoveringCount++;
+                if (CoversKey(item, keyBounds))
+                {
+                    CoveringCount++;
+                }
             }
             keyButton.interactable = CoveringCount == 0 && !Blocked;
             if (searchingForWallet)
             {
                 Transform hint = host.Status.transform.parent.Find("Search Hint Background");
-                if (hint != null) hint.gameObject.SetActive(!inputLocked);
+                if (hint != null)
+                {
+                    hint.gameObject.SetActive(!inputLocked);
+                }
             }
             if (searchingForWallet && inputLocked)
             {
@@ -237,16 +287,28 @@ namespace Ritual.Tests
         }
         public void Collect()
         {
-            if (Blocked || Collected || CoveringCount != 0) return;
-            Collected = true; key.gameObject.SetActive(false);
+            if (Blocked || Collected || CoveringCount != 0)
+            {
+                return;
+            }
+
+            Collected = true;
+            key.gameObject.SetActive(false);
             host.Status.text = searchingForWallet ? "Wallet found." : showTestInventory ? "SUCCESS / Key collected into your test inventory." : "Key found.";
             onCollected?.Invoke();
         }
 
         private void OnDestroy()
         {
-            if (floorFinish != null) Destroy(floorFinish);
-            if (bodyPartFinish != null) Destroy(bodyPartFinish);
+            if (floorFinish != null)
+            {
+                Destroy(floorFinish);
+            }
+
+            if (bodyPartFinish != null)
+            {
+                Destroy(bodyPartFinish);
+            }
         }
     }
 }

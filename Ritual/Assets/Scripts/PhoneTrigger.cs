@@ -126,7 +126,9 @@ public class PhoneTrigger : MonoBehaviour
     async void OpenPanel()
     {
         if (isOpening || messagePlaying || dialogueRunner.IsDialogueRunning)
+        {
             return;
+        }
 
         bool firstAnswer = !phoneAnswered;
         isOpening = true;
@@ -136,7 +138,11 @@ public class PhoneTrigger : MonoBehaviour
         interactPrompt.SetActive(false);
         morsePanel.gameObject.SetActive(true);
         CanvasGroup group = morsePanel.UI.Root.GetComponent<CanvasGroup>();
-        if (group == null) group = morsePanel.UI.Root.gameObject.AddComponent<CanvasGroup>();
+        if (group == null)
+        {
+            group = morsePanel.UI.Root.gameObject.AddComponent<CanvasGroup>();
+        }
+
         group.interactable = false;
         try
         {
@@ -164,7 +170,11 @@ public class PhoneTrigger : MonoBehaviour
         {
             await dialogueRunner.StartDialogue(conversation);
             await dialogueRunner.DialogueTask;
-            if (this == null) return;
+            if (this == null)
+            {
+                return;
+            }
+
             clueBoard.UnlockSeventhClue();
             exitDoor.CanEnter();
         }
@@ -189,13 +199,20 @@ public class PhoneTrigger : MonoBehaviour
         }
         finally
         {
-            if (this != null) RestoreControls();
+            if (this != null)
+            {
+                RestoreControls();
+            }
         }
     }
 
     void LockControls()
     {
-        if (controlsLocked) return;
+        if (controlsLocked)
+        {
+            return;
+        }
+
         controlsLocked = true;
         playerMovement.canMove = false;
         playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
@@ -211,12 +228,18 @@ public class PhoneTrigger : MonoBehaviour
 
     void RestoreControls()
     {
-        if (!controlsLocked) return;
+        if (!controlsLocked)
+        {
+            return;
+        }
+
         controlsLocked = false;
         playerMovement.canMove = true;
         pauseMenu.enabled = true;
         clueBoard.enabled = true;
         for (int i = 0; i < hudButtons.Length; i++)
+        {
             hudButtons[i].interactable = buttonStates[i];
+        }
     }
 }

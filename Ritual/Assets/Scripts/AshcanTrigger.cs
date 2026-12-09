@@ -36,7 +36,10 @@ public sealed class AshcanTrigger : MonoBehaviour
             return;
         }
         if (!panel.TryGetComponent<GraphicRaycaster>(out _))
+        {
             panel.gameObject.AddComponent<GraphicRaycaster>();
+        }
+
         background.raycastTarget = true;
         BuildInspection();
     }
@@ -46,36 +49,56 @@ public sealed class AshcanTrigger : MonoBehaviour
         if (!isActiveAndEnabled || player != null || hasShown || other == dismissedCollider ||
             !other.CompareTag("Player") ||
             !other.TryGetComponent(out PlayerMovement movement) || !movement.canMove)
+        {
             return;
+        }
 
         player = movement;
         activeCollider = other;
         player.canMove = false;
         if (other.attachedRigidbody != null)
+        {
             other.attachedRigidbody.linearVelocity = Vector2.zero;
+        }
+
         pauseMenu = FindAnyObjectByType<PauseMenuController>();
         if (pauseMenu != null && pauseMenu.enabled)
+        {
             pauseMenu.enabled = false;
+        }
         else
+        {
             pauseMenu = null;
+        }
+
         clueBoard = FindAnyObjectByType<ClueBoardUI>();
         if (clueBoard != null && clueBoard.enabled)
+        {
             clueBoard.enabled = false;
+        }
         else
+        {
             clueBoard = null;
+        }
+
         ResetInspection();
         panel.gameObject.SetActive(true);
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other == dismissedCollider) dismissedCollider = null;
+        if (other == dismissedCollider)
+        {
+            dismissedCollider = null;
+        }
     }
 
     private void LateUpdate()
     {
         if (player != null && Input.GetKeyDown(KeyCode.Escape))
+        {
             ClosePanel();
+        }
     }
 
     private void BuildInspection()
@@ -146,7 +169,11 @@ public sealed class AshcanTrigger : MonoBehaviour
 
     private void OpenRecord()
     {
-        if (player == null || detailView.activeSelf) return;
+        if (player == null || detailView.activeSelf)
+        {
+            return;
+        }
+
         GameAudio.PlayUI();
         hasShown = true;
         hoverGlow.glowEnabled = false;
@@ -202,12 +229,32 @@ public sealed class AshcanTrigger : MonoBehaviour
 
     private void ClosePanel()
     {
-        if (activeCollider != null) dismissedCollider = activeCollider;
+        if (activeCollider != null)
+        {
+            dismissedCollider = activeCollider;
+        }
+
         activeCollider = null;
-        if (panel != null) panel.gameObject.SetActive(false);
-        if (player != null) player.canMove = true;
-        if (pauseMenu != null) pauseMenu.enabled = true;
-        if (clueBoard != null) clueBoard.enabled = true;
+        if (panel != null)
+        {
+            panel.gameObject.SetActive(false);
+        }
+
+        if (player != null)
+        {
+            player.canMove = true;
+        }
+
+        if (pauseMenu != null)
+        {
+            pauseMenu.enabled = true;
+        }
+
+        if (clueBoard != null)
+        {
+            clueBoard.enabled = true;
+        }
+
         player = null;
         pauseMenu = null;
         clueBoard = null;
@@ -215,6 +262,9 @@ public sealed class AshcanTrigger : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (glowMaterial != null) Destroy(glowMaterial);
+        if (glowMaterial != null)
+        {
+            Destroy(glowMaterial);
+        }
     }
 }

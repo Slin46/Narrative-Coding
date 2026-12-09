@@ -5,7 +5,10 @@ using UnityEngine.InputSystem;
 
 namespace Ritual.Tests
 {
-    public enum TestKind { Controls = 1, Picture = 2, Scanner = 3, Morse = 4, Search = 5 }
+    public enum TestKind
+    {
+        Controls = 1, Picture = 2, Scanner = 3, Morse = 4, Search = 5
+    }
 
     public sealed class RitualTestScene : MonoBehaviour
     {
@@ -15,10 +18,18 @@ namespace Ritual.Tests
         [SerializeField] private Transform scanner;
         [SerializeField] private Transform interactable;
         public TestKind Kind => kind;
-        public TestUI UI { get; private set; }
+        public TestUI UI
+        {
+            get;
+            private set;
+        }
         public bool Blocked => settings != null && (settings.activeSelf || page.activeSelf);
         public bool SettingsOpen => settings != null && settings.activeSelf;
-        public TextMeshProUGUI Status { get; private set; }
+        public TextMeshProUGUI Status
+        {
+            get;
+            private set;
+        }
         private GameObject settings, page;
         private float volume = .6f;
         public float Volume => volume;
@@ -82,7 +93,9 @@ namespace Ritual.Tests
             {
                 player = Block("Player_Block", new Vector2(-8, -2.1f), new Vector2(.8f, 1.8f), TestUI.Accent).transform;
                 if (kind == TestKind.Controls)
+                {
                     interactable = Block("E_Interact_Block", new Vector2(2, -2.35f), new Vector2(1.3f, 1.3f), new Color(.96f, .7f, .25f)).transform;
+                }
                 else
                 {
                     Block("Enemy_Background", new Vector2(0, .2f), new Vector2(1.2f, 1.8f), new Color(.8f, .24f, .31f));
@@ -92,7 +105,9 @@ namespace Ritual.Tests
                 }
             }
             else
+            {
                 Block("Puzzle_Backdrop", Vector2.zero, new Vector2(22, 11), new Color(.1f, .15f, .21f));
+            }
         }
 
         private GameObject Block(string name, Vector2 position, Vector2 size, Color color, int order = 0)
@@ -110,7 +125,10 @@ namespace Ritual.Tests
 
         private void Start()
         {
-            if (UI != null) return;
+            if (UI != null)
+            {
+                return;
+            }
 
             UI = gameObject.AddComponent<TestUI>();
             UI.Initialize();
@@ -121,10 +139,22 @@ namespace Ritual.Tests
             UI.Panel(UI.Root, "Footer", 0, 650, 1280, 70, TestUI.Ink);
             Status = UI.Label(UI.Root, "Ready", 32, 667, 1200, 42, 23);
             if (kind == TestKind.Controls || kind == TestKind.Scanner)
+            {
                 gameObject.AddComponent<BlockPlayerTest>().Initialize(this, player, scanner, interactable);
-            else if (kind == TestKind.Picture) gameObject.AddComponent<PicturePuzzleTest>().Initialize(this);
-            else if (kind == TestKind.Morse) gameObject.AddComponent<MorsePuzzleTest>().Initialize(this);
-            else gameObject.AddComponent<StackSearchTest>().Initialize(this);
+            }
+            else if (kind == TestKind.Picture)
+            {
+                gameObject.AddComponent<PicturePuzzleTest>().Initialize(this);
+            }
+            else if (kind == TestKind.Morse)
+            {
+                gameObject.AddComponent<MorsePuzzleTest>().Initialize(this);
+            }
+            else
+            {
+                gameObject.AddComponent<StackSearchTest>().Initialize(this);
+            }
+
             BuildOverlays();
         }
 
@@ -148,14 +178,26 @@ namespace Ritual.Tests
 
         private void Update()
         {
-            if (settings == null) return;
+            if (settings == null)
+            {
+                return;
+            }
+
             if (Controls.Pressed(Key.Escape))
             {
-                if (page.activeSelf) page.SetActive(false);
-                else settings.SetActive(!settings.activeSelf);
+                if (page.activeSelf)
+                {
+                    page.SetActive(false);
+                }
+                else
+                {
+                    settings.SetActive(!settings.activeSelf);
+                }
             }
             if (kind == TestKind.Controls && Controls.Pressed(Key.Tab) && !settings.activeSelf)
+            {
                 page.SetActive(!page.activeSelf);
+            }
         }
     }
 }

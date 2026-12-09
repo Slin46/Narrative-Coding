@@ -10,7 +10,13 @@ Shader "Ritual/OfficeEndingMonitor"
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" "CanUseSpriteAtlas"="False" }
+        Tags
+        {
+            "Queue" = "Transparent"
+            "RenderType" = "Transparent"
+            "RenderPipeline" = "UniversalPipeline"
+            "CanUseSpriteAtlas" = "False"
+        }
         Cull Off
         ZWrite Off
         Blend SrcAlpha OneMinusSrcAlpha
@@ -28,8 +34,8 @@ Shader "Ritual/OfficeEndingMonitor"
             SAMPLER(sampler_PortraitTex);
 
             CBUFFER_START(UnityPerMaterial)
-                float _FlickerStrength;
-                float _PortraitReveal;
+            float _FlickerStrength;
+            float _PortraitReveal;
             CBUFFER_END
 
             struct Attributes
@@ -54,7 +60,6 @@ Shader "Ritual/OfficeEndingMonitor"
 
             half4 frag(Varyings input) : SV_Target
             {
-                // Glass outline traced in a 560 x 315 reference of the Office Desk sprite.
                 float2 desk = float2(input.uv.x, 1.0 - input.uv.y) * float2(560.0, 315.0);
                 float xCurve = (desk.x - 270.0) / 90.0;
                 float yCurve = (desk.y - 105.0) / 68.0;
@@ -76,11 +81,11 @@ Shader "Ritual/OfficeEndingMonitor"
                 float2 portraitUV = float2((screenUV.x - 0.5) / 0.76 + 0.5, screenUV.y / 0.96);
                 half4 portrait = SAMPLE_TEXTURE2D(_PortraitTex, sampler_PortraitTex, saturate(portraitUV));
                 float portraitFrame = step(0.0, portraitUV.x) * step(portraitUV.x, 1.0)
-                    * step(0.0, portraitUV.y) * step(portraitUV.y, 1.0);
+                * step(0.0, portraitUV.y) * step(portraitUV.y, 1.0);
                 picture.rgb = lerp(picture.rgb, half3(0.19, 0.19, 0.19), smoothstep(0.35, 0.9, _PortraitReveal));
                 picture.rgb = lerp(picture.rgb, portrait.rgb, portrait.a * portraitFrame * _PortraitReveal);
                 picture.a = lerp(picture.a, 1.0, _PortraitReveal);
-                // Shift each pulse within its own three-second window.
+
                 float window = floor(_Time.y / 3.0);
                 float windowTime = _Time.y - 3.0 * window;
                 float variation = frac(sin(window * 17.17 + 2.41) * 4375.85);

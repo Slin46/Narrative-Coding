@@ -6,10 +6,13 @@ using UnityEngine.InputSystem.UI;
 
 namespace Ritual.Tests
 {
-    
     public sealed class TestUI : MonoBehaviour
     {
-        public RectTransform Root { get; private set; }
+        public RectTransform Root
+        {
+            get;
+            private set;
+        }
         public static readonly Color Ink = new Color(.08f, .11f, .16f);
         public static readonly Color Accent = new Color(.16f, .68f, .77f);
 

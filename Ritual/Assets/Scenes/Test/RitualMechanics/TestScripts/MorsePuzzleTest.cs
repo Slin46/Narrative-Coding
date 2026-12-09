@@ -24,7 +24,6 @@ namespace Ritual.Tests
         private const float ArtworkHeight = 1080f;
         private float digitGap = Unit * 3f;
 
-        // The button layers share the telephone's full canvas. These are their visible bounds in source pixels.
         private static readonly Rect[] KeyBounds =
         {
             new Rect(572, 302, 87, 78), new Rect(444, 567, 91, 78),
@@ -35,15 +34,21 @@ namespace Ritual.Tests
         };
         public string Answer => answer;
         public string Entered => entered;
-        public bool Solved { get; private set; }
+        public bool Solved
+        {
+            get;
+            private set;
+        }
         public bool Playing => playback != null;
 
         private void InitializeAudio(RitualTestScene owner)
         {
             host = owner;
             source = gameObject.AddComponent<AudioSource>();
-            source.playOnAwake = false; source.spatialBlend = 0;
-            dot = Tone(Unit); dash = Tone(Unit * 3);
+            source.playOnAwake = false;
+            source.spatialBlend = 0;
+            dot = Tone(Unit);
+            dash = Tone(Unit * 3);
         }
 
         public void Initialize(RitualTestScene owner)
@@ -54,7 +59,11 @@ namespace Ritual.Tests
             ui.Panel(ui.Root, "Codebook", 850, 195, 360, 435, new Color(.17f, .23f, .3f));
             ui.Label(ui.Root, "MORSE CODE BOOK", 875, 210, 310, 42, 25);
             string book = "";
-            for (int i = 0; i < 10; i++) book += $"{i}     {Codes[i]}\n";
+            for (int i = 0; i < 10; i++)
+            {
+                book += $"{i}     {Codes[i]}\n";
+            }
+
             var bookLabel = ui.Label(ui.Root, book, 900, 262, 280, 335, 24);
             bookLabel.fontStyle = FontStyles.Bold;
             ui.Label(ui.Root, "DOT = 1 beat / DASH = 3 beats", 865, 597, 330, 30, 17);
@@ -137,28 +146,50 @@ namespace Ritual.Tests
 
         public void ResetPuzzle()
         {
-            StopSignal(); Solved = false; entered = ""; answer = "";
-            for (int i = 0; i < CodeLength; i++) answer += Random.Range(0, 10).ToString();
+            StopSignal();
+            Solved = false;
+            entered = "";
+            answer = "";
+            for (int i = 0; i < CodeLength; i++)
+            {
+                answer += Random.Range(0, 10).ToString();
+            }
+
             RefreshEntry();
-            if (host.Status != null) host.Status.text = "";
+            if (host.Status != null)
+            {
+                host.Status.text = "";
+            }
         }
 
         public void EnterDigit(int digit)
         {
-            if (host.Blocked || Solved || entered.Length >= CodeLength || digit < 0 || digit > 9) return;
-            entered += digit.ToString(); RefreshEntry();
+            if (host.Blocked || Solved || entered.Length >= CodeLength || digit < 0 || digit > 9)
+            {
+                return;
+            }
+
+            entered += digit.ToString();
+            RefreshEntry();
         }
         public void Backspace()
         {
-            if (host.Blocked || Solved || entered.Length == 0) return;
-            entered = entered.Substring(0, entered.Length - 1); RefreshEntry();
+            if (host.Blocked || Solved || entered.Length == 0)
+            {
+                return;
+            }
+
+            entered = entered.Substring(0, entered.Length - 1);
+            RefreshEntry();
         }
         private void RefreshEntry()
         {
             if (telephoneDigits != null)
             {
                 for (int i = 0; i < telephoneDigits.Length; i++)
+                {
                     telephoneDigits[i].text = i < entered.Length ? entered[i].ToString() : "";
+                }
             }
             else
             {
@@ -168,7 +199,11 @@ namespace Ritual.Tests
 
         public void Submit()
         {
-            if (host.Blocked || Solved) return;
+            if (host.Blocked || Solved)
+            {
+                return;
+            }
+
             Solved = entered == answer;
             if (Solved)
             {
@@ -179,27 +214,54 @@ namespace Ritual.Tests
                 entered = "";
                 RefreshEntry();
             }
-            if (host.Status != null) host.Status.text = Solved ? "Correct code." : "Incorrect code. Try again.";
+            if (host.Status != null)
+            {
+                host.Status.text = Solved ? "Correct code." : "Incorrect code. Try again.";
+            }
         }
         public void PlaySignal()
         {
-            if (host.Blocked || Solved) return;
-            StopSignal(); playback = StartCoroutine(Transmit());
+            if (host.Blocked || Solved)
+            {
+                return;
+            }
+
+            StopSignal();
+            playback = StartCoroutine(Transmit());
         }
         public void StopSignal()
         {
-            if (playback != null) StopCoroutine(playback);
+            if (playback != null)
+            {
+                StopCoroutine(playback);
+            }
+
             playback = null;
-            if (source != null) source.Stop();
-            if (playbackLabel != null) playbackLabel.text = "";
+            if (source != null)
+            {
+                source.Stop();
+            }
+
+            if (playbackLabel != null)
+            {
+                playbackLabel.text = "";
+            }
         }
         private IEnumerator Transmit()
         {
-            if (playbackLabel != null) playbackLabel.text = "Get ready...";
+            if (playbackLabel != null)
+            {
+                playbackLabel.text = "Get ready...";
+            }
+
             yield return Wait(Unit * 5);
             for (int i = 0; i < answer.Length; i++)
             {
-                if (playbackLabel != null) playbackLabel.text = $"Listening: digit {i + 1} / {CodeLength}";
+                if (playbackLabel != null)
+                {
+                    playbackLabel.text = $"Listening: digit {i + 1} / {CodeLength}";
+                }
+
                 string code = Codes[answer[i] - '0'];
                 for (int j = 0; j < code.Length; j++)
                 {
@@ -208,11 +270,21 @@ namespace Ritual.Tests
                     source.Play();
                     yield return Wait(code[j] == '.' ? Unit : Unit * 3);
                     source.Stop();
-                    if (j < code.Length - 1) yield return Wait(Unit);
+                    if (j < code.Length - 1)
+                    {
+                        yield return Wait(Unit);
+                    }
                 }
-                if (i < answer.Length - 1) yield return Wait(digitGap);
+                if (i < answer.Length - 1)
+                {
+                    yield return Wait(digitGap);
+                }
             }
-            if (playbackLabel != null) playbackLabel.text = "Signal complete.";
+            if (playbackLabel != null)
+            {
+                playbackLabel.text = "Signal complete.";
+            }
+
             playback = null;
         }
         private IEnumerator Wait(float seconds)
@@ -221,15 +293,29 @@ namespace Ritual.Tests
             while (elapsed < seconds)
             {
                 yield return null;
-                if (!host.Paused) elapsed += Time.deltaTime;
+                if (!host.Paused)
+                {
+                    elapsed += Time.deltaTime;
+                }
             }
         }
         private void Update()
         {
-            if (host == null) return;
+            if (host == null)
+            {
+                return;
+            }
+
             source.volume = host.Volume;
-            if (host.Paused && !wasPaused) source.Pause();
-            else if (!host.Paused && wasPaused) source.UnPause();
+            if (host.Paused && !wasPaused)
+            {
+                source.Pause();
+            }
+            else if (!host.Paused && wasPaused)
+            {
+                source.UnPause();
+            }
+
             wasPaused = host.Paused;
         }
         private static AudioClip Tone(float duration)
@@ -242,9 +328,24 @@ namespace Ritual.Tests
                 float fade = Mathf.Min(1, Mathf.Min(i, samples.Length - 1 - i) / (rate * .008f));
                 samples[i] = Mathf.Sin(2 * Mathf.PI * 650 * i / rate) * .35f * fade;
             }
-            clip.SetData(samples, 0); return clip;
+            clip.SetData(samples, 0);
+            return clip;
         }
-        private void OnDisable() { StopSignal(); }
-        private void OnDestroy() { if (dot != null) Destroy(dot); if (dash != null) Destroy(dash); }
+        private void OnDisable()
+        {
+            StopSignal();
+        }
+        private void OnDestroy()
+        {
+            if (dot != null)
+            {
+                Destroy(dot);
+            }
+
+            if (dash != null)
+            {
+                Destroy(dash);
+            }
+        }
     }
 }

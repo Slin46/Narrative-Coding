@@ -25,7 +25,11 @@ public sealed class NotebookRubbing : MonoBehaviour
     private bool ownsCursor;
     private int revealedPixels;
 
-    public bool IsRevealed { get; private set; }
+    public bool IsRevealed
+    {
+        get;
+        private set;
+    }
     public event System.Action Revealed;
 
     private void OnEnable()
@@ -65,7 +69,9 @@ public sealed class NotebookRubbing : MonoBehaviour
         hasPreviousPoint = false;
         pencil.gameObject.SetActive(false);
         if (!ownsCursor)
+        {
             return;
+        }
 
         Cursor.lockState = previousLock;
         Cursor.visible = cursorWasVisible;
@@ -93,7 +99,7 @@ public sealed class NotebookRubbing : MonoBehaviour
 
         Rect rect = page.rect;
         Vector2 uv = Rect.PointToNormalized(rect, localPoint);
-        // The handwritten artwork lies within the two paper pages.
+
         if (!rect.Contains(localPoint) || uv.x < 0.21f || uv.x > 0.83f || uv.y < 0.19f || uv.y > 0.90f)
         {
             hasPreviousPoint = false;
@@ -102,7 +108,9 @@ public sealed class NotebookRubbing : MonoBehaviour
 
         Vector2 point = new Vector2(uv.x * MaskWidth, uv.y * MaskHeight);
         if (hasPreviousPoint && (point - previousPoint).sqrMagnitude > 0f)
+        {
             RevealStroke(previousPoint, point);
+        }
 
         previousPoint = point;
         hasPreviousPoint = true;
@@ -111,7 +119,9 @@ public sealed class NotebookRubbing : MonoBehaviour
     private bool MovePencil(out Vector2 localPoint)
     {
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(page, Input.mousePosition, uiCamera, out localPoint))
+        {
             return false;
+        }
 
         pencil.rectTransform.localPosition = localPoint;
         return true;
@@ -135,7 +145,9 @@ public sealed class NotebookRubbing : MonoBehaviour
             {
                 int index = y * MaskWidth + x;
                 if (maskPixels[index].a == 255)
+                {
                     continue;
+                }
 
                 Vector2 pixel = new Vector2(x + 0.5f, y + 0.5f);
                 float alongStroke = Mathf.Clamp01(Vector2.Dot(pixel - start, stroke) / strokeLengthSquared);
@@ -149,7 +161,9 @@ public sealed class NotebookRubbing : MonoBehaviour
         }
 
         if (changed)
+        {
             UploadMask();
+        }
 
         if (!IsRevealed && revealedPixels >= MaskWidth * MaskHeight * 0.62f * 0.71f * 0.65f)
         {
@@ -160,10 +174,15 @@ public sealed class NotebookRubbing : MonoBehaviour
     public void RevealAll()
     {
         if (IsRevealed || maskPixels == null)
+        {
             return;
+        }
 
         for (int i = 0; i < maskPixels.Length; i++)
+        {
             maskPixels[i].a = 255;
+        }
+
         UploadMask();
         IsRevealed = true;
         Revealed?.Invoke();
