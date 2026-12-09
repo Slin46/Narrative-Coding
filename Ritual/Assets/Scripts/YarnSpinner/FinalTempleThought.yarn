@@ -2,8 +2,8 @@ title: FinalTempleThought
 ---
 Lin: I can hear them outside. I don't have much time.
 Lin: I'm scared… but I have to get out of here with this story. People need to know what happened.
-Lin: They sacrificed people to that god… but I don’t see a god here.
-Lin: Only people deciding who gets to live and who has to die.
+Lin: They sacrificed people to their god… but I see no god here.
+Lin: Only people.
 Lin: This is…
 -> An abomination.
     <<ending_choice temple_sacrifice 2 0>>

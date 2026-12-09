@@ -18,12 +18,14 @@ Entity: “Tell me. What do you want most in this world?”
 Lin: “And you can give it to me?”
 Entity: “Anything. More than you could ever imagine.”
 Entity: “All you have to do is ask.”
+Entity: “I can shower you with riches.”
+Entity: “I can make you the most famous person of this century.”
+Entity: “I could even… cheat death itself.”
 Lin: I want you to…
--> Save Kai, whatever it costs me.
-    Lin: “Kai. Can you bring him back? I’m willing to give anything—even my own life—if it means he can leave.”
-    Entity: “Yes. Even death is not beyond me.”
+-> Can you bring Kai back?
+    Lin: “Kai. Can you bring him back? I’m willing to give anything if it means he can leave.”
     <<if $entity_ending_version == 1>>
-        Entity: “But one life must take the place of another.”
+        Entity: “Yes. But only death pays for life.”
         Lin: “Mine?”
         Entity: “Give me your life, and your colleague will live. He will be free to leave this village.”
         Lin: “And you won’t take him again?”
@@ -32,6 +34,7 @@ Lin: I want you to…
         Entity: “So be it.”
         <<ending_outcome kai>>
     <<else>>
+        Entity: “Yes. Even death is not beyond me.”
         Entity: “Now you ask me to save him?”
         Entity: “Every choice that brought you here served yourself. And now you offer me this imitation of affection.”
         Lin: “I want him back.”
@@ -42,12 +45,13 @@ Lin: I want you to…
         Entity: “The harvest will have its due.”
         <<ending_outcome villagers>>
     <<endif>>
--> Spare my life and let me leave.
+-> Spare me and allow me to leave.
     Lin: “I don’t want to die here. Spare my life and let me leave. Let me bring this story to the world.”
     <<if $entity_ending_version == 1>>
         Entity: “After all that concern for Kai, this is what you want most?”
         Entity: “Your own life. How very human.”
-        Lin: “Someone has to tell the world what happened here.”
+        Lin: “My life is mine to choose. I won’t sacrifice it for anyone else.”
+        Lin: “I want to leave with this story. I want a chance to start over.”
         Entity: “And whose name will they remember when you do?”
         Entity: “You will have your story, your praise, your fame. And Kai will be left here to rot.”
         Lin: “That’s not why I came.”
@@ -71,27 +75,26 @@ Lin: I want you to…
 
 title: EndingVillageSacrifice
 ---
-Narrator: The villagers are waiting outside the chamber.
-Narrator: They take you to the altar. No one speaks your name.
-Narrator: Before dawn, they make their offering.
-Narrator: You never leave the village.
+The villagers are waiting outside the chamber.
+They take you to the altar. No one speaks your name.
+Before dawn, they make their offering.
+The following year, the harvest is bountiful once again.
 ===
 
 title: EndingKaiSacrifice
 ---
-Narrator: Kai opens his eyes beyond the village gates.
-Narrator: He is alive. He is free to leave.
+Kai opens his eyes beyond the village gates.
+He is alive. He is free to leave.
 Kai: “Lin…?”
-Narrator: There is no answer.
-Narrator: Your life has paid for his.
+There is no answer.
 ===
 
 title: EndingOfficeReturn
 ---
-Narrator: Back at your desk, you write the story that changes your life.
-Narrator: It becomes the story of the century.
-Narrator: Your name is everywhere. So are the awards, the offers, the money.
-Narrator: But with every reader, every interview, every retelling, another name travels farther.
+Back at your desk, you write the story that changes your life.
+It becomes the story of the century.
+Your name is everywhere. So are the awards, the offers, the money.
+But with every reader, every interview, every retelling, another name travels farther.
 Entity: “You wanted the world to hear your story.”
 Entity: “Now it hears me.”
 ===

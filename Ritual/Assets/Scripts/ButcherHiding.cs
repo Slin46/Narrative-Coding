@@ -173,7 +173,6 @@ public class ButcherHiding : MonoBehaviour
         pauseMenu.enabled = false;
         clueBoard.enabled = false;
         foreach (Button button in hudButtons) button.interactable = false;
-        ClueNotification.Hide();
         gameOverPanel.gameObject.SetActive(true);
         float timer = 0f;
         while (timer < fadeDuration)

@@ -8,7 +8,7 @@
       "name": "Clue01-Board",
       "number": 1,
       "role": "Board",
-      "sourceIndex": 3,
+      "sourceIndex": 4,
       "sourceGroup": "1",
       "bounds": [
         70,
@@ -24,7 +24,7 @@
       "name": "Clue01-Closeup",
       "number": 1,
       "role": "Closeup",
-      "sourceIndex": 4,
+      "sourceIndex": 5,
       "sourceGroup": "1",
       "bounds": [
         197,
@@ -40,7 +40,7 @@
       "name": "Clue02-Board",
       "number": 2,
       "role": "Board",
-      "sourceIndex": 5,
+      "sourceIndex": 6,
       "sourceGroup": "2",
       "bounds": [
         407,
@@ -56,7 +56,7 @@
       "name": "Clue02-Closeup",
       "number": 2,
       "role": "Closeup",
-      "sourceIndex": 6,
+      "sourceIndex": 7,
       "sourceGroup": "2",
       "bounds": [
         407,
@@ -72,7 +72,7 @@
       "name": "Clue03-Board",
       "number": 3,
       "role": "Board",
-      "sourceIndex": 7,
+      "sourceIndex": 8,
       "sourceGroup": "3",
       "bounds": [
         586,
@@ -88,7 +88,7 @@
       "name": "Clue03-Closeup",
       "number": 3,
       "role": "Closeup",
-      "sourceIndex": 8,
+      "sourceIndex": 9,
       "sourceGroup": "3",
       "bounds": [
         27,
@@ -104,7 +104,7 @@
       "name": "Clue04-Board",
       "number": 4,
       "role": "Board",
-      "sourceIndex": 9,
+      "sourceIndex": 10,
       "sourceGroup": "4",
       "bounds": [
         1104,
@@ -120,7 +120,7 @@
       "name": "Clue04-Closeup",
       "number": 4,
       "role": "Closeup",
-      "sourceIndex": 10,
+      "sourceIndex": 11,
       "sourceGroup": "4",
       "bounds": [
         303,
@@ -136,7 +136,7 @@
       "name": "Clue05-Board",
       "number": 5,
       "role": "Board",
-      "sourceIndex": 11,
+      "sourceIndex": 12,
       "sourceGroup": "5",
       "bounds": [
         1372,
@@ -152,7 +152,7 @@
       "name": "Clue05-Closeup",
       "number": 5,
       "role": "Closeup",
-      "sourceIndex": 12,
+      "sourceIndex": 13,
       "sourceGroup": "5",
       "bounds": [
         461,
@@ -168,7 +168,7 @@
       "name": "Clue06-Board",
       "number": 6,
       "role": "Board",
-      "sourceIndex": 13,
+      "sourceIndex": 14,
       "sourceGroup": "6",
       "bounds": [
         1421,
@@ -184,7 +184,7 @@
       "name": "Clue06-Closeup",
       "number": 6,
       "role": "Closeup",
-      "sourceIndex": 14,
+      "sourceIndex": 15,
       "sourceGroup": "6",
       "bounds": [
         408,
@@ -200,13 +200,13 @@
       "name": "Clue07-Board",
       "number": 7,
       "role": "Board",
-      "sourceIndex": 16,
+      "sourceIndex": 17,
       "sourceGroup": "7",
       "bounds": [
-        1118,
-        358,
-        1503,
-        602
+        1265,
+        354,
+        1502,
+        548
       ],
       "spriteGuid": "d458320b1118d96bd02b8ad5523ba8fd",
       "objectName": "Clue07 - Morse Code",
@@ -216,13 +216,13 @@
       "name": "Clue07-Closeup",
       "number": 7,
       "role": "Closeup",
-      "sourceIndex": 17,
+      "sourceIndex": 18,
       "sourceGroup": "7",
       "bounds": [
-        269,
-        53,
-        1440,
-        897
+        459,
+        72,
+        1209,
+        861
       ],
       "spriteGuid": "1f39dc64f5301d46f92dff8908ed61e6",
       "objectName": "Clue07 - Morse Code",
@@ -232,13 +232,13 @@
       "name": "Clue08-Board",
       "number": 8,
       "role": "Board",
-      "sourceIndex": 18,
+      "sourceIndex": 19,
       "sourceGroup": "8",
       "bounds": [
-        829,
-        393,
-        1209,
-        674
+        962,
+        358,
+        1343,
+        639
       ],
       "spriteGuid": "9f941fad1d902610722824957d4c250a",
       "objectName": "Clue08 - Farm Figures",
@@ -248,7 +248,7 @@
       "name": "Clue08-Closeup",
       "number": 8,
       "role": "Closeup",
-      "sourceIndex": 19,
+      "sourceIndex": 20,
       "sourceGroup": "8",
       "bounds": [
         284,
@@ -264,13 +264,13 @@
       "name": "Clue09-Board",
       "number": 9,
       "role": "Board",
-      "sourceIndex": 20,
+      "sourceIndex": 21,
       "sourceGroup": "9",
       "bounds": [
-        507,
-        426,
-        1046,
-        648
+        637,
+        423,
+        1181,
+        645
       ],
       "spriteGuid": "783fe8b73cd31efee50e8d842eb40317",
       "objectName": "Clue09 - Pig Feed",
@@ -280,7 +280,7 @@
       "name": "Clue09-Closeup",
       "number": 9,
       "role": "Closeup",
-      "sourceIndex": 21,
+      "sourceIndex": 22,
       "sourceGroup": "9",
       "bounds": [
         177,
@@ -296,13 +296,13 @@
       "name": "Clue10-Board",
       "number": 10,
       "role": "Board",
-      "sourceIndex": 22,
+      "sourceIndex": 23,
       "sourceGroup": "10",
       "bounds": [
-        210,
-        354,
-        580,
-        571
+        323,
+        412,
+        713,
+        629
       ],
       "spriteGuid": "bce4ecb3ce23a121e5267a3f5c1d127e",
       "objectName": "Clue10 - Hanging Figures",
@@ -312,7 +312,7 @@
       "name": "Clue10-Closeup",
       "number": 10,
       "role": "Closeup",
-      "sourceIndex": 23,
+      "sourceIndex": 24,
       "sourceGroup": "10",
       "bounds": [
         227,
@@ -328,13 +328,13 @@
       "name": "Clue11-Board",
       "number": 11,
       "role": "Board",
-      "sourceIndex": 24,
+      "sourceIndex": 25,
       "sourceGroup": "11",
       "bounds": [
-        70,
-        370,
-        442,
-        727
+        73,
+        391,
+        555,
+        644
       ],
       "spriteGuid": "3742ffd13d6ffb52d77e300a72387512",
       "objectName": "Clue11 - Number 128",
@@ -344,7 +344,7 @@
       "name": "Clue11-Closeup",
       "number": 11,
       "role": "Closeup",
-      "sourceIndex": 25,
+      "sourceIndex": 26,
       "sourceGroup": "11",
       "bounds": [
         323,
@@ -360,13 +360,13 @@
       "name": "Clue12-Board",
       "number": 12,
       "role": "Board",
-      "sourceIndex": 26,
+      "sourceIndex": 27,
       "sourceGroup": "12",
       "bounds": [
-        166,
-        586,
-        312,
-        885
+        88,
+        499,
+        259,
+        860
       ],
       "spriteGuid": "0ae883c16944a2084d6b29123d75b3f0",
       "objectName": "Clue12 - Butcher Conversation",
@@ -376,7 +376,7 @@
       "name": "Clue12-Closeup",
       "number": 12,
       "role": "Closeup",
-      "sourceIndex": 27,
+      "sourceIndex": 28,
       "sourceGroup": "12",
       "bounds": [
         468,
@@ -392,13 +392,13 @@
       "name": "Clue13-Board",
       "number": 13,
       "role": "Board",
-      "sourceIndex": 28,
+      "sourceIndex": 29,
       "sourceGroup": "13",
       "bounds": [
-        247,
-        637,
-        650,
-        867
+        166,
+        642,
+        592,
+        883
       ],
       "spriteGuid": "66fda58b0f886491c4fa27925c267e14",
       "objectName": "Clue13 - Kai Death",
@@ -408,11 +408,11 @@
       "name": "Clue13-Closeup",
       "number": 13,
       "role": "Closeup",
-      "sourceIndex": 29,
+      "sourceIndex": 30,
       "sourceGroup": "13",
       "bounds": [
-        290,
-        61,
+        255,
+        60,
         1393,
         925
       ],
@@ -424,13 +424,13 @@
       "name": "Clue14-Board",
       "number": 14,
       "role": "Board",
-      "sourceIndex": 30,
+      "sourceIndex": 31,
       "sourceGroup": "14",
       "bounds": [
-        597,
-        668,
-        992,
-        858
+        543,
+        660,
+        961,
+        880
       ],
       "spriteGuid": "fa2dcf8368a19698e66c5a31bcf9c9d1",
       "objectName": "Clue14 - Meat Bucket Puzzle",
@@ -440,13 +440,13 @@
       "name": "Clue14-Closeup",
       "number": 14,
       "role": "Closeup",
-      "sourceIndex": 31,
+      "sourceIndex": 32,
       "sourceGroup": "14",
       "bounds": [
-        148,
+        125,
         74,
         1507,
-        851
+        846
       ],
       "spriteGuid": "7a4c43cf8948b856efe821da51f60e90",
       "objectName": "Clue14 - Meat Bucket Puzzle",
@@ -456,13 +456,13 @@
       "name": "Clue15-Board",
       "number": 15,
       "role": "Board",
-      "sourceIndex": 32,
+      "sourceIndex": 33,
       "sourceGroup": "15",
       "bounds": [
-        920,
-        592,
-        1354,
-        856
+        880,
+        626,
+        1356,
+        878
       ],
       "spriteGuid": "1fdd5f3f8b63bf868cd72fd24324b193",
       "objectName": "Clue15 - Kai Notes",
@@ -472,13 +472,13 @@
       "name": "Clue15-Closeup",
       "number": 15,
       "role": "Closeup",
-      "sourceIndex": 33,
+      "sourceIndex": 34,
       "sourceGroup": "15",
       "bounds": [
-        271,
-        7,
-        1320,
-        918
+        196,
+        31,
+        1465,
+        850
       ],
       "spriteGuid": "1cf68374d7eb90ecb69415099362136a",
       "objectName": "Clue15 - Kai Notes",
@@ -488,10 +488,10 @@
       "name": "Clue16-Board",
       "number": 16,
       "role": "Board",
-      "sourceIndex": 34,
+      "sourceIndex": 35,
       "sourceGroup": "16",
       "bounds": [
-        1287,
+        1234,
         582,
         1591,
         874
@@ -504,11 +504,11 @@
       "name": "Clue16-Closeup",
       "number": 16,
       "role": "Closeup",
-      "sourceIndex": 35,
+      "sourceIndex": 36,
       "sourceGroup": "16",
       "bounds": [
-        482,
-        43,
+        451,
+        47,
         1172,
         914
       ],
@@ -517,15 +517,143 @@
       "gameObjectFileID": 301500
     }
   ],
-  "sourceFile": "复古软木调查板.psd",
-  "sourceSha256": "8ac0f506279faea3bb4b719a7e4a0edc9e05f602e1bfe2f397bc59b54665d424",
+  "sourceFile": "复古软木调查板fixed.psd",
+  "sourceSha256": "a27e67da0490715536f2d755a8a76cbc02261887d9af3bba0254b6129d6a43b8",
   "prefabGuid": "fc3a39e300cb028b01679605ebe85a9b",
   "scenes": [
-    "Village",
     "Act2Village",
-    "GuestRoom",
+    "Basement",
+    "ButcherRoom",
+    "EndingOffice",
+    "Farm",
     "GuestHouse",
+    "GuestRoom",
     "ManagerRoom",
-    "RadioRoom"
+    "Office",
+    "RadioRoom",
+    "Temple",
+    "TempleHallway",
+    "TempleHallway2",
+    "TempleMain",
+    "Village"
+  ],
+  "photos": [
+    {
+      "number": 4,
+      "name": "ManagerAltarPhoto",
+      "sourceIndex": 11,
+      "sourceChildren": [
+        1,
+        4
+      ],
+      "bounds": [
+        334,
+        30,
+        979,
+        734
+      ],
+      "width": 645,
+      "height": 704
+    },
+    {
+      "number": 8,
+      "name": "FarmPigsPhoto",
+      "sourceIndex": 20,
+      "sourceChildren": [
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        317,
+        75,
+        1006,
+        562
+      ],
+      "width": 689,
+      "height": 487
+    },
+    {
+      "number": 9,
+      "name": "PigFeedPhoto",
+      "sourceIndex": 22,
+      "sourceChildren": [
+        1
+      ],
+      "bounds": [
+        588,
+        291,
+        1423,
+        885
+      ],
+      "width": 835,
+      "height": 594
+    },
+    {
+      "number": 10,
+      "name": "PipesPhoto",
+      "sourceIndex": 24,
+      "sourceChildren": [
+        1,
+        2
+      ],
+      "bounds": [
+        259,
+        128,
+        1179,
+        862
+      ],
+      "width": 920,
+      "height": 734
+    },
+    {
+      "number": 11,
+      "name": "GirlPhoto",
+      "sourceIndex": 26,
+      "sourceChildren": [
+        1,
+        2
+      ],
+      "bounds": [
+        331,
+        50,
+        923,
+        850
+      ],
+      "width": 592,
+      "height": 800
+    },
+    {
+      "number": 13,
+      "name": "FridgePhoto",
+      "sourceIndex": 30,
+      "sourceChildren": [
+        0
+      ],
+      "bounds": [
+        255,
+        60,
+        1042,
+        872
+      ],
+      "width": 787,
+      "height": 812
+    },
+    {
+      "number": 14,
+      "name": "PuzzlePhoto",
+      "sourceIndex": 32,
+      "sourceChildren": [
+        0
+      ],
+      "bounds": [
+        125,
+        75,
+        1147,
+        846
+      ],
+      "width": 1022,
+      "height": 771
+    }
   ]
 }

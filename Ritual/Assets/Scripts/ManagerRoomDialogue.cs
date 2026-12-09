@@ -172,7 +172,6 @@ public class ManagerRoomDialogue : MonoBehaviour
         PauseMenuController pause = FindFirstObjectByType<PauseMenuController>();
         if (board != null) board.enabled = false;
         if (pause != null) pause.enabled = false;
-        ClueNotification.Hide();
         caughtPanel.gameObject.SetActive(true);
         caughtPanel.transform.SetAsLastSibling();
         float timer = 0f;

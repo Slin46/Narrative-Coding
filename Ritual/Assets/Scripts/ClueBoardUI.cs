@@ -68,6 +68,10 @@ public class ClueBoardUI : MonoBehaviour
         sixteenthClue.SetActive(sixteenthClueUnlocked);
         boardButton.onClick.AddListener(ToggleBoard);
         boardButton.transform.SetAsLastSibling();
+        if (hasUnreadClue)
+        {
+            ClueNotification.Show((RectTransform)boardButton.transform);
+        }
     }
 
     private void Update()
@@ -120,9 +124,14 @@ public class ClueBoardUI : MonoBehaviour
         fifteenthClue.SetActive(fifteenthClueUnlocked);
         sixteenthClue.SetActive(sixteenthClueUnlocked);
         boardPanel.SetActive(true);
+        boardButton.transform.SetAsLastSibling();
+    }
+
+    public void ReadClue()
+    {
         hasUnreadClue = false;
         boardGlow.glowEnabled = false;
-        boardButton.transform.SetAsLastSibling();
+        ClueNotification.Hide();
     }
 
     public void UnlockFirstClue()
@@ -287,9 +296,9 @@ public class ClueBoardUI : MonoBehaviour
 
     private void NotifyNewClue()
     {
-        hasUnreadClue = !boardPanel.activeSelf;
+        hasUnreadClue = true;
         boardGlow.glowEnabled = hasUnreadClue;
-        ClueNotification.Show();
+        ClueNotification.Show((RectTransform)boardButton.transform);
     }
 
     private void CloseBoard()

@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class ClueNotification : MonoBehaviour
@@ -6,22 +5,34 @@ public class ClueNotification : MonoBehaviour
     [SerializeField] private GameObject messagePanel;
 
     private static ClueNotification instance;
-    private Coroutine messageRoutine;
+    private RectTransform clueButton;
+    private Canvas buttonCanvas;
+    private readonly Vector3[] buttonCorners = new Vector3[4];
 
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
     }
 
-    public static void Show()
+    private void LateUpdate()
+    {
+        if (messagePanel.activeSelf)
+        {
+            PositionMessage();
+        }
+    }
+
+    public static void Show(RectTransform button)
     {
         if (instance == null)
         {
             instance = Instantiate(Resources.Load<ClueNotification>("ClueNotification"));
         }
 
-        Hide();
-        instance.messageRoutine = instance.StartCoroutine(instance.ShowMessage());
+        instance.clueButton = button;
+        instance.buttonCanvas = button.GetComponentInParent<Canvas>();
+        instance.messagePanel.SetActive(true);
+        instance.PositionMessage();
     }
 
     public static void Hide()
@@ -31,20 +42,21 @@ public class ClueNotification : MonoBehaviour
             return;
         }
 
-        if (instance.messageRoutine != null)
-        {
-            instance.StopCoroutine(instance.messageRoutine);
-            instance.messageRoutine = null;
-        }
-
         instance.messagePanel.SetActive(false);
     }
 
-    private IEnumerator ShowMessage()
+    private void PositionMessage()
     {
-        messagePanel.SetActive(true);
-        yield return new WaitForSecondsRealtime(5f);
-        messagePanel.SetActive(false);
-        messageRoutine = null;
+        if (clueButton == null || buttonCanvas == null)
+        {
+            return;
+        }
+
+        clueButton.GetWorldCorners(buttonCorners);
+        Camera camera = buttonCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : buttonCanvas.worldCamera;
+        Vector2 screenPosition = RectTransformUtility.WorldToScreenPoint(camera, buttonCorners[0]);
+        RectTransform canvasRect = (RectTransform)transform;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out Vector2 position);
+        ((RectTransform)messagePanel.transform).anchoredPosition = new Vector2(24f, position.y - canvasRect.rect.yMax - 12f);
     }
 }

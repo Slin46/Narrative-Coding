@@ -31,6 +31,11 @@ public class ClueClick : MonoBehaviour, IPointerClickHandler
             }
 
             largePicture.SetActive(showPicture);
+            ClueBoardUI board = GetComponentInParent<ClueBoardUI>();
+            if (board != null)
+            {
+                board.ReadClue();
+            }
         }
     }
 
