@@ -58,10 +58,15 @@ public class GuestHouseEnter : MonoBehaviour
             isEntering = true;
             if (interactionPrompt != null) interactionPrompt.SetActive(false);
 
-            if (gameObject.scene.name != "Office" || destinationSceneName != "Village")
+            string currentScene = gameObject.scene.name;
+            bool templePassage = (currentScene == "Temple" && destinationSceneName == "TempleHallway2") ||
+                (currentScene == "TempleHallway2" && destinationSceneName == "TempleHallway") ||
+                (currentScene == "TempleHallway" && destinationSceneName == "TempleMain");
+            if (!templePassage && (currentScene != "Office" || destinationSceneName != "Village"))
             {
                 bool usesStairs = (gameObject.scene.name == "GuestHouse" && destinationSceneName == "GuestRoom") ||
-                    (gameObject.scene.name == "Farm" && destinationSceneName == "Basement");
+                    (gameObject.scene.name == "Farm" && destinationSceneName == "Basement") ||
+                    (gameObject.scene.name == "Village" && destinationSceneName == "Temple");
                 GameAudio.PlayEffect(usesStairs ? "Stairs" : "Door");
             }
 
