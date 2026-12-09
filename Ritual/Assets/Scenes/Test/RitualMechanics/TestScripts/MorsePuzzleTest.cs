@@ -235,7 +235,7 @@ namespace Ritual.Tests
         private static AudioClip Tone(float duration)
         {
             const int rate = 44100;
-            var clip = AudioClip.Create("Generated_Morse_Tone", Mathf.RoundToInt(duration * rate), 1, rate, false);
+            var clip = AudioClip.Create("Morse_Tone", Mathf.RoundToInt(duration * rate), 1, rate, false);
             var samples = new float[clip.samples];
             for (int i = 0; i < samples.Length; i++)
             {
