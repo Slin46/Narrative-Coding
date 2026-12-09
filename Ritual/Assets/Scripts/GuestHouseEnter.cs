@@ -60,7 +60,9 @@ public class GuestHouseEnter : MonoBehaviour
 
             if (gameObject.scene.name != "Office" || destinationSceneName != "Village")
             {
-                GameAudio.PlayEffect(gameObject.scene.name == "GuestHouse" && destinationSceneName == "GuestRoom" ? "Stairs" : "Door");
+                bool usesStairs = (gameObject.scene.name == "GuestHouse" && destinationSceneName == "GuestRoom") ||
+                    (gameObject.scene.name == "Farm" && destinationSceneName == "Basement");
+                GameAudio.PlayEffect(usesStairs ? "Stairs" : "Door");
             }
 
             StartCoroutine(EnterGuestHouse());

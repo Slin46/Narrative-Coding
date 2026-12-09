@@ -9,6 +9,7 @@ public class GameAudio : MonoBehaviour
 {
     private static GameAudio instance;
     private AudioSource music;
+    private AudioSource officeMusic;
     private AudioSource effects;
     private AudioSource uiSounds;
     private AudioSource startSound;
@@ -25,6 +26,9 @@ public class GameAudio : MonoBehaviour
         instance.music = audioObject.AddComponent<AudioSource>();
         instance.music.loop = true;
         instance.music.volume = 0.4f;
+        instance.officeMusic = audioObject.AddComponent<AudioSource>();
+        instance.officeMusic.loop = true;
+        instance.officeMusic.volume = 0.1f;
         instance.effects = audioObject.AddComponent<AudioSource>();
         instance.uiSounds = audioObject.AddComponent<AudioSource>();
         instance.uiSounds.ignoreListenerPause = true;
@@ -45,13 +49,22 @@ public class GameAudio : MonoBehaviour
         startSound.Stop();
         stairsSound.Stop();
         glitchSound.Stop();
+        bool officeScene = scene.name == "Office" || scene.name == "EndingOffice" || scene.name == "EndingKaiSacrifice";
+        if (officeScene)
+        {
+            officeMusic.clip = Resources.Load<AudioClip>("OfficeMusic");
+            if (officeMusic.clip != null) officeMusic.Play();
+        }
+        else officeMusic.Stop();
         if (scene.name == "ContentWarning")
         {
             startSound.clip = Resources.Load<AudioClip>("Gamestart");
             if (startSound.clip != null) startSound.Play();
         }
-        string track = (scene.name == "Office" || scene.name == "EndingOffice") ? "OfficeBackground" :
+        string track = scene.name == "StartScene" ? "Temple1BackGround" :
+            officeScene ? "OfficeBackground" :
             (scene.name == "Village" || scene.name == "Act2Village" ? "VillageBackground" : null);
+        music.volume = officeScene ? 0.6f : 0.4f;
         AudioClip clip = track == null ? null : Resources.Load<AudioClip>(track);
         if (music.clip == clip) return;
         music.Stop();
