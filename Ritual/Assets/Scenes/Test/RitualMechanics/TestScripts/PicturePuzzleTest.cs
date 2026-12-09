@@ -81,7 +81,7 @@ namespace Ritual.Tests
         private static Texture2D CreatePicture()
         {
             var texture = new Texture2D(300, 300, TextureFormat.RGBA32, false);
-            texture.name = "Generated_Block_Picture";
+            texture.name = "Block_Picture";
             texture.filterMode = FilterMode.Point;
             var pixels = new Color[300 * 300];
             for (int y = 0; y < 300; y++)
