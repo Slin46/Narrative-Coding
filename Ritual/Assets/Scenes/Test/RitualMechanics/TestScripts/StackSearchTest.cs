@@ -217,9 +217,14 @@ namespace Ritual.Tests
                 if (CoversKey(item, keyBounds)) CoveringCount++;
             }
             keyButton.interactable = CoveringCount == 0 && !Blocked;
+            if (searchingForWallet)
+            {
+                Transform hint = host.Status.transform.parent.Find("Search Hint Background");
+                if (hint != null) hint.gameObject.SetActive(!inputLocked);
+            }
             if (searchingForWallet && inputLocked)
             {
-                host.Status.text = "Take a photo before searching the bucket.";
+                host.Status.text = "";
             }
             else if (searchingForWallet)
             {

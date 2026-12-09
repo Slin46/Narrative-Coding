@@ -7,6 +7,7 @@ public class ClueNotification : MonoBehaviour
     private static ClueNotification instance;
     private RectTransform clueButton;
     private Canvas buttonCanvas;
+    private float pulseStarted;
     private readonly Vector3[] buttonCorners = new Vector3[4];
 
     private void Awake()
@@ -19,6 +20,8 @@ public class ClueNotification : MonoBehaviour
         if (messagePanel.activeSelf)
         {
             PositionMessage();
+            float pulse = (1f - Mathf.Cos((Time.unscaledTime - pulseStarted) * Mathf.PI * 2f / 1.4f)) * 0.5f;
+            messagePanel.transform.localScale = Vector3.one * Mathf.Lerp(1f, 1.08f, pulse);
         }
     }
 
@@ -31,6 +34,8 @@ public class ClueNotification : MonoBehaviour
 
         instance.clueButton = button;
         instance.buttonCanvas = button.GetComponentInParent<Canvas>();
+        instance.pulseStarted = Time.unscaledTime;
+        instance.messagePanel.transform.localScale = Vector3.one;
         instance.messagePanel.SetActive(true);
         instance.PositionMessage();
     }

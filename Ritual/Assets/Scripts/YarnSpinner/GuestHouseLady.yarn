@@ -1,34 +1,34 @@
 title: GuestHouseLady
 ---
-Lady: I've never seen you before.
-Lady: You're not from this village, are you? What can I do for you?
+Old Lady: I've never seen you before.
+Old Lady: You're not from this village, are you? What can I do for you?
 Lin: I should…
 -> Lie.
     Lin: I would like to stay for the night.
     Lin: I’m from the village on the other side of the mountain, just passing through, heading to the city.
-Lady: Can I get your ID? I need to write down your information.
-Lady: What a surprise! Two weeks ago, a handsome young man stopped by here, too.
-Lady: He said he was from a village on the other side of the mountain.
-Lady: His name was K something… Kai, right? You know him?
+Old Lady: Can I get your ID? I need to write down your information.
+Old Lady: What a surprise! Two weeks ago, a handsome young man stopped by here, too.
+Old Lady: He said he was from a village on the other side of the mountain.
+Old Lady: His name was K something… Kai, right? You know him?
 Lin: I should say…
 -> Yes. (Worried)
     <<ending_choice guesthouse_kai 2 0>>
     Lin: We live in the same village. We are good friends. Is he still here?
-    Lady: No, he left a few days ago.
-    Lady: You know, it’s strange because it turns out he wasn’t truthful about coming from a village across the mountain.
-    Lady: Of course, it took us a while to find out, but we did…
-    Lady: Anyways, here’s your ID back. Let me take you to your room.
+    Old Lady: No, he left a few days ago.
+    Old Lady: You know, it’s strange because it turns out he wasn’t truthful about coming from a village across the mountain.
+    Old Lady: Of course, it took us a while to find out, but we did…
+    Old Lady: Anyways, here’s your ID back. Here are your keys. Your room is upstairs, to the right.
 -> Yes, but only by name. (Wary)
     <<ending_choice guesthouse_kai 0 2>>
     Lin: We come from the same village, but we aren’t friends or anything.
-    Lady: Oh, that’s surprising because, you know, I’ve been to the village across the mountain, and I’ve never heard of either of you!
-    Lady: But, of course, maybe it’s another village. You wouldn’t lie to an old lady, would you…?
-    Lady: Anyways, here’s your ID back. Let me take you to your room.
+    Old Lady: Oh, that’s surprising because, you know, I’ve been to the village across the mountain, and I’ve never heard of either of you!
+    Old Lady: But, of course, maybe it’s another village. You wouldn’t lie to an old lady, would you…?
+    Old Lady: Anyways, here’s your ID back. Here are your keys. Your room is upstairs, to the right.
 -> No. (Cautious)
     <<ending_choice guesthouse_kai 0 2>>
     Lin: I’ve never heard of him. He’s probably not from my village.
-    Lady: It’s funny, though. You guys say you are from a similar place.
-    Lady: Turns out, though, he wasn’t very truthful with us.
-    Lady: You are being truthful, aren’t you, dear…? Haha, of course you are.
-    Lady: Anyways, here’s your ID back. Let me take you to your room.
+    Old Lady: It’s funny, though. You guys say you are from a similar place.
+    Old Lady: Turns out, though, he wasn’t very truthful with us.
+    Old Lady: You are being truthful, aren’t you, dear…? Haha, of course you are.
+    Old Lady: Anyways, here’s your ID back. Here are your keys. Your room is upstairs, to the right.
 ===

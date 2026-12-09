@@ -23,6 +23,9 @@ public class EndingSceneController : MonoBehaviour
 
     private IEnumerator Start()
     {
+        // Hide the persistent prompt after any clue board has initialized in Awake.
+        ClueNotification.Hide();
+
         if (secondEndingImage != null)
         {
             yield return new WaitForSecondsRealtime(1f);

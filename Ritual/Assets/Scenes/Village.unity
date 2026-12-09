@@ -5779,6 +5779,8 @@ MonoBehaviour:
   guestHouseDoor: {fileID: 1840475256}
   radioRoomDoor: {fileID: 1181162269}
   farmDoor: {fileID: 0}
+  templeDoor: {fileID: 551514841}
+  farmReturnSpawn: {fileID: 1975730091}
   sceneManager: {fileID: 1289331626}
 --- !u!114 &2051275156
 MonoBehaviour:

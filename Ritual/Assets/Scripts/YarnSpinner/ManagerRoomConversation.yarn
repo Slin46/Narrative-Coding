@@ -1,13 +1,13 @@
 title: ManagerRoomConversation
 ---
-Host: “Her birth date matches.”
+Old Lady: “Her birth date matches.”
 Villager: “You’re certain?”
-Host: “I copied it from her ID.”
+Old Lady: “I copied it from her ID.”
 Villager: “Her name?”
-Host: “Lin.”
+Old Lady: “Lin.”
 Villager: “Keep her in her room. I’ll tell the village leader. He can call everyone to the temple.”
 Villager: “Meet me at the radio room in the morning, before the gathering.”
-Host: “And if she asks questions?”
+Old Lady: “And if she asks questions?”
 Villager: “Then don’t give her a reason to.”
 <<jump ManagerReturnThought>>
 ===

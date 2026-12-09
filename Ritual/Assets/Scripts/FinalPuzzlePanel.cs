@@ -12,10 +12,12 @@ public class FinalPuzzlePanel : MonoBehaviour
     [SerializeField] private Button[] hudButtons;
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private Image fadeImage;
+    [SerializeField, Min(0f)] private float entryWalkDistance = 1.5f;
 
     public Transform statueThoughtPoint;
     public GuestHouseEnter exitDoor;
 
+    private bool puzzleIntroStarted;
     private bool statueThoughtPlayed;
     private bool controlsLocked;
     private bool movementWasEnabled;
@@ -32,11 +34,7 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private void Start()
     {
-        if (!GameSave.TempleAltarPuzzleSolved)
-        {
-            altarPuzzle.BeginAtEntry(FinishAltarPuzzle);
-        }
-        else
+        if (GameSave.TempleAltarPuzzleSolved)
         {
             BeginTempleThought();
         }
@@ -44,6 +42,16 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private void LateUpdate()
     {
+        // Let Lin walk into the room before noticing the photograph.
+        if (!GameSave.TempleAltarPuzzleSolved && !puzzleIntroStarted && !controlsLocked &&
+            playerMovement.canMove && Time.timeScale > 0f && !dialogueRunner.IsDialogueRunning &&
+            playerMovement.transform.position.x >= altarPuzzle.transform.position.x + entryWalkDistance)
+        {
+            puzzleIntroStarted = true;
+            LockControls();
+            PlayPuzzleIntroduction().Forget();
+        }
+
         if (GameSave.TempleAltarPuzzleSolved && !controlsLocked && !statueThoughtPlayed && playerMovement.canMove &&
             Time.timeScale > 0f && playerMovement.transform.position.x >= statueThoughtPoint.position.x)
         {
@@ -51,6 +59,29 @@ public class FinalPuzzlePanel : MonoBehaviour
             LockControls();
             PlayStatueThought().Forget();
         }
+    }
+
+    private async YarnTask PlayPuzzleIntroduction()
+    {
+        bool completed = false;
+        try
+        {
+            await dialogueRunner.StartDialogue("TempleImageIntroduction");
+            await dialogueRunner.DialogueTask;
+            completed = true;
+        }
+        finally
+        {
+            if (this != null)
+            {
+                RestoreControls();
+                if (!completed) puzzleIntroStarted = false;
+            }
+        }
+
+        // Hand control to the puzzle only after Yarn's presenters have closed.
+        if (this != null && isActiveAndEnabled)
+            altarPuzzle.BeginAtEntry(FinishAltarPuzzle);
     }
 
     private void FinishAltarPuzzle()

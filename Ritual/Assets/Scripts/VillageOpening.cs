@@ -12,6 +12,8 @@ public class VillageOpening : MonoBehaviour
     public GuestHouseEnter guestHouseDoor;
     public GuestHouseEnter radioRoomDoor;
     public GuestHouseEnter farmDoor;
+    public GuestHouseEnter templeDoor;
+    public Transform farmReturnSpawn;
     public SceneManagerScript sceneManager;
 
     void Awake()
@@ -25,8 +27,28 @@ public class VillageOpening : MonoBehaviour
 
         guestHouseDoor.canEnter = false;
         radioRoomDoor.canEnter = false;
+        if (templeDoor != null) templeDoor.canEnter = false;
         sceneManager.exitDoor = guestHouseDoor;
         openingBackground.SetActive(!hasVisited && farmDoor == null);
+
+        if (ClueBoardUI.fifteenthClueUnlocked && templeDoor != null && farmReturnSpawn != null)
+        {
+            hasVisited = true;
+            dialogueRunner.autoStart = false;
+            openingBackground.SetActive(false);
+            sceneManager.exitDoor = templeDoor;
+            playerMovement.transform.SetPositionAndRotation(farmReturnSpawn.position, farmReturnSpawn.rotation);
+            playerMovement.canMove = true;
+            if (Camera.main != null)
+            {
+                Vector3 position = Camera.main.transform.position;
+                position.x = farmReturnSpawn.position.x;
+                Camera.main.transform.position = position;
+            }
+            openingPanel.SetActive(false);
+            templeDoor.CanEnter();
+            return;
+        }
 
         if (farmDoor != null)
         {

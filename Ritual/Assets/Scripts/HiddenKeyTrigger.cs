@@ -202,7 +202,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         {
             clueBoard.UnlockFifteenthClue();
         }
-        ContinueToTemple().Forget();
+        ReturnToVillage().Forget();
     }
 
     private void RestoreControls()
@@ -222,14 +222,14 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         }
     }
 
-    private async YarnTask ContinueToTemple()
+    private async YarnTask ReturnToVillage()
     {
         panel.gameObject.SetActive(false);
         try
         {
             await dialogueRunner.StartDialogue("ButcherNotebookFound");
             await dialogueRunner.DialogueTask;
-            SceneManager.LoadScene("Temple");
+            SceneManager.LoadScene("Village");
         }
         catch (System.Exception exception)
         {

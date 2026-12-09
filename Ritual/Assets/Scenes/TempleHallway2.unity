@@ -3907,7 +3907,7 @@ MonoBehaviour:
   panel: {fileID: 2078110002}
   background: {fileID: 2078110013}
   ashcan: {fileID: 2078110023}
-  info: {fileID: 1392731376351608574, guid: 029cf5eac9d18db4da093c0f580c3cbd, type: 3}
+  info: {fileID: 21300000, guid: cd40e1b22d6c2f74ea19afe61445a578, type: 3}
   glowTemplate: {fileID: 2100000, guid: d939c2a4b0535c64ca3a779ab5b5344f, type: 2}
   monologue: {fileID: 2078110033}
   hint: {fileID: 2078110043}

@@ -185,6 +185,7 @@ public sealed class DialogueSpeakerStyle : DialoguePresenterBase
             case "kai": return Hex("637777");
             case "girl": return Hex("707B65");
             case "lady":
+            case "old lady":
             case "host": return Hex("8B705E");
             case "butcher": return Hex("88645D");
             case "entity": return Hex("796A80");
