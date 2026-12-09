@@ -23,6 +23,10 @@ public sealed class NotebookRubbing : MonoBehaviour
     private bool cursorWasVisible;
     private CursorLockMode previousLock;
     private bool ownsCursor;
+    private int revealedPixels;
+
+    public bool IsRevealed { get; private set; }
+    public event System.Action Revealed;
 
     private void OnEnable()
     {
@@ -52,12 +56,14 @@ public sealed class NotebookRubbing : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = false;
         ownsCursor = true;
+        pencil.gameObject.SetActive(true);
         MovePencil(out _);
     }
 
     private void OnDisable()
     {
         hasPreviousPoint = false;
+        pencil.gameObject.SetActive(false);
         if (!ownsCursor)
             return;
 
@@ -136,6 +142,7 @@ public sealed class NotebookRubbing : MonoBehaviour
                 if ((pixel - (start + stroke * alongStroke)).sqrMagnitude <= radiusSquared)
                 {
                     maskPixels[index].a = 255;
+                    revealedPixels++;
                     changed = true;
                 }
             }
@@ -143,6 +150,23 @@ public sealed class NotebookRubbing : MonoBehaviour
 
         if (changed)
             UploadMask();
+
+        if (!IsRevealed && revealedPixels >= MaskWidth * MaskHeight * 0.62f * 0.71f * 0.65f)
+        {
+            RevealAll();
+        }
+    }
+
+    public void RevealAll()
+    {
+        if (IsRevealed || maskPixels == null)
+            return;
+
+        for (int i = 0; i < maskPixels.Length; i++)
+            maskPixels[i].a = 255;
+        UploadMask();
+        IsRevealed = true;
+        Revealed?.Invoke();
     }
 
     private void UploadMask()

@@ -69,7 +69,7 @@ public class NPCDialogueTrigger : MonoBehaviour
 
             if (girlPhoto != null && girlPhoto.PhotoFinished)
             {
-                girlPhoto.pipesPhoto.clueBoard.UnlockEleventhClue();
+                girlPhoto.CompleteConversation();
             }
         }
         finally
@@ -90,6 +90,8 @@ public class NPCDialogueTrigger : MonoBehaviour
                     playerFollow.enabled = true;
                 }
             }
+
+            if (girlPhoto != null) girlPhoto.pipesPhoto.SetControls(true);
 
             if (playerMovement != null)
             {

@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Yarn.Unity;
 
 public class PipesPhotoTrigger : MonoBehaviour
 {
@@ -21,15 +22,15 @@ public class PipesPhotoTrigger : MonoBehaviour
     public Image blackout;
     public GameObject deathText;
     public Collider2D conversationTrigger;
-    public float photoTime = 10f;
     public float fadeDuration = 1.2f;
     public float photoDisplayTime = 1.2f;
+
+    public DialogueRunner dialogueRunner;
 
     private bool ready;
     private bool hasStarted;
     private bool waitingForPhoto;
     private bool photoCaptured;
-    private float timeLeft;
 
     void Awake()
     {
@@ -68,24 +69,6 @@ public class PipesPhotoTrigger : MonoBehaviour
         {
             BeginPhoto();
         }
-
-        if (!waitingForPhoto)
-        {
-            return;
-        }
-
-        bool playing = Time.timeScale > 0f;
-        cameraGlow.glowEnabled = playing;
-        photoPrompt.SetActive(playing);
-        timeLeft -= Time.deltaTime;
-
-        if (timeLeft <= 0f)
-        {
-            waitingForPhoto = false;
-            cameraGlow.glowEnabled = false;
-            photoPrompt.SetActive(false);
-            StartCoroutine(RestartScene());
-        }
     }
 
     void BeginPhoto()
@@ -97,10 +80,20 @@ public class PipesPhotoTrigger : MonoBehaviour
         }
 
         hasStarted = true;
+        StartCoroutine(RequestPhoto());
+    }
+
+    IEnumerator RequestPhoto()
+    {
+        SetControls(false);
+        playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        yield return YarnTask.ToCoroutine(async () =>
+        {
+            await dialogueRunner.StartDialogue("PipesEvidencePhoto");
+            await dialogueRunner.DialogueTask;
+        });
         waitingForPhoto = true;
-        timeLeft = photoTime;
-        cameraGlow.glowEnabled = true;
-        photoPrompt.SetActive(true);
+        photoFlash.SetAvailable(true);
     }
 
     void TakePhoto()
@@ -110,6 +103,7 @@ public class PipesPhotoTrigger : MonoBehaviour
             return;
         }
 
+        photoFlash.SetAvailable(false);
         photoCaptured = true;
         waitingForPhoto = false;
         cameraGlow.glowEnabled = false;

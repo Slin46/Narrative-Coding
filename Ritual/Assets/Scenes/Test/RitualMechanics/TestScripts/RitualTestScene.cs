@@ -42,17 +42,27 @@ namespace Ritual.Tests
             return puzzle;
         }
 
-        public StackSearchTest InitializeSearchPanel(System.Action close, System.Action collected, bool notebookPages = false)
+        public StackSearchTest InitializeSearchPanel(System.Action close, System.Action collected,
+            Sprite background, Sprite bucket, Sprite wallet, Sprite[] bodyParts, Shader artworkShader)
         {
             UI = gameObject.AddComponent<TestUI>();
             UI.Initialize(FindFirstObjectByType<EventSystem>() == null);
+            UI.Root.name = "Butcher Room Puzzle Canvas";
             var backdrop = UI.Root.gameObject.AddComponent<UnityEngine.UI.Image>();
-            backdrop.color = new Color(0f, 0f, 0f, .5f);
-            UI.Label(UI.Root, notebookPages ? "SEARCH FOR NOTEBOOK PAGES" : "SEARCH THE STACK", 32, 20, 950, 45, 30);
-            UI.Button(UI.Root, "Close", 1030, 20, 205, 44, close);
-            Status = UI.Label(UI.Root, "", 32, 667, 1200, 42, 23);
+            backdrop.color = new Color(.045f, .03f, .025f);
+            var layout = UI.Rect("Puzzle Layout", UI.Root, 0, 0, 1280, 720);
+            layout.anchorMin = layout.anchorMax = layout.pivot = new Vector2(.5f, .5f);
+            layout.anchoredPosition = Vector2.zero;
             var puzzle = gameObject.AddComponent<StackSearchTest>();
-            puzzle.Initialize(this, showReset: false, collected: collected, notebookPages: notebookPages);
+            var board = UI.Panel(layout, "Butcher Room Floor", 0, 0, 1280, 720, Color.white);
+            var artwork = board.GetComponent<UnityEngine.UI.Image>();
+            artwork.sprite = background;
+            artwork.preserveAspect = true;
+            var closeButton = UI.Button(layout, "Close", 30, 649, 90, 42, close);
+            closeButton.image.color = new Color(.16f, .10f, .08f, .94f);
+            UI.Panel(layout, "Search Hint Background", 132, 649, 588, 42, new Color(.045f, .03f, .025f, .9f));
+            Status = UI.Label(layout, "", 146, 658, 560, 29, 20);
+            puzzle.InitializeButcherRoom(this, board, bucket, wallet, bodyParts, artworkShader, collected);
             return puzzle;
         }
 

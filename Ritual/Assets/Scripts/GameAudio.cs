@@ -50,7 +50,7 @@ public class GameAudio : MonoBehaviour
             startSound.clip = Resources.Load<AudioClip>("Gamestart");
             if (startSound.clip != null) startSound.Play();
         }
-        string track = scene.name == "Office" ? "OfficeBackground" :
+        string track = (scene.name == "Office" || scene.name == "EndingOffice") ? "OfficeBackground" :
             (scene.name == "Village" || scene.name == "Act2Village" ? "VillageBackground" : null);
         AudioClip clip = track == null ? null : Resources.Load<AudioClip>(track);
         if (music.clip == clip) return;

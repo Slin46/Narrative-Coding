@@ -1,17 +1,22 @@
 title: GroupPicInteract
 ---
-Lin: Kai's probably chasing another story again. 
-Lin: Everytime he disappears for more than a week, he's always hooked onto some good news. 
-Lin: I..
-->am happy for him.
-    Lin: He's only been here for a year, but he's doing so well. 
-->wish my job was as successful.
-    He's only been here for a year and he has more stories than I do. 
-Lin: He brings me coffee every morning, the same latte with two espresso shots. 
-Lin: Everytime he's out of town I would miss it, the one I buy downstairs just doesn't taste like the one he brings me. 
-Lin: I wonder where he bought it, I've never asked him. 
-Lin: We've been chatting for a while and I can feel he wants a relationship but...
-->I'm waiting for the right moment.
-->We don't know each other well enough.
-->I'm too busy with work, I don't have time for a relationship. 
+Lin: Kai's probably chasing another story again.
+Lin: Every time he disappears for more than a week, he's always hooked onto some good news.
+Lin: I…
+-> Am happy for him.
+    <<ending_choice office_kai_success 2 0>>
+    Lin: He's only been here for a year, but he's doing so well.
+-> Wish my job were as successful.
+    <<ending_choice office_kai_success 0 2>>
+    Lin: He's only been here for a year, and he has more stories than I do.
+Lin: He brings me coffee every morning, the same latte with two espresso shots.
+Lin: Every time he's out of town, I miss it. The one I buy downstairs just doesn't taste like the one he brings me.
+Lin: I wonder where he bought it. I've never asked him.
+Lin: We've been chatting for a while, and I can feel he wants a relationship, but…
+-> I'm waiting for the right moment.
+    <<ending_choice office_relationship 2 0>>
+-> We don't know each other well enough.
+    <<ending_choice office_relationship 1 1>>
+-> I'm too busy with work. I don't have time for a relationship.
+    <<ending_choice office_relationship 0 2>>
 ===

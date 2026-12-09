@@ -22,6 +22,11 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
     [SerializeField] private CanvasGroup photoGroup;
     [SerializeField] private GameObject photoPrompt;
     [SerializeField] private float photoDisplayTime = 1.2f;
+    [SerializeField] private Sprite puzzleBackground;
+    [SerializeField] private Shader puzzleArtworkShader;
+    [SerializeField] private Sprite bucket;
+    [SerializeField] private Sprite wallet;
+    [SerializeField] private Sprite[] bodyParts;
 
     private PlayerMovement player;
     private RitualTestScene panel;
@@ -43,6 +48,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         photoImage.gameObject.SetActive(false);
         photoPrompt.SetActive(false);
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
     }
 
     private void Update()
@@ -55,7 +61,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (!isActiveAndEnabled || openedFor != null ||
+        if (!isActiveAndEnabled || openedFor != null || dialogueRunner.IsDialogueRunning ||
             (butcherConversation != null && !butcherConversation.Finished) ||
             (waitForFridgePhoto && !ClueBoardUI.thirteenthClueUnlocked) ||
             (puzzle != null && puzzle.Collected))
@@ -67,11 +73,12 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
 
         if (panel == null)
         {
-            var panelObject = new GameObject("Notebook Pages Search");
+            var panelObject = new GameObject("Butcher Room Puzzle");
             panelObject.transform.SetParent(transform, false);
             panel = panelObject.AddComponent<RitualTestScene>();
-            puzzle = panel.InitializeSearchPanel(ClosePanel, OpenNotebook, notebookPages: true);
-            panel.UI.Root.GetComponent<Canvas>().sortingOrder = 5;
+            puzzle = panel.InitializeSearchPanel(ClosePanel, OpenNotebook, puzzleBackground, bucket, wallet,
+                bodyParts, puzzleArtworkShader);
+            panel.UI.Root.GetComponent<Canvas>().sortingOrder = -1;
         }
 
         openedFor = other;
@@ -97,11 +104,37 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         puzzle.Refresh();
         if (puzzle.inputLocked)
         {
-            waitingForPhoto = true;
+            BeginPuzzlePhoto().Forget();
+        }
+    }
+
+    private async YarnTask BeginPuzzlePhoto()
+    {
+        waitingForPhoto = true;
+
+        try
+        {
+            await dialogueRunner.StartDialogue("ButcherPuzzleOpening");
+            await dialogueRunner.DialogueTask;
+            if (this == null || !isActiveAndEnabled || !waitingForPhoto)
+            {
+                return;
+            }
+
             photoCanvas.overrideSorting = true;
             cameraButton.interactable = true;
             cameraGlow.glowEnabled = true;
-            photoPrompt.SetActive(true);
+            photoFlash.SetAvailable(true);
+            photoPrompt.SetActive(false);
+        }
+        catch (System.Exception exception)
+        {
+            if (this != null)
+            {
+                waitingForPhoto = false;
+                ClosePanel();
+                Debug.LogException(exception, this);
+            }
         }
     }
 
@@ -132,6 +165,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
         waitingForPhoto = false;
         storingPhoto = true;
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
         cameraButton.interactable = false;
         photoPrompt.SetActive(false);
         StartCoroutine(StorePuzzlePhoto());
@@ -212,6 +246,7 @@ public sealed class HiddenKeyTrigger : MonoBehaviour
             waitingForPhoto = false;
             storingPhoto = false;
             cameraGlow.glowEnabled = false;
+            photoFlash.SetAvailable(false);
             photoPrompt.SetActive(false);
             photoImage.gameObject.SetActive(false);
             photoCanvas.overrideSorting = false;

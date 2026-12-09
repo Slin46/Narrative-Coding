@@ -1,9 +1,13 @@
 title: ManagerRoomConversation
 ---
-NPC1: “Her birth date matches.”
-NPC2: “Are you sure?”
-NPC1: “Yes, i saw it on her ID.”
-NPC2: “What’s her name again?”
-NPC1: “Lin”
-NPC2: “Get her ready, I’ll tell the village leader, he will announce everyone to meet. We must all be ready.”
+Host: “Her birth date matches.”
+Villager: “You’re certain?”
+Host: “I copied it from her ID.”
+Villager: “Her name?”
+Host: “Lin.”
+Villager: “Keep her in her room. I’ll tell the village leader. He can call everyone to the temple.”
+Villager: “Meet me at the radio room in the morning, before the gathering.”
+Host: “And if she asks questions?”
+Villager: “Then don’t give her a reason to.”
+<<jump ManagerReturnThought>>
 ===

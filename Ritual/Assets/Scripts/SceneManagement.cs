@@ -11,7 +11,12 @@ public class SceneManagerScript : MonoBehaviour
     static void ResetProgress()
     {
         BedTrigger.canSleep = false;
+        BedTrigger.hasSlept = false;
         VillageOpening.hasVisited = false;
+        PhoneTrigger.hasEntered = false;
+        EndingScores.Reset();
+        BasementGirlFollower.HasStayedBehind = false;
+        GameSave.TempleAltarPuzzleSolved = false;
         ClueBoardUI.firstClueUnlocked = false;
         ClueBoardUI.secondClueUnlocked = false;
         ClueBoardUI.thirdClueUnlocked = false;
@@ -34,7 +39,7 @@ public class SceneManagerScript : MonoBehaviour
 
     void Awake()
     {
-        if (gameObject.scene.name == "Office" || gameObject.scene.name == "StartScene")
+        if ((gameObject.scene.name == "Office" && !GameSave.IsRestoring) || gameObject.scene.name == "StartScene")
         {
             ResetProgress();
         }

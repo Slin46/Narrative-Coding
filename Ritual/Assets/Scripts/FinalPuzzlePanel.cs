@@ -1,16 +1,23 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Yarn.Unity;
 
 public class FinalPuzzlePanel : MonoBehaviour
 {
     [SerializeField] private GameObject puzzlePanel;
-    [SerializeField] private Button closeButton;
+    [SerializeField] private TempleAltarPuzzle altarPuzzle;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private ClueBoardUI clueBoard;
     [SerializeField] private PauseMenuController pauseMenu;
     [SerializeField] private Button[] hudButtons;
+    [SerializeField] private DialogueRunner dialogueRunner;
+    [SerializeField] private Image fadeImage;
 
-    private bool isOpen;
+    public Transform statueThoughtPoint;
+    public GuestHouseEnter exitDoor;
+
+    private bool statueThoughtPlayed;
+    private bool controlsLocked;
     private bool movementWasEnabled;
     private bool boardWasEnabled;
     private bool pauseWasEnabled;
@@ -19,28 +26,49 @@ public class FinalPuzzlePanel : MonoBehaviour
     private void Awake()
     {
         puzzlePanel.SetActive(false);
-        closeButton.onClick.AddListener(ClosePanel);
+        fadeImage.gameObject.SetActive(false);
+        exitDoor.canEnter = false;
     }
 
     private void Start()
     {
-        if (!ClueBoardUI.sixteenthClueUnlocked)
+        if (!GameSave.TempleAltarPuzzleSolved)
         {
-            OpenPanel();
+            altarPuzzle.BeginAtEntry(FinishAltarPuzzle);
+        }
+        else
+        {
+            BeginTempleThought();
         }
     }
 
     private void LateUpdate()
     {
-        if (isOpen && Input.GetKeyDown(KeyCode.Escape))
+        if (GameSave.TempleAltarPuzzleSolved && !controlsLocked && !statueThoughtPlayed && playerMovement.canMove &&
+            Time.timeScale > 0f && playerMovement.transform.position.x >= statueThoughtPoint.position.x)
         {
-            ClosePanel();
+            statueThoughtPlayed = true;
+            LockControls();
+            PlayStatueThought().Forget();
         }
     }
 
-    private void OpenPanel()
+    private void FinishAltarPuzzle()
     {
-        isOpen = true;
+        GameSave.TempleAltarPuzzleSolved = true;
+        clueBoard.UnlockSixteenthClue();
+        BeginTempleThought();
+    }
+
+    private void BeginTempleThought()
+    {
+        LockControls();
+        PlayThought().Forget();
+    }
+
+    private void LockControls()
+    {
+        controlsLocked = true;
         if (playerMovement != null)
         {
             movementWasEnabled = playerMovement.canMove;
@@ -58,21 +86,46 @@ public class FinalPuzzlePanel : MonoBehaviour
             buttonStates[i] = hudButtons[i].interactable;
             hudButtons[i].interactable = false;
         }
-
-        puzzlePanel.SetActive(true);
-        clueBoard.UnlockSixteenthClue();
-        GameAudio.PlayUI();
     }
 
-    public void ClosePanel()
+    private async YarnTask PlayThought()
     {
-        if (!isOpen)
+        try
+        {
+            if (!EndingScores.HasChoice("temple_sacrifice"))
+            {
+                await dialogueRunner.StartDialogue("FinalTempleThought");
+                await dialogueRunner.DialogueTask;
+            }
+        }
+        finally
+        {
+            if (this != null) RestoreControls();
+        }
+    }
+
+    private async YarnTask PlayStatueThought()
+    {
+        try
+        {
+            await dialogueRunner.StartDialogue("MovingStatues");
+            await dialogueRunner.DialogueTask;
+            if (this != null) exitDoor.CanEnter();
+        }
+        finally
+        {
+            if (this != null) RestoreControls();
+        }
+    }
+
+    private void RestoreControls()
+    {
+        if (!controlsLocked)
         {
             return;
         }
 
-        isOpen = false;
-        puzzlePanel.SetActive(false);
+        controlsLocked = false;
         if (playerMovement != null) playerMovement.canMove = movementWasEnabled;
         if (clueBoard != null) clueBoard.enabled = boardWasEnabled;
         if (pauseMenu != null) pauseMenu.enabled = pauseWasEnabled;
@@ -84,6 +137,7 @@ public class FinalPuzzlePanel : MonoBehaviour
 
     private void OnDisable()
     {
-        ClosePanel();
+        puzzlePanel.SetActive(false);
+        RestoreControls();
     }
 }

@@ -26,6 +26,7 @@ public class FridgePhotoInteraction : MonoBehaviour
     public CanvasGroup photoGroup;
     public GameObject photoPrompt;
     public float photoDisplayTime = 1.2f;
+    public float inspectDistance = 4f;
 
     private bool isOpen;
     private bool waitingForPhoto;
@@ -34,8 +35,11 @@ public class FridgePhotoInteraction : MonoBehaviour
 
     public bool CanInteract => !isOpen && !ClueBoardUI.thirteenthClueUnlocked &&
         (butcherConversation.Finished || ClueBoardUI.twelfthClueUnlocked) &&
+        (butcherConversation.butcherHiding == null || butcherConversation.butcherHiding.Safe) &&
         playerMovement.canMove && !dialogueRunner.IsDialogueRunning &&
-        !clueBoard.IsOpen && !pauseMenu.IsOpen && Time.timeScale > 0f;
+        !clueBoard.IsOpen && !pauseMenu.IsOpen && Time.timeScale > 0f &&
+        Vector2.Distance(targetCollider.ClosestPoint(playerMovement.transform.position),
+            playerMovement.transform.position) <= inspectDistance;
 
     void Awake()
     {
@@ -45,6 +49,7 @@ public class FridgePhotoInteraction : MonoBehaviour
         photoImage.gameObject.SetActive(false);
         photoPrompt.SetActive(false);
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
     }
 
     void Update()
@@ -102,7 +107,8 @@ public class FridgePhotoInteraction : MonoBehaviour
             waitingForPhoto = true;
             cameraButton.interactable = true;
             cameraGlow.glowEnabled = true;
-            photoPrompt.SetActive(true);
+            photoFlash.SetAvailable(true);
+            photoPrompt.SetActive(false);
             await YarnTask.WaitUntil(() => this == null || photoFinished);
         }
         finally
@@ -111,6 +117,7 @@ public class FridgePhotoInteraction : MonoBehaviour
             {
                 waitingForPhoto = false;
                 cameraGlow.glowEnabled = false;
+                photoFlash.SetAvailable(false);
                 photoPrompt.SetActive(false);
                 fridgePanel.SetActive(false);
                 photoImage.gameObject.SetActive(false);
@@ -136,6 +143,7 @@ public class FridgePhotoInteraction : MonoBehaviour
         photoCaptured = true;
         waitingForPhoto = false;
         cameraGlow.glowEnabled = false;
+        photoFlash.SetAvailable(false);
         cameraButton.interactable = false;
         photoPrompt.SetActive(false);
         StartCoroutine(StorePhoto());

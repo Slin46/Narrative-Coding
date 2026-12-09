@@ -16,6 +16,7 @@ public class GuestHouseEnter : MonoBehaviour
     private PlayerMovement nearbyPlayer;
 
     private bool isEntering = false;
+    public GameObject interactionPrompt;
     //set can enter to false to prevent player from advcancing to the next scene prior to finishing dialogue and puzzles
     public bool canEnter = true;
     [SerializeField] private bool enterOnContact;
@@ -49,12 +50,13 @@ public class GuestHouseEnter : MonoBehaviour
 
     void Update()
     {
-        if (nearbyPlayer != null && nearbyPlayer.canMove &&
-            Time.timeScale > 0f && (enterOnContact || Input.GetKey(KeyCode.W)) &&
-            canEnter &&
-            !isEntering)
+        bool available = nearbyPlayer != null && nearbyPlayer.canMove &&
+            Time.timeScale > 0f && canEnter && !isEntering;
+        if (interactionPrompt != null) interactionPrompt.SetActive(available && !enterOnContact);
+        if (available && (enterOnContact || Input.GetKeyDown(KeyCode.W)))
         {
             isEntering = true;
+            if (interactionPrompt != null) interactionPrompt.SetActive(false);
 
             if (gameObject.scene.name != "Office" || destinationSceneName != "Village")
             {

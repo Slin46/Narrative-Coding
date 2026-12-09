@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Yarn.Unity;
 
 public class GirlPhotoTrigger : MonoBehaviour
 {
@@ -8,13 +9,12 @@ public class GirlPhotoTrigger : MonoBehaviour
     public RectTransform photoImage;
     public CanvasGroup photoGroup;
     public GameObject photoPrompt;
-    public float photoTime = 10f;
     public float photoDisplayTime = 1.2f;
+    [SerializeField] private BasementGirlFollower follower;
 
     private bool hasStarted;
     private bool waitingForPhoto;
     private bool photoCaptured;
-    private float timeLeft;
 
     public bool PhotoFinished { get; private set; }
     public bool PhotoFailed { get; private set; }
@@ -26,6 +26,23 @@ public class GirlPhotoTrigger : MonoBehaviour
         photoPrompt.SetActive(false);
     }
 
+    void Start()
+    {
+        if (follower != null && ClueBoardUI.eleventhClueUnlocked)
+        {
+            follower.RestoreFollowing(pipesPhoto.playerMovement);
+        }
+    }
+
+    public void CompleteConversation()
+    {
+        pipesPhoto.clueBoard.UnlockEleventhClue();
+        if (follower != null)
+        {
+            follower.BeginFollowing(pipesPhoto.playerMovement);
+        }
+    }
+
     void Update()
     {
         if (!hasStarted && ClueBoardUI.tenthClueUnlocked && !ClueBoardUI.eleventhClueUnlocked &&
@@ -33,25 +50,6 @@ public class GirlPhotoTrigger : MonoBehaviour
             Time.timeScale > 0f && pipesPhoto.playerMovement.transform.position.x <= transform.position.x)
         {
             dialogueTrigger.BeginConversation(pipesPhoto.playerMovement.GetComponent<Collider2D>());
-        }
-
-        if (!waitingForPhoto)
-        {
-            return;
-        }
-
-        bool playing = Time.timeScale > 0f;
-        pipesPhoto.cameraGlow.glowEnabled = playing;
-        photoPrompt.SetActive(playing);
-        timeLeft -= Time.deltaTime;
-
-        if (timeLeft <= 0f)
-        {
-            waitingForPhoto = false;
-            PhotoFailed = true;
-            pipesPhoto.cameraGlow.glowEnabled = false;
-            photoPrompt.SetActive(false);
-            StartCoroutine(pipesPhoto.RestartScene());
         }
     }
 
@@ -63,10 +61,20 @@ public class GirlPhotoTrigger : MonoBehaviour
         }
 
         hasStarted = true;
+        StartCoroutine(RequestPhoto());
+    }
+
+    IEnumerator RequestPhoto()
+    {
+        pipesPhoto.SetControls(false);
+        pipesPhoto.playerMovement.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        yield return YarnTask.ToCoroutine(async () =>
+        {
+            await dialogueTrigger.dialogueRunner.StartDialogue("GirlEvidencePhoto");
+            await dialogueTrigger.dialogueRunner.DialogueTask;
+        });
         waitingForPhoto = true;
-        timeLeft = photoTime;
-        pipesPhoto.cameraGlow.glowEnabled = true;
-        photoPrompt.SetActive(true);
+        pipesPhoto.photoFlash.SetAvailable(true);
     }
 
     void TakePhoto()
@@ -76,6 +84,7 @@ public class GirlPhotoTrigger : MonoBehaviour
             return;
         }
 
+        pipesPhoto.photoFlash.SetAvailable(false);
         photoCaptured = true;
         waitingForPhoto = false;
         pipesPhoto.cameraGlow.glowEnabled = false;
@@ -90,7 +99,6 @@ public class GirlPhotoTrigger : MonoBehaviour
         yield return PhotoClueAnimation.Show(photoImage, photoGroup, pipesPhoto.clueButton,
             pipesPhoto.photoCanvas, photoDisplayTime, null);
         pipesPhoto.photoCanvas.overrideSorting = false;
-        pipesPhoto.SetControls(true);
         PhotoFinished = true;
     }
 
