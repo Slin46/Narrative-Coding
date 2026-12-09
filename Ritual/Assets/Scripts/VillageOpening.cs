@@ -7,6 +7,7 @@ public class VillageOpening : MonoBehaviour
     public GameObject openingPanel;
     public GameObject openingBackground;
     public GameObject controlsPrompt;
+    public GameObject controlsPanel;
     public DialogueRunner dialogueRunner;
     public PlayerMovement playerMovement;
     public GuestHouseEnter guestHouseDoor;
@@ -16,9 +17,17 @@ public class VillageOpening : MonoBehaviour
     public Transform farmReturnSpawn;
     public SceneManagerScript sceneManager;
 
+    private bool waitingForControls;
+
     void Awake()
     {
         hasVisited = hasVisited || ClueBoardUI.fifthClueUnlocked;
+        bool firstVisit = !hasVisited && farmDoor == null;
+
+        if (controlsPanel != null)
+        {
+            controlsPanel.SetActive(false);
+        }
 
         if (controlsPrompt != null)
         {
@@ -67,10 +76,20 @@ public class VillageOpening : MonoBehaviour
         }
 
         hasVisited = true;
+        waitingForControls = firstVisit && controlsPanel != null;
         dialogueRunner.autoStart = true;
         openingPanel.SetActive(true);
         playerMovement.canMove = false;
         dialogueRunner.onDialogueComplete.AddListener(ClosePanel);
+    }
+
+    public void DismissControls()
+    {
+        if (!waitingForControls || controlsPanel == null || !controlsPanel.activeSelf || Time.timeScale == 0f) return;
+
+        waitingForControls = false;
+        controlsPanel.SetActive(false);
+        EnableExploration();
     }
 
     void ClosePanel()
@@ -85,12 +104,24 @@ public class VillageOpening : MonoBehaviour
         }
 
         openingPanel.SetActive(false);
+        dialogueRunner.onDialogueComplete.RemoveListener(ClosePanel);
+
+        if (waitingForControls)
+        {
+            controlsPanel.SetActive(true);
+            return;
+        }
+
+        EnableExploration();
+    }
+
+    private void EnableExploration()
+    {
         if (controlsPrompt != null)
         {
             controlsPrompt.SetActive(sceneManager.exitDoor == guestHouseDoor);
         }
         playerMovement.canMove = true;
         sceneManager.exitDoor.CanEnter();
-        dialogueRunner.onDialogueComplete.RemoveListener(ClosePanel);
     }
 }
